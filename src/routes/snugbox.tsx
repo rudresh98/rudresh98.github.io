@@ -12,6 +12,7 @@ import {
   snugboxScreenSizes as sizes,
 } from "@/lib/snugbox-screens";
 import { Page, PageIntro } from "@/components/portfolio/content";
+import { SnugboxLegalLinks } from "@/components/portfolio/snugbox-legal";
 import {
   AppCta,
   AppDownload,
@@ -57,6 +58,9 @@ function Snugbox() {
         <AppFeatures app={snugbox} icons={snugboxFeatureIcons} />
         <AppScreens app={snugbox} images={images} sizes={sizes} />
         <AppSteps app={snugbox} />
+        <div className="border-t border-border pb-16 pt-6">
+          <SnugboxLegalLinks />
+        </div>
       </Page>
       <AppCta app={snugbox} />
     </>

@@ -30,6 +30,7 @@ import {
 import { projects } from "@/lib/portfolio";
 import { roles } from "@/lib/roles";
 import { landingPages } from "@/lib/landing-pages";
+import { snugboxLegalPages } from "@/lib/snugbox-legal";
 import { courses } from "@/lib/training";
 import { enableFirebase } from "./firebase-env";
 
@@ -80,6 +81,7 @@ describe("Command index", () => {
         ...roles,
         ...landingPages,
         { to: "/guides" },
+        ...snugboxLegalPages,
       ].map((n) => ("to" in n ? n.to : n.path)),
     );
     expect(by("Projects").map((e) => e.href)).toEqual(

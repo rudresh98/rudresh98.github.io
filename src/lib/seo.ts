@@ -15,6 +15,13 @@ import { deliveryRegions, roleFaqs, roles, type Role } from "./roles";
 import { landingPages, type LandingPage } from "./landing-pages";
 import { guideMarkdown, guides, type Guide } from "./guides";
 import {
+  getSnugboxLegalPage,
+  snugboxLegalPages,
+  snugboxLegalText,
+  snugboxLegalUpdated,
+  type SnugboxLegalPage,
+} from "./snugbox-legal";
+import {
   alternatesFor,
   defaultLocale,
   fmt,
@@ -77,6 +84,11 @@ export function canonicalUrl(path: string) {
   return absoluteUrl(canonicalPath(path));
 }
 
+const legalSeo = (id: SnugboxLegalPage["id"]) => ({
+  title: getSnugboxLegalPage(id).seoTitle,
+  description: getSnugboxLegalPage(id).description,
+});
+
 // Search titles (≤60 chars) and descriptions (≤160 chars) per static page, written for training
 // clients, project clients, and recruiters in remote/global and India searches.
 export const pageSeo = {
@@ -108,6 +120,9 @@ export const pageSeo = {
     description:
       "Snugbox is an Android app by Rudresh Oza for saving links from any app into collections, with automatic previews, a Focus mode, and five color themes.",
   },
+  "/snugbox/privacy": legalSeo("privacy"),
+  "/snugbox/terms": legalSeo("terms"),
+  "/snugbox/support": legalSeo("support"),
   "/split-money": {
     title: "Split Money — Trip Expense Splitting App | Rudresh Oza",
     description:
@@ -328,6 +343,12 @@ export const sitePages: {
     changefreq: "yearly" as const,
   })),
   { path: "/snugbox", priority: 0.7, changefreq: "monthly" },
+  ...snugboxLegalPages.map((page) => ({
+    path: page.path,
+    priority: 0.3,
+    changefreq: "yearly" as const,
+    updated: snugboxLegalUpdated,
+  })),
   { path: "/split-money", priority: 0.7, changefreq: "monthly" },
   { path: "/certifications", priority: 0.7, changefreq: "monthly" },
   // Training is the primary selling page.
@@ -989,6 +1010,9 @@ export function llmsTxt() {
     "",
     "## Apps",
     ...apps.map((app) => line(app.name, app.path, app.description)),
+    ...snugboxLegalPages.map((page) =>
+      line(page.label, page.path, pageSeo[page.path].description),
+    ),
     "",
     "## Certifications",
     ...sortCertifications(certifications).map(
@@ -1036,6 +1060,13 @@ export function llmsFullTxt() {
         `${role.title} (${canonicalUrl(role.path)})`,
         role.intro,
         ...roleFaqs(role).map((faq) => `Q: ${faq.question}\nA: ${faq.answer}`),
+      ),
+    ),
+    "## Full text: Snugbox privacy, terms, and support",
+    ...snugboxLegalPages.flatMap((page) =>
+      section(
+        `${page.title} (${canonicalUrl(page.path)}), updated ${snugboxLegalUpdated}`,
+        snugboxLegalText(page),
       ),
     ),
     "## Full text: guides",

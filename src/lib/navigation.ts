@@ -5,6 +5,7 @@ import { certifications, sortCertifications } from "./certifications";
 import { canonicalPath } from "./seo";
 import { roleText, roles } from "./roles";
 import { landingPages } from "./landing-pages";
+import { snugboxLegalPages } from "./snugbox-legal";
 import { defaultLocale, fmt, localePath, type Locale } from "./i18n";
 import { messagesFor } from "./messages";
 
@@ -174,6 +175,13 @@ export function commandIndex(locale: Locale = defaultLocale): CommandEntry[] {
       keywords: ["guides", "blog", "articles", "FDE guide", "how to hire"],
       href: go("/guides"),
     },
+    ...snugboxLegalPages.map((page) => ({
+      id: `page:${page.path}`,
+      group: "Pages" as const,
+      label: page.label,
+      keywords: page.keywords,
+      href: go(page.path),
+    })),
     ...projects.map((project) => ({
       id: `project:${project.id}`,
       group: "Projects" as const,

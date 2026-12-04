@@ -36,6 +36,9 @@ import { Route as GuidesIndexRouteImport } from './routes/guides.index'
 import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsProjectIdRouteImport } from './routes/projects.$projectId'
+import { Route as SnugboxPrivacyRouteImport } from './routes/snugbox_.privacy'
+import { Route as SnugboxSupportRouteImport } from './routes/snugbox_.support'
+import { Route as SnugboxTermsRouteImport } from './routes/snugbox_.terms'
 import { Route as TrainingIndexRouteImport } from './routes/training.index'
 import { Route as TrainingCourseIdRouteImport } from './routes/training.$courseId'
 
@@ -180,6 +183,21 @@ const ProjectsProjectIdRoute = ProjectsProjectIdRouteImport.update({
   path: '/$projectId',
   getParentRoute: () => ProjectsRoute,
 } as any)
+const SnugboxPrivacyRoute = SnugboxPrivacyRouteImport.update({
+  id: '/snugbox_/privacy',
+  path: '/snugbox/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SnugboxSupportRoute = SnugboxSupportRouteImport.update({
+  id: '/snugbox_/support',
+  path: '/snugbox/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SnugboxTermsRoute = SnugboxTermsRouteImport.update({
+  id: '/snugbox_/terms',
+  path: '/snugbox/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrainingIndexRoute = TrainingIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -217,6 +235,9 @@ export interface FileRoutesByFullPath {
   '/training': typeof TrainingRouteWithChildren
   '/guides/$slug': typeof GuidesSlugRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/snugbox/privacy': typeof SnugboxPrivacyRoute
+  '/snugbox/support': typeof SnugboxSupportRoute
+  '/snugbox/terms': typeof SnugboxTermsRoute
   '/training/$courseId': typeof TrainingCourseIdRoute
   '/guides/': typeof GuidesIndexRoute
   '/projects/': typeof ProjectsIndexRoute
@@ -245,6 +266,9 @@ export interface FileRoutesByTo {
   '/split-money': typeof SplitMoneyRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/snugbox/privacy': typeof SnugboxPrivacyRoute
+  '/snugbox/support': typeof SnugboxSupportRoute
+  '/snugbox/terms': typeof SnugboxTermsRoute
   '/training/$courseId': typeof TrainingCourseIdRoute
   '/guides': typeof GuidesIndexRoute
   '/projects': typeof ProjectsIndexRoute
@@ -277,6 +301,9 @@ export interface FileRoutesById {
   '/training': typeof TrainingRouteWithChildren
   '/guides/$slug': typeof GuidesSlugRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/snugbox_/privacy': typeof SnugboxPrivacyRoute
+  '/snugbox_/support': typeof SnugboxSupportRoute
+  '/snugbox_/terms': typeof SnugboxTermsRoute
   '/training/$courseId': typeof TrainingCourseIdRoute
   '/guides/': typeof GuidesIndexRoute
   '/projects/': typeof ProjectsIndexRoute
@@ -310,6 +337,9 @@ export interface FileRouteTypes {
     | '/training'
     | '/guides/$slug'
     | '/projects/$projectId'
+    | '/snugbox/privacy'
+    | '/snugbox/support'
+    | '/snugbox/terms'
     | '/training/$courseId'
     | '/guides/'
     | '/projects/'
@@ -338,6 +368,9 @@ export interface FileRouteTypes {
     | '/split-money'
     | '/guides/$slug'
     | '/projects/$projectId'
+    | '/snugbox/privacy'
+    | '/snugbox/support'
+    | '/snugbox/terms'
     | '/training/$courseId'
     | '/guides'
     | '/projects'
@@ -369,6 +402,9 @@ export interface FileRouteTypes {
     | '/training'
     | '/guides/$slug'
     | '/projects/$projectId'
+    | '/snugbox_/privacy'
+    | '/snugbox_/support'
+    | '/snugbox_/terms'
     | '/training/$courseId'
     | '/guides/'
     | '/projects/'
@@ -399,6 +435,9 @@ export interface RootRouteChildren {
   SnugboxRoute: typeof SnugboxRoute
   SplitMoneyRoute: typeof SplitMoneyRoute
   TrainingRoute: typeof TrainingRouteWithChildren
+  SnugboxPrivacyRoute: typeof SnugboxPrivacyRoute
+  SnugboxSupportRoute: typeof SnugboxSupportRoute
+  SnugboxTermsRoute: typeof SnugboxTermsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -592,6 +631,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsProjectIdRouteImport
       parentRoute: typeof ProjectsRoute
     }
+    '/snugbox_/privacy': {
+      id: '/snugbox_/privacy'
+      path: '/snugbox/privacy'
+      fullPath: '/snugbox/privacy'
+      preLoaderRoute: typeof SnugboxPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/snugbox_/support': {
+      id: '/snugbox_/support'
+      path: '/snugbox/support'
+      fullPath: '/snugbox/support'
+      preLoaderRoute: typeof SnugboxSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/snugbox_/terms': {
+      id: '/snugbox_/terms'
+      path: '/snugbox/terms'
+      fullPath: '/snugbox/terms'
+      preLoaderRoute: typeof SnugboxTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/training/': {
       id: '/training/'
       path: '/'
@@ -674,6 +734,9 @@ const rootRouteChildren: RootRouteChildren = {
   SnugboxRoute: SnugboxRoute,
   SplitMoneyRoute: SplitMoneyRoute,
   TrainingRoute: TrainingRouteWithChildren,
+  SnugboxPrivacyRoute: SnugboxPrivacyRoute,
+  SnugboxSupportRoute: SnugboxSupportRoute,
+  SnugboxTermsRoute: SnugboxTermsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

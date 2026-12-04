@@ -6,14 +6,17 @@ import {
   Bot,
   BriefcaseBusiness,
   CodeXml,
+  FileText,
   Globe,
   MapPin,
   UserRoundCheck,
   FolderKanban,
   GraduationCap,
   House,
+  LifeBuoy,
   Mail,
   Rocket,
+  ShieldCheck,
   Smartphone,
   Sparkles,
   UserRound,
@@ -23,10 +26,11 @@ import {
 import type { PagePath } from "./navigation";
 import type { LandingPath } from "./landing-pages";
 import type { Role } from "./roles";
+import type { SnugboxLegalPath } from "./snugbox-legal";
 
 // Decorative, monochrome symbols keyed by page path; page labels remain the accessible names.
 export const navigationIcons: Record<
-  PagePath | Role["path"] | LandingPath | "/guides",
+  PagePath | Role["path"] | LandingPath | "/guides" | SnugboxLegalPath,
   LucideIcon
 > = {
   "/": House,
@@ -52,4 +56,7 @@ export const navigationIcons: Record<
   "/full-stack-developer-karnataka": MapPin,
   "/full-stack-developer-indore": MapPin,
   "/guides": BookOpen,
+  "/snugbox/privacy": ShieldCheck,
+  "/snugbox/terms": FileText,
+  "/snugbox/support": LifeBuoy,
 };
