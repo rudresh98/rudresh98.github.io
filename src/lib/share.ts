@@ -1,6 +1,8 @@
 // Browser-safe and asset-free: every target is a plain link, so the launcher works in prerendered HTML.
 import { apps } from "./apps";
 import { canonicalPath, canonicalUrl, site } from "./seo";
+import { defaultLocale, fmt, localePath, type Locale } from "./i18n";
+import { messagesFor } from "./messages";
 
 export interface ShareLink {
   url: string;
@@ -16,7 +18,10 @@ export const homeShare: ShareLink = {
 };
 // An app page with its own preview card shares itself so that card shows; every other page,
 // including an app page without a card, shares the homepage.
-export function shareLinkFor(pathname: string): ShareLink {
+export function shareLinkFor(
+  pathname: string,
+  locale: Locale = defaultLocale,
+): ShareLink {
   const app = apps.find(
     (candidate) =>
       candidate.shareImage &&
@@ -26,9 +31,16 @@ export function shareLinkFor(pathname: string): ShareLink {
     ? {
         url: canonicalUrl(app.path),
         text: `${app.name} — ${app.tagline}`,
-        label: `Share ${app.name}`,
+        label: fmt(messagesFor(locale).share.app, { app: app.name }),
       }
-    : homeShare;
+    : locale === defaultLocale
+      ? homeShare
+      : {
+          // The homepage in the visitor's language, so the link they send opens in the language they read.
+          url: canonicalUrl(localePath("/", locale)),
+          text: messagesFor(locale).seo.titleSuffix,
+          label: messagesFor(locale).share.site,
+        };
 }
 
 export type ShareTargetId =

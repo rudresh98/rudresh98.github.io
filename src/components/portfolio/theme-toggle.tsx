@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import { ThemeToggleButton2 } from "@/components/ui/skiper-ui/skiper4";
 import { THEME_EVENT, THEME_STORAGE_KEY } from "@/lib/theme";
 import { toggleThemeWithReveal } from "./theme-reveal";
+import { useI18n } from "./i18n";
 
 export function ThemeToggle() {
   const [dark, setDark] = useState(false);
+  const { t } = useI18n();
   useEffect(
     () => () => document.documentElement.classList.remove("theme-changing"),
     [],
@@ -39,7 +41,7 @@ export function ThemeToggle() {
     };
   }, []);
 
-  const label = dark ? "Switch to light mode" : "Switch to dark mode";
+  const label = dark ? t.chrome.switchToLight : t.chrome.switchToDark;
   return (
     <ThemeToggleButton2
       isDark={dark}

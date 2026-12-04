@@ -32,7 +32,7 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import resume from "@/assets/rudresh-oza-resume.pdf";
-import { authCopy } from "@/lib/auth";
+import { fmt } from "@/lib/i18n";
 import {
   commandGroups,
   commandIndex,
@@ -43,6 +43,7 @@ import {
 import { navigationIcons } from "@/lib/navigation-icons";
 import { toggleThemeWithReveal } from "./theme-reveal";
 import { useAuth } from "./auth";
+import { useI18n } from "./i18n";
 
 type PaletteState = { open: boolean; setOpen: (open: boolean) => void };
 const PaletteContext = createContext<PaletteState>({
@@ -102,7 +103,8 @@ export function CommandPaletteProvider({
 export function CommandPalette() {
   const { open, setOpen } = useCommandPalette();
   const router = useRouter();
-  const entries = useMemo(commandIndex, []);
+  const { t, locale } = useI18n();
+  const entries = useMemo(() => commandIndex(locale), [locale]);
   const auth = useAuth();
   const signedIn = auth.status === "signed-in";
   const [status, setStatus] = useState("");
@@ -132,9 +134,9 @@ export function CommandPalette() {
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(socialLinks.email);
-      setStatus(`Copied ${socialLinks.email}`);
+      setStatus(fmt(t.palette.copied, { email: socialLinks.email }));
     } catch {
-      setStatus(`Email: ${socialLinks.email}`);
+      setStatus(fmt(t.palette.emailIs, { email: socialLinks.email }));
     }
   };
 
@@ -143,20 +145,20 @@ export function CommandPalette() {
       <Dialog.Portal>
         <Dialog.Overlay className="palette-overlay" />
         <Dialog.Content className="palette" aria-describedby={undefined}>
-          <Dialog.Title className="sr-only">Search the site</Dialog.Title>
+          <Dialog.Title className="sr-only">{t.chrome.searchSite}</Dialog.Title>
           <Command className="palette-command" loop>
             <CommandInput
-              placeholder="Search pages, projects, courses, certifications…"
+              placeholder={t.palette.placeholder}
               className="palette-input"
             />
             <CommandList className="palette-list">
               <CommandEmpty className="palette-empty">
-                No matches. Try “GenAI”, “Databricks”, or “contact”.
+                {t.palette.empty}
               </CommandEmpty>
               {commandGroups.map((group) => (
                 <CommandGroup
                   key={group}
-                  heading={group}
+                  heading={t.palette.groups[group]}
                   className="palette-group"
                 >
                   {entries
@@ -164,7 +166,9 @@ export function CommandPalette() {
                     .map((entry) => {
                       const Icon =
                         entry.group === "Pages"
-                          ? navigationIcons[entry.href as PagePath]
+                          ? navigationIcons[
+                              entry.id.slice("page:".length) as PagePath
+                            ]
                           : groupIcons[entry.group];
                       return (
                         <CommandItem
@@ -191,7 +195,7 @@ export function CommandPalette() {
                           {entry.external && (
                             <ArrowUpRight
                               className="palette-item-external"
-                              aria-label="opens in a new tab"
+                              aria-label={t.palette.opensInNewTab}
                             />
                           )}
                         </CommandItem>
@@ -199,7 +203,10 @@ export function CommandPalette() {
                     })}
                 </CommandGroup>
               ))}
-              <CommandGroup heading="Actions" className="palette-group">
+              <CommandGroup
+                heading={t.palette.groups.Actions}
+                className="palette-group"
+              >
                 <CommandItem
                   value="action:resume"
                   keywords={["download", "resume", "cv", "pdf"]}
@@ -209,7 +216,9 @@ export function CommandPalette() {
                   <span className="palette-item-icon" aria-hidden="true">
                     <Download />
                   </span>
-                  <span className="palette-item-label">Download resume</span>
+                  <span className="palette-item-label">
+                    {t.chrome.downloadResume}
+                  </span>
                   <span className="palette-item-meta">PDF</span>
                 </CommandItem>
                 <CommandItem
@@ -228,7 +237,9 @@ export function CommandPalette() {
                   <span className="palette-item-icon" aria-hidden="true">
                     <SunMoon />
                   </span>
-                  <span className="palette-item-label">Toggle theme</span>
+                  <span className="palette-item-label">
+                    {t.palette.toggleTheme}
+                  </span>
                 </CommandItem>
                 {auth.status !== "disabled" && (
                   <CommandItem
@@ -249,7 +260,7 @@ export function CommandPalette() {
                       {signedIn ? <LogOut /> : <LogIn />}
                     </span>
                     <span className="palette-item-label">
-                      {signedIn ? authCopy.signOut : authCopy.signIn}
+                      {signedIn ? t.palette.signOut : t.palette.signIn}
                     </span>
                     {signedIn && auth.user?.email && (
                       <span className="palette-item-meta">
@@ -267,7 +278,9 @@ export function CommandPalette() {
                   <span className="palette-item-icon" aria-hidden="true">
                     <Copy />
                   </span>
-                  <span className="palette-item-label">Copy email</span>
+                  <span className="palette-item-label">
+                    {t.palette.copyEmail}
+                  </span>
                   <span className="palette-item-meta">{socialLinks.email}</span>
                 </CommandItem>
                 <CommandItem
@@ -288,7 +301,7 @@ export function CommandPalette() {
                   <span className="palette-item-label">LinkedIn</span>
                   <ArrowUpRight
                     className="palette-item-external"
-                    aria-label="opens in a new tab"
+                    aria-label={t.palette.opensInNewTab}
                   />
                 </CommandItem>
                 <CommandItem
@@ -309,7 +322,7 @@ export function CommandPalette() {
                   <span className="palette-item-label">GitHub</span>
                   <ArrowUpRight
                     className="palette-item-external"
-                    aria-label="opens in a new tab"
+                    aria-label={t.palette.opensInNewTab}
                   />
                 </CommandItem>
               </CommandGroup>
@@ -320,7 +333,8 @@ export function CommandPalette() {
               </span>
               <span className="palette-hints" aria-hidden="true">
                 <kbd>↑</kbd>
-                <kbd>↓</kbd> navigate <kbd>↵</kbd> open <kbd>esc</kbd> close
+                <kbd>↓</kbd> {t.palette.navigate} <kbd>↵</kbd> {t.palette.open}{" "}
+                <kbd>esc</kbd> {t.palette.close}
               </span>
             </div>
           </Command>

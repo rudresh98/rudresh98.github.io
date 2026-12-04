@@ -22,7 +22,7 @@ describe("Canonical URLs", () => {
   });
   it("emits one canonical link and matching og:url per page", () => {
     const head = pageHead("About", "Description", "/about");
-    expect(head.links).toEqual([
+    expect(head.links.filter((link) => link.rel === "canonical")).toEqual([
       { rel: "canonical", href: "https://rudresh98.github.io/about/" },
     ]);
     expect(head.meta).toContainEqual({

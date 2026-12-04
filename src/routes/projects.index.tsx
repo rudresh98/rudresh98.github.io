@@ -5,6 +5,7 @@ import {
   projectListJsonLd,
   breadcrumbJsonLd,
 } from "@/lib/seo";
+import { navText } from "@/lib/navigation";
 import { Page } from "@/components/portfolio/content";
 import { ProjectGrid, Collaboration } from "@/components/portfolio/work";
 import { AppBand } from "@/components/portfolio/app-showcase";
@@ -17,22 +18,28 @@ import {
 } from "@/lib/split-money-screens";
 
 export const Route = createFileRoute("/projects/")({
-  head: () =>
-    pageHead(
+  head: ({ match }) => {
+    const locale = match.context.locale;
+    return pageHead(
       pageSeo["/projects"].title,
       pageSeo["/projects"].description,
       "/projects",
       {
         fullTitle: true,
+        locale,
         jsonLd: [
-          projectListJsonLd(),
-          breadcrumbJsonLd([
-            { name: "Home", path: "/" },
-            { name: "Projects", path: "/projects" },
-          ]),
+          projectListJsonLd(locale),
+          breadcrumbJsonLd(
+            [
+              { name: navText("/", locale).label, path: "/" },
+              { name: navText("/projects", locale).label, path: "/projects" },
+            ],
+            locale,
+          ),
         ],
       },
-    ),
+    );
+  },
   component: Projects,
 });
 function Projects() {

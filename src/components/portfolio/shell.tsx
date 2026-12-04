@@ -15,11 +15,13 @@ import resume from "@/assets/rudresh-oza-resume.pdf";
 import { profile } from "@/lib/portfolio";
 import { prefersReducedMotion } from "@/lib/accessibility";
 import { utilityPages } from "@/lib/navigation";
-import { roles } from "@/lib/roles";
+import { roleText, roles } from "@/lib/roles";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
 import { AccountMenu } from "./account-menu";
 import { useCommandPalette, useShortcutLabel } from "./command-palette";
+import { useI18n } from "./i18n";
+import { LanguageLinks, LanguageMenu } from "./language-switcher";
 const RESUME_FILENAME = "Rudresh-Oza-Resume.pdf";
 
 export function TalkLink({
@@ -29,13 +31,14 @@ export function TalkLink({
   onClick?: () => void;
   className?: string;
 }) {
+  const { t } = useI18n();
   return (
     <Link
       to="/contact"
       onClick={onClick}
       className={cn("header-cta", className)}
     >
-      Let's Talk
+      {t.chrome.letsTalk}
       <span className="header-cta-icon" aria-hidden="true">
         <ArrowUpRight />
       </span>
@@ -46,16 +49,17 @@ export function TalkLink({
 function SearchTrigger() {
   const { setOpen } = useCommandPalette();
   const shortcut = useShortcutLabel();
+  const { t } = useI18n();
   return (
     <button
       type="button"
       className="header-search"
       onClick={() => setOpen(true)}
-      aria-label="Search the site"
+      aria-label={t.chrome.searchSite}
       aria-keyshortcuts="Meta+K Control+K"
     >
       <Search aria-hidden="true" />
-      <span className="header-search-label">Search</span>
+      <span className="header-search-label">{t.chrome.search}</span>
       <kbd aria-hidden="true">{shortcut}</kbd>
     </button>
   );
@@ -63,6 +67,7 @@ function SearchTrigger() {
 
 // Page links live in the bottom dock; the top bar keeps identity, search, and quick actions.
 export function Header() {
+  const { t } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 16);
@@ -83,7 +88,7 @@ export function Header() {
           to="/"
           activeOptions={{ exact: true }}
           className="header-brand"
-          aria-label="Rudresh Oza home"
+          aria-label={t.chrome.homeLabel}
         >
           <span className="monogram">
             RO<span className="text-primary">.</span>
@@ -103,12 +108,13 @@ export function Header() {
             <a
               href={resume}
               download={RESUME_FILENAME}
-              aria-label="Download resume (PDF)"
-              title="Download resume (PDF)"
+              aria-label={t.chrome.downloadResumePdf}
+              title={t.chrome.downloadResumePdf}
             >
               <Download />
             </a>
           </Button>
+          <LanguageMenu />
           <ThemeToggle />
           <AccountMenu />
           <TalkLink className="hidden sm:inline-flex" />
@@ -119,6 +125,7 @@ export function Header() {
 }
 
 export function SocialLinks() {
+  const { t } = useI18n();
   return (
     <div className="flex items-center gap-4">
       <a
@@ -141,7 +148,7 @@ export function SocialLinks() {
       </a>
       <a
         href={`mailto:${profile.email}`}
-        aria-label="Email Rudresh"
+        aria-label={t.chrome.emailRudresh}
         className="text-muted-foreground hover:text-primary"
       >
         <Mail size={17} />
@@ -150,6 +157,7 @@ export function SocialLinks() {
   );
 }
 export function Footer() {
+  const { t, locale } = useI18n();
   return (
     <footer className="border-t border-border py-9">
       <div className="container-shell">
@@ -167,8 +175,8 @@ export function Footer() {
           <Button
             variant="ghost"
             size="icon"
-            aria-label="Back to top"
-            title="Back to top"
+            aria-label={t.chrome.backToTop}
+            title={t.chrome.backToTop}
             onClick={() =>
               window.scrollTo({
                 top: 0,
@@ -180,36 +188,35 @@ export function Footer() {
           </Button>
         </div>
         <nav
-          aria-label="Hire by role"
+          aria-label={t.chrome.hireByRole}
           className="mt-7 flex flex-wrap gap-x-5 gap-y-2 border-t border-border pt-5 text-xs"
         >
-          <span className="text-muted-foreground">Hire:</span>
+          <span className="text-muted-foreground">{t.chrome.hire}</span>
           {roles.map((role) => (
             <Link key={role.id} to={role.path}>
-              {role.title}
+              {roleText(role, locale).title}
             </Link>
           ))}
         </nav>
+        <LanguageLinks />
         <div className="mt-5 flex flex-wrap justify-between gap-3 border-t border-border pt-5 text-[0.625rem] text-muted-foreground">
           <p>© {new Date().getFullYear()} Rudresh Oza</p>
           {utilityPages.map((page) => (
             <p key={page.to}>
-              <Link to={page.to}>{page.label}</Link>
+              <Link to={page.to}>{t.nav[page.to].label}</Link>
             </p>
           ))}
           <p className="flex items-center gap-1">
-            Made with
+            {t.chrome.madeWith}
             <Heart
               size={11}
               className="fill-primary text-primary"
               aria-hidden="true"
             />
-            <span className="sr-only">love</span> in India
+            <span className="sr-only">{t.chrome.love}</span> {t.chrome.inIndia}
           </p>
-          <p>
-            Building thoughtful software, intelligent systems, and scalable
-            digital products.
-          </p>
+          <p>{t.chrome.footerTagline}</p>
+          {locale !== "en" && <p>{t.chrome.translationNote}</p>}
         </div>
       </div>
     </footer>

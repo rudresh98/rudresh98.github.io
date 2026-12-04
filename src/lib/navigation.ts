@@ -3,7 +3,9 @@ import { profile, projects } from "./portfolio";
 import { courses, coursePath } from "./training";
 import { certifications, sortCertifications } from "./certifications";
 import { canonicalPath } from "./seo";
-import { roles } from "./roles";
+import { roleText, roles } from "./roles";
+import { defaultLocale, fmt, localePath, type Locale } from "./i18n";
+import { messagesFor } from "./messages";
 
 export const navigation = [
   {
@@ -96,8 +98,16 @@ export function navCount(path: string) {
 }
 // Dock hover previews frame the real page with ?preview=1, which hides the dock and palette inside it.
 // The trailing-slash path loads the prerendered page directly instead of through a GitHub Pages redirect.
-export function previewHref(path: string) {
-  return `${canonicalPath(path)}?preview=1`;
+export function previewHref(path: string, locale: Locale = defaultLocale) {
+  return `${localePath(canonicalPath(path), locale)}?preview=1`;
+}
+// A page's label and summary in a language, filled with the live figures the summary mentions.
+export function navText(path: PagePath, locale: Locale = defaultLocale) {
+  const entry = messagesFor(locale).nav[path];
+  return {
+    label: entry.label,
+    summary: fmt(entry.summary, { years: profile.experience }),
+  };
 }
 export function isPreviewSearch(search: unknown) {
   const value =
@@ -120,29 +130,34 @@ export type CommandEntry = {
   external?: boolean;
 };
 
-// Everything the ⌘K palette can jump to, built from the same data modules every page renders.
-export function commandIndex(): CommandEntry[] {
+// Everything the ⌘K palette can jump to, built from the same data modules every page renders. Labels are in the
+// visitor's language; the English label stays a keyword so English searches still match.
+export function commandIndex(locale: Locale = defaultLocale): CommandEntry[] {
+  const t = messagesFor(locale);
+  // English keeps the plain paths the router already knows; other languages get their URL prefix.
+  const go = (path: string) =>
+    locale === defaultLocale ? path : localePath(path, locale);
   return [
     ...navigation.map((item) => ({
       id: `page:${item.to}`,
       group: "Pages" as const,
-      label: item.label,
-      keywords: [item.label],
-      href: item.to,
+      label: t.nav[item.to].label,
+      keywords: [item.label, t.nav[item.to].label],
+      href: go(item.to),
     })),
     ...utilityPages.map((page) => ({
       id: `page:${page.to}`,
       group: "Pages" as const,
-      label: page.label,
-      keywords: [page.label, ...page.keywords],
-      href: page.to,
+      label: t.nav[page.to].label,
+      keywords: [page.label, t.nav[page.to].label, ...page.keywords],
+      href: go(page.to),
     })),
     ...roles.map((role) => ({
       id: `page:${role.path}`,
       group: "Pages" as const,
-      label: `Hire a ${role.title}`,
-      keywords: [role.title, ...role.keywords],
-      href: role.path,
+      label: fmt(t.palette.hireRole, { role: roleText(role, locale).title }),
+      keywords: [role.title, roleText(role, locale).title, ...role.keywords],
+      href: go(role.path),
     })),
     ...projects.map((project) => ({
       id: `project:${project.id}`,
@@ -155,7 +170,7 @@ export function commandIndex(): CommandEntry[] {
         ...(project.client ? [project.client] : []),
         ...project.tags,
       ],
-      href: `/projects/${project.id}`,
+      href: go(`/projects/${project.id}`),
     })),
     ...courses.map((course) => ({
       id: `course:${course.id}`,
@@ -163,7 +178,7 @@ export function commandIndex(): CommandEntry[] {
       label: course.title,
       meta: course.category,
       keywords: [course.title, course.category, ...course.tools],
-      href: coursePath(course.id),
+      href: go(coursePath(course.id)),
     })),
     ...sortCertifications(certifications)
       .filter((cert) => cert.verifyUrl)

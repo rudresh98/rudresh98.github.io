@@ -37,6 +37,7 @@ Forward deployed in practice. Rudresh works inside client teams and carries a sy
 
 ## Capabilities and Constraints
 
+- Languages: English, Hindi, Simplified Chinese (also served to Singapore and Malaysia), Japanese, Malay, German, French, Spanish, Italian, Dutch, and Swedish. Home, About, Contact, Projects, and the three hire-by-role pages are translated; long-form case studies, course syllabi, and testimonials stay in English and are marked as such. A first-time visitor whose browser prefers one of these languages is sent to it once; picking a language in the switcher is remembered and always wins. Other languages are offered as Google Translate links that open Google's service on the visitor's click.
 - Pages: Home, About, Expertise, Experience, Projects with a case-study page per project, Certifications, Training with a page per course, the Snugbox and Split Money app pages, Contact, and Accessibility. A bottom dock and a ⌘K command palette reach every page.
 - Contact opens a validated, pre-filled email draft in the visitor's mail app. No sending service is configured, so nothing may claim a message was sent.
 - Optional Google sign-in only fills the header account control and empty Contact fields. The site has no other account features and must not imply any.

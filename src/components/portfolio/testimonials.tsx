@@ -4,6 +4,8 @@ import { motion, useReducedMotionConfig } from "motion/react";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { testimonials } from "@/lib/testimonials";
 import { Reveal } from "./motion";
+import { useI18n } from "./i18n";
+import { fmt } from "@/lib/i18n";
 
 // Quotes rotate through a swipeable carousel so every approved endorsement stays
 // reachable without stacking seven full-height cards down the page.
@@ -48,6 +50,8 @@ export function Testimonials() {
   };
 
   const total = testimonials.length;
+  const { t, contentLang } = useI18n();
+  const slideName = (n: number) => fmt(t.testimonials.slide, { n, total });
 
   return (
     <section
@@ -57,15 +61,20 @@ export function Testimonials() {
       <div className="container-shell section">
         <Reveal>
           <h2 id="testimonials-heading" className="section-heading">
-            Testimonials
+            {t.testimonials.heading}
           </h2>
+          {contentLang && (
+            <p className="section-description mt-3">
+              {t.testimonials.quotesNotice}
+            </p>
+          )}
         </Reveal>
         <Reveal delay={0.08}>
           <div
             className="testimonials-carousel"
             role="region"
             aria-roledescription="carousel"
-            aria-label="Testimonials"
+            aria-label={t.testimonials.carousel}
             onKeyDown={onKeyDown}
           >
             <div className="testimonials-viewport" ref={emblaRef}>
@@ -78,7 +87,7 @@ export function Testimonials() {
                       key={entry.id}
                       role="group"
                       aria-roledescription="slide"
-                      aria-label={`Testimonial ${index + 1} of ${total}`}
+                      aria-label={slideName(index + 1)}
                       aria-hidden={hidden || undefined}
                       inert={hidden || undefined}
                     >
@@ -100,14 +109,17 @@ export function Testimonials() {
                           <div className="testimonial-top">
                             <Quote size={23} aria-hidden="true" />
                           </div>
-                          <blockquote>
+                          <blockquote lang={contentLang}>
                             {entry.quote
                               .split("\n\n")
                               .map((paragraph, paragraphIndex) => (
                                 <p key={paragraphIndex}>{paragraph}</p>
                               ))}
                           </blockquote>
-                          <figcaption className="testimonial-attribution">
+                          <figcaption
+                            className="testimonial-attribution"
+                            lang={contentLang}
+                          >
                             {entry.name}
                           </figcaption>
                         </figure>
@@ -124,7 +136,10 @@ export function Testimonials() {
                     key={entry.id}
                     type="button"
                     className="testimonial-dot"
-                    aria-label={`Show testimonial ${index + 1} of ${total}`}
+                    aria-label={fmt(t.testimonials.show, {
+                      n: index + 1,
+                      total,
+                    })}
                     aria-current={current === index ? "true" : undefined}
                     onClick={() => embla?.scrollTo(index)}
                   />
@@ -139,7 +154,7 @@ export function Testimonials() {
                   <button
                     type="button"
                     className="testimonial-arrow"
-                    aria-label="Previous testimonial"
+                    aria-label={t.testimonials.previous}
                     onClick={() => embla?.scrollPrev()}
                   >
                     <ChevronLeft size={16} />
@@ -147,7 +162,7 @@ export function Testimonials() {
                   <button
                     type="button"
                     className="testimonial-arrow"
-                    aria-label="Next testimonial"
+                    aria-label={t.testimonials.next}
                     onClick={() => embla?.scrollNext()}
                   >
                     <ChevronRight size={16} />
@@ -156,7 +171,7 @@ export function Testimonials() {
               </div>
             </div>
             <p className="sr-only" aria-live="polite">
-              Showing testimonial {current + 1} of {total}
+              {fmt(t.testimonials.showing, { n: current + 1, total })}
             </p>
           </div>
         </Reveal>

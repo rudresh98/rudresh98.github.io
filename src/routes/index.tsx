@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { pageHead, pageSeo, profilePageJsonLd } from "@/lib/seo";
+import { pageHead, pageSeo, profilePageJsonLd, seoText } from "@/lib/seo";
 import { ProjectGrid, Collaboration } from "@/components/portfolio/work";
 import { AboutContent } from "@/components/portfolio/content";
 import { ArchitectureFlow } from "@/components/portfolio/visuals";
@@ -9,23 +9,21 @@ import { HomeStroke } from "@/components/portfolio/home-stroke";
 export const Route = createFileRoute("/")({
   // The SPA shell (404.html) is prerendered from this route with only the root server-rendered (ssr false here);
   // keep it out of the index instead of canonicalising it to Home.
-  head: ({ match }) =>
-    pageHead(pageSeo["/"].title, pageSeo["/"].description, "/", {
+  head: ({ match }) => {
+    const locale = match.context.locale;
+    return pageHead(pageSeo["/"].title, pageSeo["/"].description, "/", {
       fullTitle: true,
       type: "profile",
+      locale,
       noindex: match.ssr === false,
-      jsonLd: [
-        profilePageJsonLd(
-          "/",
-          "Rudresh Oza — Forward Deployed Engineer (FDE) portfolio",
-        ),
-      ],
-    }),
+      jsonLd: [profilePageJsonLd("/", seoText("/", locale).title, locale)],
+    });
+  },
   component: Index,
 });
 function Index() {
   return (
-    <main className="home-main">
+    <main id="main-content" tabIndex={-1} className="home-main">
       <HomeStroke />
       <div className="container-shell">
         <Hero />

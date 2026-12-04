@@ -6,7 +6,9 @@ import {
   courseListJsonLd,
   faqJsonLd,
 } from "@/lib/seo";
-import { trainingFaqs } from "@/lib/faq";
+import { getTrainingFaqs } from "@/lib/faq";
+import { useI18n } from "@/components/portfolio/i18n";
+import { fmt } from "@/lib/i18n";
 import { FaqSection } from "@/components/portfolio/faq";
 import { Page, PageIntro } from "@/components/portfolio/content";
 import {
@@ -19,7 +21,7 @@ import {
 import { achievements } from "@/lib/portfolio";
 
 export const Route = createFileRoute("/training/")({
-  head: () =>
+  head: ({ match }) =>
     pageHead(
       pageSeo["/training"].title,
       pageSeo["/training"].description,
@@ -32,26 +34,30 @@ export const Route = createFileRoute("/training/")({
             { name: "Home", path: "/" },
             { name: "Training", path: "/training" },
           ]),
-          faqJsonLd("/training", trainingFaqs),
+          faqJsonLd("/training", getTrainingFaqs(match.context.locale)),
         ],
       },
     ),
   component: Training,
 });
 function Training() {
+  const { t, locale, number } = useI18n();
   return (
     <>
       <Page>
         <PageIntro
-          eyebrow="Training & Mentoring"
-          title="Teaching What I Build in Production."
-          description={`${achievements.studentsTrained.toLocaleString("en-US")}+ students and professionals trained over ${achievements.trainingYears} years in full-stack web development and Generative AI, with dedicated tracks in backend and database design, cloud infrastructure, Databricks, and Forward Deployed Engineering.`}
+          eyebrow={t.intros.training.eyebrow}
+          title={t.intros.training.title}
+          description={fmt(t.intros.training.description, {
+            students: number(achievements.studentsTrained),
+            trainingYears: achievements.trainingYears,
+          })}
         />
         <TrainingStats />
         <CourseCards />
         <CourseComparison />
         <TrainingFormats />
-        <FaqSection faqs={trainingFaqs} eyebrow="Training questions" />
+        <FaqSection faqs={getTrainingFaqs(locale)} />
       </Page>
       <TrainingCta />
     </>

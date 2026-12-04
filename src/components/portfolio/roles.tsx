@@ -2,51 +2,62 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
+  countryName,
   deliveryRegions,
+  regionName,
   roleAreas,
   roleCertifications,
   roleCourse,
   roleFaqs,
   roleProjects,
+  roleText,
   roles,
   type Role,
 } from "@/lib/roles";
+import { fmt } from "@/lib/i18n";
 import { Page, PageIntro } from "./content";
 import { FaqSection } from "./faq";
 import { Reveal } from "./motion";
+import { RichText, useI18n } from "./i18n";
 
 // One landing page per hiring search. Everything shown is read from the portfolio data modules.
 export function RoleLanding({ role }: { role: Role }) {
   const course = roleCourse(role);
+  const { t, locale, contentLang } = useI18n();
+  const text = roleText(role, locale);
   return (
     <Page>
       <PageIntro
-        eyebrow={role.eyebrow}
-        title={role.title}
-        description={role.intro}
+        eyebrow={text.eyebrow}
+        title={text.title}
+        description={text.intro}
         actions={
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button asChild className="h-12 px-6 shadow-none">
               <Link to="/contact">
-                Contact me <ArrowUpRight />
+                {t.roles.contact} <ArrowUpRight />
               </Link>
             </Button>
             <Button asChild variant="outline" className="h-12 px-6 shadow-none">
-              <Link to="/projects">See the case studies</Link>
+              <Link to="/projects">{t.roles.seeCaseStudies}</Link>
             </Button>
           </div>
         }
       />
       <section className="section" aria-labelledby="role-work-heading">
         <Reveal>
-          <p className="eyebrow">Proof</p>
+          <p className="eyebrow">{t.roles.proofEyebrow}</p>
           <h2 id="role-work-heading" className="section-heading">
-            Work that shows it
+            {t.roles.workHeading}
           </h2>
         </Reveal>
         <ul className="mt-8 grid gap-6 md:grid-cols-3">
           {roleProjects(role).map((project) => (
-            <li key={project.id} className="border-t border-border pt-5">
+            <li
+              key={project.id}
+              className="border-t border-border pt-5"
+              lang={contentLang}
+            >
               <h3 className="text-base font-bold">
                 <Link
                   to="/projects/$projectId"
@@ -74,14 +85,14 @@ export function RoleLanding({ role }: { role: Role }) {
       </section>
       <section className="section" aria-labelledby="role-stack-heading">
         <Reveal>
-          <p className="eyebrow">Stack</p>
+          <p className="eyebrow">{t.roles.stackEyebrow}</p>
           <h2 id="role-stack-heading" className="section-heading">
-            What I build with
+            {t.roles.stackHeading}
           </h2>
         </Reveal>
         <div className="mt-8 grid gap-8 md:grid-cols-3">
           {roleAreas(role).map((area) => (
-            <div key={area.id}>
+            <div key={area.id} lang={contentLang}>
               <h3 className="text-base font-bold">{area.title}</h3>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">
                 {area.description}
@@ -97,22 +108,23 @@ export function RoleLanding({ role }: { role: Role }) {
       </section>
       <section className="section" aria-labelledby="role-regions-heading">
         <Reveal>
-          <p className="eyebrow">Where</p>
+          <p className="eyebrow">{t.roles.whereEyebrow}</p>
           <h2 id="role-regions-heading" className="section-heading">
-            Working with teams in the US, UK, Europe and China
+            {t.roles.whereHeading}
           </h2>
-          <p className="section-description">
-            Client work has been delivered across these regions, and I work
-            remotely from Jaipur, India on IST (UTC+5:30).
-          </p>
+          <p className="section-description">{t.roles.whereDescription}</p>
         </Reveal>
         <dl className="mt-8 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
           {deliveryRegions.map((entry) => (
             <div key={entry.region} className="border-t border-border pt-4">
-              <dt className="text-sm font-bold">{entry.region}</dt>
+              <dt className="text-sm font-bold">
+                {regionName(entry.region, locale)}
+              </dt>
               {entry.places.join(", ") !== entry.region && (
                 <dd className="mt-1 text-sm text-muted-foreground">
-                  {entry.places.join(", ")}
+                  {entry.places
+                    .map((place) => countryName(place, locale))
+                    .join(", ")}
                 </dd>
               )}
             </div>
@@ -121,14 +133,18 @@ export function RoleLanding({ role }: { role: Role }) {
       </section>
       <section className="section" aria-labelledby="role-proof-heading">
         <Reveal>
-          <p className="eyebrow">Credentials</p>
+          <p className="eyebrow">{t.roles.credentialsEyebrow}</p>
           <h2 id="role-proof-heading" className="section-heading">
-            Verified certifications
+            {t.roles.credentialsHeading}
           </h2>
         </Reveal>
         <ul className="mt-8 grid gap-4 md:grid-cols-2">
           {roleCertifications(role).map((cert) => (
-            <li key={cert.id} className="border-t border-border pt-4 text-sm">
+            <li
+              key={cert.id}
+              className="border-t border-border pt-4 text-sm"
+              lang={contentLang}
+            >
               <p className="font-bold">{cert.name}</p>
               <p className="mt-1 text-muted-foreground">
                 {cert.issuer}
@@ -140,7 +156,7 @@ export function RoleLanding({ role }: { role: Role }) {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Verify credential
+                      {t.roles.verify}
                     </a>
                   </>
                 )}
@@ -149,28 +165,37 @@ export function RoleLanding({ role }: { role: Role }) {
           ))}
         </ul>
         <p className="mt-8 text-sm text-muted-foreground">
-          I also teach this: see the{" "}
-          <Link to="/training/$courseId" params={{ courseId: role.courseId }}>
-            {course.title} course
-          </Link>
-          .
+          <RichText
+            template={t.roles.alsoTeach}
+            parts={{
+              course: (
+                <Link
+                  to="/training/$courseId"
+                  params={{ courseId: role.courseId }}
+                  lang={contentLang}
+                >
+                  {course.title}
+                </Link>
+              ),
+            }}
+          />
         </p>
       </section>
       <FaqSection
-        faqs={roleFaqs(role)}
-        eyebrow="Hiring questions"
-        title={`Hiring a ${role.title}`}
+        faqs={roleFaqs(role, locale)}
+        eyebrow={t.roles.faqEyebrow}
+        title={fmt(t.roles.faqTitle, { role: text.title })}
       />
       <nav
-        aria-label="Other roles"
+        aria-label={t.chrome.otherRoles}
         className="flex flex-wrap gap-x-6 gap-y-2 border-t border-border pb-16 pt-6 text-sm"
       >
-        <span className="text-muted-foreground">Also:</span>
+        <span className="text-muted-foreground">{t.chrome.also}</span>
         {roles
           .filter((other) => other.id !== role.id)
           .map((other) => (
             <Link key={other.id} to={other.path}>
-              {other.title}
+              {roleText(other, locale).title}
             </Link>
           ))}
       </nav>

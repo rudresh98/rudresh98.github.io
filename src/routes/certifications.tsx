@@ -5,6 +5,7 @@ import {
   breadcrumbJsonLd,
   certificationListJsonLd,
 } from "@/lib/seo";
+import { useI18n } from "@/components/portfolio/i18n";
 import { Page, PageIntro } from "@/components/portfolio/content";
 import { CertificationGrid } from "@/components/portfolio/certifications";
 import { Collaboration } from "@/components/portfolio/work";
@@ -29,13 +30,14 @@ export const Route = createFileRoute("/certifications")({
   component: Certifications,
 });
 function Certifications() {
+  const { t } = useI18n();
   return (
     <>
       <Page>
         <PageIntro
-          eyebrow="Credentials"
-          title="Certified Across Cloud, Data, and AI."
-          description="Industry certifications that back hands-on engineering work—each one verifiable with its issuer."
+          eyebrow={t.intros.certifications.eyebrow}
+          title={t.intros.certifications.title}
+          description={t.intros.certifications.description}
         />
         <CertificationGrid />
       </Page>

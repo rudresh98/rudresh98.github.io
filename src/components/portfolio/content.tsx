@@ -2,11 +2,13 @@ import { type ReactNode } from "react";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { fdeDefinition } from "@/lib/faq";
 import portrait from "@/assets/rudresh-oza.webp";
 import { Counter, Reveal } from "./motion";
+import { RichText, useI18n } from "./i18n";
 import { ExperienceRoute } from "./experience-route";
 import { achievements, profile, training } from "@/lib/portfolio";
+import { fdeDefinitionFor } from "@/lib/faq";
+import { fmt } from "@/lib/i18n";
 export function PageIntro({
   eyebrow,
   title,
@@ -38,13 +40,14 @@ export function PageIntro({
 }
 // Mirrors the Home hero's figure chrome; the frame crops the square upload to the illustration panel.
 export function AboutPortrait() {
+  const { t } = useI18n();
   return (
     <figure className="about-portrait">
       <div className="hero-map-head">
-        <span>Fig. 01 — Portrait</span>
+        <span>{t.about.figure}</span>
         <span className="hero-map-live">
           <i aria-hidden="true" />
-          Illustrated
+          {t.about.illustrated}
         </span>
       </div>
       <div className="about-portrait-stage">
@@ -55,7 +58,7 @@ export function AboutPortrait() {
           <div className="about-portrait-photo">
             <img
               src={portrait}
-              alt="Illustrated portrait of Rudresh Oza"
+              alt={t.about.portraitAlt}
               width={1024}
               height={1024}
               decoding="async"
@@ -65,9 +68,9 @@ export function AboutPortrait() {
         <p className="about-portrait-hub">
           <strong>
             <i aria-hidden="true" />
-            {profile.experience} years
+            {fmt(t.about.hubYears, { years: profile.experience })}
           </strong>
-          <span>Cloud &amp; GenAI</span>
+          <span>{t.about.hubCaption}</span>
         </p>
       </div>
       <figcaption className="about-portrait-caption">
@@ -75,80 +78,67 @@ export function AboutPortrait() {
         <span>{profile.role}</span>
         <span className="about-portrait-location">
           <MapPin size={11} aria-hidden="true" />
-          {profile.location} · {profile.timezone}
+          {t.site.location} · {profile.timezone}
         </span>
       </figcaption>
     </figure>
   );
 }
 export function Page({ children }: { children: ReactNode }) {
-  return <main className="container-shell min-h-[65vh]">{children}</main>;
+  return (
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="container-shell min-h-[65vh]"
+    >
+      {children}
+    </main>
+  );
 }
-export const principles = [
-  [
-    "Scalable by Design",
-    "Build maintainable systems that evolve with business requirements.",
-  ],
-  [
-    "AI with Purpose",
-    "Use language models and agentic workflows to solve practical problems.",
-  ],
-  [
-    "Reliable in Production",
-    "Prioritize observability, performance, and operational reliability.",
-  ],
-  [
-    "Ownership Beyond Code",
-    "Contribute across architecture, implementation, deployment, and improvement.",
-  ],
-];
 export function AboutContent({ compact = false }: { compact?: boolean }) {
+  const { t, locale } = useI18n();
+  const a = t.about;
   return (
     <section className="section grid gap-12 md:grid-cols-2">
       <div>
-        <h2 className="section-heading">How I work</h2>
+        <h2 className="section-heading">{a.howIWork}</h2>
         <div className="content-prose mt-6">
-          {compact && <p>{fdeDefinition}</p>}
+          {compact && <p>{fdeDefinitionFor(locale)}</p>}
           {compact && (
             <p>
-              Hire me as a{" "}
-              <Link to="/forward-deployed-engineer">
-                Forward Deployed Engineer
-              </Link>
-              , a <Link to="/genai-developer">GenAI developer</Link>, or a{" "}
-              <Link to="/full-stack-developer">full-stack developer</Link> for
-              teams in the US, UK, Europe, and China.
+              <RichText
+                template={a.hireAs}
+                parts={{
+                  fde: (
+                    <Link to="/forward-deployed-engineer">
+                      {a.roleNames.fde}
+                    </Link>
+                  ),
+                  genai: <Link to="/genai-developer">{a.roleNames.genai}</Link>,
+                  fullstack: (
+                    <Link to="/full-stack-developer">
+                      {a.roleNames.fullstack}
+                    </Link>
+                  ),
+                }}
+              />
             </p>
           )}
-          <p>
-            I'm Rudresh, a software engineer with {profile.experience} years of
-            experience building web applications, enterprise software,
-            cloud-based platforms, and AI-powered solutions.
-          </p>
-          <p>
-            My work spans the full engineering lifecycle—from designing
-            interfaces and backend services to developing AI workflows and
-            improving production reliability.
-          </p>
-          {!compact && (
-            <p>
-              I enjoy solving complex problems, creating maintainable
-              architectures, and collaborating with distributed teams to deliver
-              products that create real business value.
-            </p>
-          )}
+          <p>{fmt(a.paragraph1, { years: profile.experience })}</p>
+          <p>{a.paragraph2}</p>
+          {!compact && <p>{a.paragraph3}</p>}
         </div>
         {compact && (
           <Button asChild variant="link" className="mt-5 px-0">
             <Link to="/about">
-              More about me <ArrowUpRight />
+              {a.moreAboutMe} <ArrowUpRight />
             </Link>
           </Button>
         )}
       </div>
       <div>
-        {principles.map(([title, text], i) => (
-          <Reveal key={title} delay={i * 0.06} className="principle flex gap-5">
+        {a.principles.map(({ title, text }, i) => (
+          <Reveal key={i} delay={i * 0.06} className="principle flex gap-5">
             <span className="pt-1 text-[0.625rem] text-primary">0{i + 1}</span>
             <div>
               <h3 className="text-sm font-bold">{title}</h3>
@@ -163,16 +153,15 @@ export function AboutContent({ compact = false }: { compact?: boolean }) {
   );
 }
 export function ExperienceContent() {
+  const { t, contentLang } = useI18n();
   return (
     <>
       <ExperienceRoute />
       <TrainingContent />
       <div className="border-t border-border pb-14 pt-8">
-        <p className="eyebrow">Education</p>
-        <h2 className="mt-4 text-lg font-bold">
-          Bachelor of Technology · Computer Science
-        </h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="eyebrow">{t.experienceExtras.education}</p>
+        <h2 className="mt-4 text-lg font-bold">{t.experienceExtras.degree}</h2>
+        <p className="mt-2 text-sm text-muted-foreground" lang={contentLang}>
           Poornima Institute of Engineering & Technology · Jaipur, India
         </p>
       </div>
@@ -180,6 +169,7 @@ export function ExperienceContent() {
   );
 }
 export function TrainingContent() {
+  const { t, contentLang } = useI18n();
   return (
     <Reveal className="border-t border-border pb-14 pt-8">
       <section
@@ -187,23 +177,29 @@ export function TrainingContent() {
         className="grid gap-10 md:grid-cols-[220px_1fr] md:gap-[50px]"
       >
         <div>
-          <p className="eyebrow">Training &amp; Mentoring</p>
+          <p className="eyebrow">{t.experienceExtras.trainingEyebrow}</p>
           <p className="mt-5 text-4xl font-semibold tracking-tight tabular-nums">
             <Counter value={achievements.studentsTrained} suffix="+" />
           </p>
-          <p className="mt-2 text-xs text-muted-foreground">Students trained</p>
+          <p className="mt-2 text-xs text-muted-foreground">
+            {t.experienceExtras.studentsTrained}
+          </p>
         </div>
         <div>
-          <h2 id="training-heading" className="text-xl font-bold">
-            {training.role}
-          </h2>
-          <p className="mt-2 text-sm text-muted-foreground">{training.span}</p>
-          <p className="mt-5 text-sm leading-7 text-muted-foreground">
-            {training.summary}
-          </p>
+          <div lang={contentLang}>
+            <h2 id="training-heading" className="text-xl font-bold">
+              {training.role}
+            </h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {training.span}
+            </p>
+            <p className="mt-5 text-sm leading-7 text-muted-foreground">
+              {training.summary}
+            </p>
+          </div>
           <Button asChild variant="link" className="mt-4 px-0">
             <Link to="/training">
-              View training &amp; courses <ArrowUpRight />
+              {t.experienceExtras.viewTraining} <ArrowUpRight />
             </Link>
           </Button>
         </div>

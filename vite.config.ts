@@ -7,6 +7,7 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import type { Plugin } from "vite";
 import { llmsTxt, sitemapXml } from "./src/lib/seo";
+import { localeCodes, localePath } from "./src/lib/i18n";
 
 // Emits sitemap.xml and llms.txt from portfolio data so every page is listed with its canonical URL.
 const sitemap: Plugin = {
@@ -38,7 +39,8 @@ export default defineConfig({
       autoSubfolderIndex: true,
       failOnError: true,
     },
-    pages: [{ path: "/" }],
+    // Each language has its own home page; crawling its links prerenders the rest of that language's pages.
+    pages: localeCodes.map((code) => ({ path: localePath("/", code) })),
     // Route-agnostic shell written to 404.html; GitHub Pages serves it for unknown URLs
     // and the client router renders the matching route or the not-found page.
     spa: {

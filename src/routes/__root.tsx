@@ -31,25 +31,33 @@ import {
   siteJsonLd,
 } from "@/lib/seo";
 import { isPreviewSearch } from "@/lib/navigation";
+import { languageRedirectScript, localeFromPath, localePath } from "@/lib/i18n";
+import { messagesFor } from "@/lib/messages";
+import {
+  LocaleProvider,
+  useI18n,
+  useRouteLocale,
+} from "@/components/portfolio/i18n";
 import portrait from "@/assets/rudresh-oza.webp";
 
 function NotFoundComponent() {
+  const { t } = useI18n();
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">
-          Page not found
+          {t.errors.notFoundTitle}
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          {t.errors.notFoundBody}
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            {t.errors.goHome}
           </Link>
         </div>
       </div>
@@ -60,6 +68,7 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
+  const { t, locale } = useI18n();
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
@@ -68,11 +77,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+          {t.errors.errorTitle}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back
-          home.
+          {t.errors.errorBody}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -82,13 +90,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            {t.errors.tryAgain}
           </button>
           <a
-            href="/"
+            href={localePath("/", locale)}
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            {t.errors.goHome}
           </a>
         </div>
       </div>
@@ -98,12 +106,16 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   {
-    head: () => ({
+    // The language comes from the URL prefix (/ja/...), so every route's head() can read it from context.
+    beforeLoad: ({ location }) => ({
+      locale: localeFromPath(location.publicHref),
+    }),
+    head: ({ match }) => ({
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
-        ...defaultMeta(),
-        { "script:ld+json": siteJsonLd(portrait) },
+        ...defaultMeta(match.context.locale),
+        { "script:ld+json": siteJsonLd(portrait, match.context.locale) },
       ],
       links: [
         {
@@ -140,11 +152,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 );
 
 function RootShell({ children }: { children: ReactNode }) {
+  const locale = useRouteLocale();
   return (
     // The boot script sets accessibility attributes on <html> before React hydrates.
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <HeadContent />
+        {/* First-time visitors whose browser prefers another language are sent to it before anything paints. */}
+        <ScriptOnce>{languageRedirectScript}</ScriptOnce>
         <ScriptOnce>{accessibilityBootScript}</ScriptOnce>
         {/* Analytics only runs in the deployed build, so local development never adds page views. */}
         {import.meta.env.PROD && (
@@ -175,6 +190,12 @@ function RootComponent() {
   useEffect(() => {
     document.documentElement.toggleAttribute("data-preview", preview);
   }, [preview]);
+  const locale = useRouteLocale();
+  const t = messagesFor(locale);
+  // The prerendered SPA shell is always English, so keep <html lang> in step with the URL after hydration.
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
   const [animate, setAnimate] = useState(false);
   const previous = useRef<string | null>(null);
 
@@ -186,28 +207,36 @@ function RootComponent() {
   }, [pathname]);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <AccessibilityProvider>
-        {/* Dock previews never load Firebase: sign-in is off inside them. */}
-        <AuthProvider disabled={preview}>
-          <CommandPaletteProvider disabled={preview}>
-            <Header />
-            <div
-              key={pathname}
-              className={animate ? "page-transition" : undefined}
-            >
-              <Outlet />
-            </div>
-            <Testimonials />
-            <Footer />
-            {!preview && <Dock />}
-            {!preview && <ShareLauncher pathname={pathname} />}
-            {/* Top center keeps sign-in messages clear of the bottom dock. */}
-            {!preview && <Toaster position="top-center" />}
-          </CommandPaletteProvider>
-        </AuthProvider>
-      </AccessibilityProvider>
-    </QueryClientProvider>
+    <LocaleProvider>
+      <QueryClientProvider client={queryClient}>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <AccessibilityProvider>
+          {/* Dock previews never load Firebase: sign-in is off inside them. */}
+          <AuthProvider disabled={preview}>
+            <CommandPaletteProvider disabled={preview}>
+              {/* First tab stop: lets keyboard and screen reader visitors skip the header. */}
+              {!preview && (
+                <a href="#main-content" className="skip-link">
+                  {t.chrome.skipToContent}
+                </a>
+              )}
+              <Header />
+              <div
+                key={pathname}
+                className={animate ? "page-transition" : undefined}
+              >
+                <Outlet />
+              </div>
+              <Testimonials />
+              <Footer />
+              {!preview && <Dock />}
+              {!preview && <ShareLauncher pathname={pathname} />}
+              {/* Top center keeps sign-in messages clear of the bottom dock. */}
+              {!preview && <Toaster position="top-center" />}
+            </CommandPaletteProvider>
+          </AuthProvider>
+        </AccessibilityProvider>
+      </QueryClientProvider>
+    </LocaleProvider>
   );
 }

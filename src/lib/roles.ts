@@ -4,7 +4,16 @@
 // countries); nothing here adds a figure, client, or credential.
 import { clientCountries } from "./client-countries";
 import { certifications } from "./certifications";
-import { fdeDefinition, list, type Faq } from "./faq";
+import { fdeDefinition, fdeDefinitionFor, list, type Faq } from "./faq";
+import {
+  defaultLocale,
+  fmt,
+  formatList,
+  formatNumber,
+  type Locale,
+} from "./i18n";
+import { messagesFor } from "./messages";
+import { en } from "./messages/en";
 import { achievements, profile, projects } from "./portfolio";
 import { featuredAreas, skills } from "./skills";
 import { coursePath, getCourse, type Course } from "./training";
@@ -143,37 +152,99 @@ export const roleCertifications = (role: Role) =>
 export const roleCourse = (role: Role) => getCourse(role.courseId)!;
 export const roleCoursePath = (role: Role) => coursePath(role.courseId);
 
-// Questions answered only from the data above; the same entries feed the visible FAQ and the FAQPage JSON-LD.
-export function roleFaqs(role: Role): Faq[] {
-  const shown = roleProjects(role).map((project) =>
-    project.client
-      ? `${project.title} (${project.client.split(" · ")[0]})`
-      : project.title,
+const roleKey = {
+  "forward-deployed-engineer": "fde",
+  "genai-developer": "genai",
+  "full-stack-developer": "fullstack",
+} as const;
+
+// A country's name in a language, found by its English name (the form the client-country data stores).
+export function countryName(name: string, locale: Locale) {
+  const code = (
+    Object.keys(en.site.countries) as (keyof typeof en.site.countries)[]
+  ).find((key) => en.site.countries[key] === name);
+  return code ? messagesFor(locale).site.countries[code] : name;
+}
+export function regionName(region: string, locale: Locale) {
+  return (
+    (messagesFor(locale).site.regions as Record<string, string>)[region] ??
+    region
   );
-  const areas = roleAreas(role);
-  const lead: Faq =
-    role.id === "forward-deployed-engineer"
-      ? {
-          question: "What is a Forward Deployed Engineer?",
-          answer: `${fdeDefinition} Rudresh Oza scopes the problem with users, builds and integrates the software, and stays through production rollout.`,
-        }
-      : {
-          question: `What does Rudresh Oza build as a ${role.id === "genai-developer" ? "GenAI developer" : "full-stack developer"}?`,
-          answer: `${areas[0]!.description} Examples: ${list(shown)}.`,
-        };
+}
+
+// A role page's headline copy in a language; English reproduces the strings above exactly.
+export function roleText(role: Role, locale: Locale = defaultLocale) {
+  const m = messagesFor(locale);
+  const text = m.roles[roleKey[role.id]];
+  const values = {
+    definition: fdeDefinitionFor(locale),
+    location: m.site.location,
+    years: profile.experience,
+    clients: formatNumber(achievements.clients, locale),
+  };
+  return {
+    label: text.label,
+    eyebrow: text.eyebrow,
+    title: text.title,
+    occupation: text.occupation,
+    intro: fmt(text.intro, values),
+  };
+}
+
+// Questions answered only from the data above; the same entries feed the visible FAQ and the FAQPage JSON-LD.
+export function roleFaqs(role: Role, locale: Locale = defaultLocale): Faq[] {
+  const m = messagesFor(locale);
+  const t = m.roles;
+  const text = t[roleKey[role.id]];
+  const examples = formatList(
+    roleProjects(role).map((project) =>
+      project.client
+        ? `${project.title} (${project.client.split(" · ")[0]})`
+        : project.title,
+    ),
+    locale,
+  );
+  const countries =
+    locale === defaultLocale
+      ? countryPhrase
+      : formatList(
+          (
+            Object.keys(m.site.countries) as (keyof typeof m.site.countries)[]
+          ).map((key) => m.site.countries[key]),
+          locale,
+        );
+  // English joins the availability sentence mid-sentence in lower case; other languages keep it as written.
+  const availability =
+    locale === defaultLocale
+      ? m.site.availability.toLowerCase()
+      : m.site.availability;
+  const values = {
+    definition: fdeDefinitionFor(locale),
+    examples,
+    countries,
+    availability,
+    location: m.site.location,
+    timezone: profile.timezone,
+    email: profile.email,
+    occupation: text.occupation,
+  };
+  const lead: Faq = {
+    question: text.leadQuestion,
+    answer: fmt(text.leadAnswer, values),
+  };
   return [
     lead,
     {
-      question: `Does Rudresh Oza work with ${role.id === "forward-deployed-engineer" ? "teams" : "companies"} in the US, UK, Europe, and China?`,
-      answer: `Yes. Client work has spanned ${countryPhrase}, and ${profile.availability.toLowerCase()}. He is based in ${profile.location} on ${profile.timezone}.`,
+      question: t.regionQuestion,
+      answer: fmt(t.regionAnswer, values),
     },
     {
-      question: `Which projects show his ${role.occupation} work?`,
-      answer: `${list(shown)}. Each has a case study with the architecture and what he contributed.`,
+      question: fmt(t.projectsQuestion, values),
+      answer: fmt(t.projectsAnswer, values),
     },
     {
-      question: `How can I hire Rudresh Oza as a ${role.occupation}?`,
-      answer: `Email ${profile.email}, use the contact page, or message him on LinkedIn. Including the role or project, timeline, and team size helps him reply with specifics.`,
+      question: fmt(t.hireQuestion, values),
+      answer: fmt(t.hireAnswer, values),
     },
   ];
 }

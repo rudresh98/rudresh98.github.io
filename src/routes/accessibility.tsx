@@ -7,9 +7,10 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup } from "@/components/ui/radio-group";
 import { Switch } from "@/components/ui/switch";
 import { Page, PageIntro } from "@/components/portfolio/content";
+import { RichText, useI18n } from "@/components/portfolio/i18n";
+import { fmt, localeCodes } from "@/lib/i18n";
 import { useAccessibility } from "@/components/portfolio/accessibility";
 import {
-  accessibilityFeatures,
   defaultPrefs,
   settingOptions,
   textSizeOptions,
@@ -38,10 +39,11 @@ export const Route = createFileRoute("/accessibility")({
 });
 function Accessibility() {
   const { prefs, systemReducedMotion, update, reset } = useAccessibility();
+  const { t } = useI18n();
   const [status, setStatus] = useState("");
   const save = (change: Partial<AccessibilityPrefs>) => {
     update(change);
-    setStatus("Saved on this device.");
+    setStatus(t.a11y.savedStatus);
   };
   const customized = (
     Object.keys(defaultPrefs) as (keyof AccessibilityPrefs)[]
@@ -49,9 +51,9 @@ function Accessibility() {
   return (
     <Page>
       <PageIntro
-        eyebrow="Accessibility"
-        title="Read this site your way."
-        description="Adjust text size, contrast, motion, and type. Changes apply instantly on every page and stay on this device."
+        eyebrow={t.intros.accessibility.eyebrow}
+        title={t.intros.accessibility.title}
+        description={t.intros.accessibility.description}
       />
       <section
         aria-labelledby="display-settings-heading"
@@ -59,14 +61,14 @@ function Accessibility() {
       >
         <div className="rounded-lg border border-border bg-card p-5 md:p-8">
           <h2 id="display-settings-heading" className="text-xl font-bold">
-            Display settings
+            {t.a11y.displayHeading}
           </h2>
           <p className="mt-2 text-sm leading-7 text-muted-foreground">
-            Saved in this browser only; nothing is sent anywhere.
+            {t.a11y.savedNote}
           </p>
 
           <h3 id="text-size-heading" className="mt-8 text-sm font-semibold">
-            Text size
+            {t.a11y.textSize}
           </h3>
           <RadioGroup
             value={prefs.textSize}
@@ -88,7 +90,9 @@ function Accessibility() {
                 >
                   Aa
                 </span>
-                <span className="text-sm font-semibold">{option.label}</span>
+                <span className="text-sm font-semibold">
+                  {t.a11y.sizes[option.value]}
+                </span>
                 <span className="text-xs text-muted-foreground">
                   {option.scale * 100}%
                 </span>
@@ -112,15 +116,14 @@ function Accessibility() {
                 >
                   <div>
                     <Label htmlFor={id} className="text-sm font-semibold">
-                      {option.label}
+                      {t.a11y.settings[option.key].label}
                     </Label>
                     <p
                       id={`${id}-description`}
                       className="mt-1 text-sm leading-6 text-muted-foreground"
                     >
-                      {option.description}
-                      {fromDevice &&
-                        " Your device already asks for reduced motion, so it stays on."}
+                      {t.a11y.settings[option.key].description}
+                      {fromDevice && ` ${t.a11y.deviceMotion}`}
                     </p>
                   </div>
                   <Switch
@@ -145,11 +148,11 @@ function Accessibility() {
               disabled={!customized}
               onClick={() => {
                 reset();
-                setStatus("Settings reset to defaults.");
+                setStatus(t.a11y.resetStatus);
               }}
             >
               <RotateCcw aria-hidden="true" />
-              Reset to defaults
+              {t.a11y.reset}
             </Button>
             <p role="status" className="text-sm text-muted-foreground">
               {status}
@@ -162,29 +165,34 @@ function Accessibility() {
         aria-labelledby="accessibility-statement-heading"
         className="border-t border-border pb-16 pt-10"
       >
-        <p className="eyebrow">Accessibility statement</p>
+        <p className="eyebrow">{t.a11y.statementEyebrow}</p>
         <h2 id="accessibility-statement-heading" className="section-heading">
-          What the site already does.
+          {t.a11y.statementHeading}
         </h2>
         <ul className="mt-8 grid gap-8 md:grid-cols-2">
-          {accessibilityFeatures.map((feature) => (
+          {t.a11y.features.map((feature) => (
             <li key={feature.title}>
               <h3 className="text-sm font-bold">{feature.title}</h3>
               <p className="mt-3 text-sm leading-7 text-muted-foreground">
-                {feature.detail}
+                {fmt(feature.detail, { count: localeCodes.length })}
               </p>
             </li>
           ))}
         </ul>
         <p className="mt-10 text-sm leading-7 text-muted-foreground">
-          Found something hard to use?{" "}
-          <a
-            href={`mailto:${profile.email}?subject=${encodeURIComponent("Accessibility feedback")}`}
-            className="font-semibold text-primary"
-          >
-            Email {profile.email}
-          </a>{" "}
-          and I'll look into it.
+          <RichText
+            template={t.a11y.feedback}
+            parts={{
+              link: (
+                <a
+                  href={`mailto:${profile.email}?subject=${encodeURIComponent(t.a11y.feedbackSubject)}`}
+                  className="font-semibold text-primary"
+                >
+                  {fmt(t.a11y.feedbackLink, { email: profile.email })}
+                </a>
+              ),
+            }}
+          />
         </p>
       </section>
     </Page>

@@ -10,6 +10,7 @@ import {
 } from "@/lib/portfolio-visuals";
 import type { Project } from "@/lib/portfolio";
 import { Reveal } from "./motion";
+import { useI18n } from "./i18n";
 import { SystemMap } from "./system-map";
 
 function Graph({ visual }: { visual: GraphVisual }) {
@@ -120,6 +121,7 @@ export function Architecture({
   detail?: boolean;
   visual?: ProjectVisual;
 }) {
+  const { t, contentLang } = useI18n();
   const visual = override ?? projectVisuals[project.id];
   if (!visual) return null;
   const frame = (canvas: ReactNode) => (
@@ -127,11 +129,13 @@ export function Architecture({
       className={`project-visual visual-${project.id}${visual.type === "system" ? " is-system" : ""}`}
     >
       <div className="visual-caption">
-        <span>Illustrative architecture</span>
+        <span>{t.work.illustrative}</span>
       </div>
-      <div className="preview-canvas">{canvas}</div>
+      <div className="preview-canvas" lang={contentLang}>
+        {canvas}
+      </div>
       <div className="visual-footer">
-        <span>{visual.title}</span>
+        <span lang={contentLang}>{visual.title}</span>
       </div>
     </div>
   );
@@ -152,6 +156,7 @@ export function ArchitectureFlow({ compact = false }: { compact?: boolean }) {
   const [active, setActive] = useState(0);
   const layer = architectureLayers[active] ?? architectureLayers[0];
   const reduced = useReducedMotionConfig();
+  const { t, contentLang } = useI18n();
   return (
     <Reveal
       className={compact ? "hero-system" : "section architecture-section"}
@@ -159,22 +164,20 @@ export function ArchitectureFlow({ compact = false }: { compact?: boolean }) {
       <div className="architecture-intro">
         {compact ? (
           <h2>
-            One system.
+            {t.work.layersLine1}
             <br />
-            <span className="text-primary">Many possibilities.</span>
+            <span className="text-primary">{t.work.layersLine2}</span>
           </h2>
         ) : (
           <>
-            <h2 className="section-heading">The layers I build across</h2>
-            <p className="section-description">
-              Select a layer to see what I do there
-            </p>
+            <h2 className="section-heading">{t.work.layersHeading}</h2>
+            <p className="section-description">{t.work.layersHint}</p>
           </>
         )}
       </div>
       <div
         className={`layer-flow ${compact ? "layer-flow-compact" : ""}`}
-        aria-label="Engineering layers"
+        aria-label={t.work.layersLabel}
       >
         {architectureLayers.map((item, i) => {
           const Icon = icons[item.icon];
@@ -208,7 +211,7 @@ export function ArchitectureFlow({ compact = false }: { compact?: boolean }) {
                 }
               >
                 <Icon size={compact ? 18 : 24} />
-                <span>{item.label}</span>
+                <span lang={contentLang}>{item.label}</span>
               </Button>
               {i < architectureLayers.length - 1 && (
                 <span className="flow-connector" aria-hidden="true" />
@@ -221,11 +224,13 @@ export function ArchitectureFlow({ compact = false }: { compact?: boolean }) {
         className="layer-description"
         id={`layer-description-${compact ? "hero" : "main"}`}
       >
-        <span className="text-primary">{layer.label}</span>
-        <p>{layer.description}</p>
+        <span className="text-primary" lang={contentLang}>
+          {layer.label}
+        </span>
+        <p lang={contentLang}>{layer.description}</p>
       </div>
       {compact && (
-        <span className="system-caption">Full stack · Cloud · AI · Data</span>
+        <span className="system-caption">{t.work.layersCaption}</span>
       )}
     </Reveal>
   );

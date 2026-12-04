@@ -15,13 +15,17 @@ import { clientCountries } from "@/lib/client-countries";
 import fallback from "@/assets/earth-fallback.webp";
 import { Reveal } from "./motion";
 import { useReducedMotionSetting } from "./accessibility";
+import { useI18n } from "./i18n";
+import { fmt } from "@/lib/i18n";
+import { countryName } from "@/lib/roles";
 const Scene = lazy(() => import("./client-globe-scene"));
 function StaticEarth() {
+  const { t } = useI18n();
   return (
     <img
       className="globe-fallback"
       src={fallback}
-      alt="Earth showing the continents"
+      alt={t.globe.earthAlt}
       width={640}
       height={640}
       loading="lazy"
@@ -58,6 +62,9 @@ export function ClientGlobe() {
   const [supported, setSupported] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  const { t, locale } = useI18n();
+  // Country names are translated; Indian city names stay as written, so only those are marked English.
+  const nameOf = (name: string) => countryName(name, locale);
   const [colors, setColors] = useState({ marker: "", ring: "", light: "" });
   const drag = useRef(0);
   const pointer = useRef<{ id: number; x: number } | null>(null);
@@ -96,13 +103,10 @@ export function ClientGlobe() {
     >
       <Reveal className="client-globe-intro">
         <h2 id="client-globe-heading" className="section-heading">
-          Clients in eight countries
+          {t.globe.heading}
         </h2>
-        <p className="section-description mt-5">
-          Including nine cities in India. Select a place to turn the globe to
-          it.
-        </p>
-        <div className="client-countries" aria-label="Client countries">
+        <p className="section-description mt-5">{t.globe.description}</p>
+        <div className="client-countries" aria-label={t.globe.countriesLabel}>
           {clientCountries.map((country) => (
             <Button
               key={country.code}
@@ -112,7 +116,7 @@ export function ClientGlobe() {
               className="client-country"
             >
               <MapPin size={15} aria-hidden="true" />
-              <span>{country.name}</span>
+              <span>{nameOf(country.name)}</span>
               <ArrowUpRight size={14} aria-hidden="true" />
             </Button>
           ))}
@@ -122,7 +126,9 @@ export function ClientGlobe() {
         <div
           className="client-globe-canvas"
           role="img"
-          aria-label={`Earth with client country markers; ${selected.name} selected`}
+          aria-label={fmt(t.globe.canvasLabel, {
+            country: nameOf(selected.name),
+          })}
           onPointerDown={(event) => {
             if (event.pointerType === "mouse") event.preventDefault();
             pointer.current = { id: event.pointerId, x: event.clientX };
@@ -164,22 +170,20 @@ export function ClientGlobe() {
         <div className="globe-caption">
           <span>
             <i aria-hidden="true" />
-            {selected.name}
+            <span>{nameOf(selected.name)}</span>
           </span>
           <Button
             variant="ghost"
             size="icon"
-            aria-label={
-              paused ? "Resume globe rotation" : "Pause globe rotation"
-            }
+            aria-label={paused ? t.globe.resume : t.globe.pause}
             disabled={reduced || !supported || failed || !ready}
             onClick={() => setPaused((p) => !p)}
-            title={paused ? "Resume rotation" : "Pause rotation"}
+            title={paused ? t.globe.resume : t.globe.pause}
           >
             {paused || reduced ? <Play size={15} /> : <Pause size={15} />}
           </Button>
         </div>
-        <p className="globe-credit">Earth imagery: NASA Earth Observatory</p>
+        <p className="globe-credit">{t.globe.credit}</p>
       </div>
     </section>
   );

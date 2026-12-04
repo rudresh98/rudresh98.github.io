@@ -14,6 +14,7 @@ import {
   sitePages,
 } from "@/lib/seo";
 import { courses } from "@/lib/training";
+import { isTranslatedPath, localeCodes } from "@/lib/i18n";
 import { courseFaqs } from "@/lib/faq";
 import { roleFaqs, roles, deliveryRegions } from "@/lib/roles";
 
@@ -115,7 +116,11 @@ describe("Crawl files", () => {
   it("stamps every sitemap URL with the content date and ranks Training as the selling page", () => {
     const xml = sitemapXml();
     expect(contentUpdated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(xml.match(/<lastmod>/g)).toHaveLength(sitePages.length);
+    // Translated pages are listed once per language; every other page once.
+    const translated = sitePages.filter((p) => isTranslatedPath(p.path)).length;
+    expect(xml.match(/<lastmod>/g)).toHaveLength(
+      sitePages.length + translated * (localeCodes.length - 1),
+    );
     expect(xml).not.toContain("/services/");
     const training = sitePages.find((p) => p.path === "/training")!;
     for (const page of sitePages.filter((p) => p.path !== "/"))

@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead, pageSeo, breadcrumbJsonLd } from "@/lib/seo";
 import { achievements, profile } from "@/lib/portfolio";
-import { fdeDefinition } from "@/lib/faq";
+import { fdeDefinitionFor } from "@/lib/faq";
+import { useI18n } from "@/components/portfolio/i18n";
+import { fmt } from "@/lib/i18n";
 import {
   Page,
   PageIntro,
@@ -26,12 +28,17 @@ export const Route = createFileRoute("/experience")({
   component: Experience,
 });
 function Experience() {
+  const { t, locale, number } = useI18n();
   return (
     <Page>
       <PageIntro
-        eyebrow="Career"
-        title="Experience Building and Evolving Software."
-        description={`${profile.experience} years of engineering ownership and ${achievements.studentsTrained.toLocaleString("en-US")}+ students trained—from customer-facing web experiences to cloud platforms and intelligent agents. ${fdeDefinition}`}
+        eyebrow={t.intros.experience.eyebrow}
+        title={t.intros.experience.title}
+        description={fmt(t.intros.experience.description, {
+          years: profile.experience,
+          students: number(achievements.studentsTrained),
+          definition: fdeDefinitionFor(locale),
+        })}
       />
       <ExperienceContent />
     </Page>

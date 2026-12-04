@@ -12,6 +12,19 @@ import { courses, coursePath, trainingFormats, type Course } from "./training";
 import { apps, type AppShowcase } from "./apps";
 import { aboutFaqs, contactFaqs, trainingFaqs, type Faq } from "./faq";
 import { deliveryRegions, roleFaqs, roles, type Role } from "./roles";
+import {
+  alternatesFor,
+  defaultLocale,
+  fmt,
+  isTranslatedPath,
+  localeCodes,
+  localePath,
+  locales,
+  stripLocale,
+  translatedPaths,
+  type Locale,
+} from "./i18n";
+import { messagesFor } from "./messages";
 
 // A link-preview image served from public/; previews crop to 1.91:1, so cards are 1200×630.
 export type SocialImage = {
@@ -137,6 +150,31 @@ export const pageSeo = {
 } as const;
 export type SeoPath = keyof typeof pageSeo;
 
+// Search title and description for a page in a language. Translated pages use that language's own text;
+// every other page keeps the English text, because its content is English.
+export function seoText(path: SeoPath, locale: Locale = defaultLocale) {
+  const own =
+    locale === defaultLocale || !isTranslatedPath(path)
+      ? undefined
+      : (
+          messagesFor(locale).seo.pages as Record<
+            string,
+            { title: string; description: string } | undefined
+          >
+        )[path];
+  if (!own) return pageSeo[path];
+  return {
+    title: own.title,
+    description: fmt(own.description, { years: profile.experience }),
+  };
+}
+// The URL a page is indexed under: translated pages in their language, all others in English.
+export function localizedCanonicalPath(path: string, locale: Locale) {
+  return isTranslatedPath(path)
+    ? localePath(path, locale)
+    : localePath(path, defaultLocale);
+}
+
 // Trim generated descriptions to the 160 characters search results show. Prefer ending on a whole
 // clause (before a dash or at a sentence end) so it reads finished; else cut at a word with an ellipsis.
 export function metaDescription(text: string, max = 160) {
@@ -244,7 +282,7 @@ export const sitePages: {
 
 // The date site content last changed. Bump it whenever pages, projects, courses, or credentials
 // change, so sitemap lastmod stays truthful instead of moving with every deploy.
-export const contentUpdated = "2026-12-03";
+export const contentUpdated = "2026-12-04";
 // The same date as visible copy; fixed locale and UTC so prerender and hydration always match.
 export const contentUpdatedLabel = new Date(
   `${contentUpdated}T00:00:00Z`,
@@ -255,12 +293,32 @@ export const contentUpdatedLabel = new Date(
   timeZone: "UTC",
 });
 
+// Every translated page is listed once per language, and each entry names all of its language alternates
+// (including itself), as Google requires for hreflang in sitemaps. Other pages are listed in English only.
 export function sitemapXml() {
-  const urls = sitePages.map(
-    (page) =>
-      `  <url>\n    <loc>${canonicalUrl(page.path)}</loc>\n    <lastmod>${contentUpdated}</lastmod>\n    <changefreq>${page.changefreq}</changefreq>\n    <priority>${page.priority.toFixed(1)}</priority>\n  </url>`,
+  const entry = (
+    path: string,
+    page: (typeof sitePages)[number],
+    withAlternates: boolean,
+  ) => {
+    const links = withAlternates
+      ? alternatesFor(path)
+          .map(
+            (alt) =>
+              `\n    <xhtml:link rel="alternate" hreflang="${alt.hreflang}" href="${canonicalUrl(alt.path)}"/>`,
+          )
+          .join("")
+      : "";
+    return `  <url>\n    <loc>${canonicalUrl(path)}</loc>\n    <lastmod>${contentUpdated}</lastmod>\n    <changefreq>${page.changefreq}</changefreq>\n    <priority>${page.priority.toFixed(1)}</priority>${links}\n  </url>`;
+  };
+  const urls = sitePages.flatMap((page) =>
+    isTranslatedPath(page.path)
+      ? localeCodes.map((code) =>
+          entry(localePath(page.path, code), page, true),
+        )
+      : [entry(page.path, page, false)],
   );
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`;
 }
 
 type Meta = Record<string, unknown>;
@@ -271,6 +329,9 @@ type HeadOptions = {
   jsonLd?: object[];
   // Replaces the site-wide preview image on this page only.
   image?: SocialImage;
+  // The visitor's language. Translated pages swap in that language's title and description and canonicalize to
+  // their own URL with hreflang alternates; other pages stay English and canonicalize to the English URL.
+  locale?: Locale;
 };
 
 // Every image tag is emitted together, so a page override never mixes its URL with the default's size or alt.
@@ -292,8 +353,17 @@ export function pageHead(
   path: string,
   options: HeadOptions = {},
 ) {
-  const full = options.fullTitle ? title : `${title} | ${site.titleSuffix}`;
-  const url = canonicalUrl(path);
+  const locale = options.locale ?? defaultLocale;
+  const translated = isTranslatedPath(path);
+  const base = stripLocale(path);
+  if (translated && locale !== defaultLocale && base in pageSeo) {
+    ({ title, description } = seoText(base as SeoPath, locale));
+  }
+  const full = options.fullTitle
+    ? title
+    : `${title} | ${messagesFor(translated ? locale : defaultLocale).seo.titleSuffix}`;
+  const url = canonicalUrl(localizedCanonicalPath(base, locale));
+  const pageLocale = translated ? locale : defaultLocale;
   const meta: Meta[] = [
     { title: full },
     { name: "description", content: description },
@@ -301,6 +371,7 @@ export function pageHead(
     { property: "og:description", content: description },
     { property: "og:url", content: url },
     { property: "og:type", content: options.type ?? "website" },
+    { property: "og:locale", content: locales[pageLocale].og },
     { name: "twitter:title", content: full },
     { name: "twitter:description", content: description },
   ];
@@ -314,17 +385,27 @@ export function pageHead(
   if (options.image) meta.push(...imageMeta(options.image));
   for (const data of options.jsonLd ?? [])
     meta.push({ "script:ld+json": data });
+  const alternates = options.noindex
+    ? []
+    : alternatesFor(base).map((alt) => ({
+        rel: "alternate",
+        hreflang: alt.hreflang,
+        href: canonicalUrl(alt.path),
+      }));
   return {
     meta,
-    links: options.noindex ? [] : [{ rel: "canonical", href: url }],
+    links: options.noindex
+      ? []
+      : [{ rel: "canonical", href: url }, ...alternates],
   };
 }
 
 // Shared defaults for every page; route-level pageHead entries override these by name/property.
-export function defaultMeta(): Meta[] {
+export function defaultMeta(locale: Locale = defaultLocale): Meta[] {
+  const text = messagesFor(locale).seo;
   return [
-    { title: pageSeo["/"].title },
-    { name: "description", content: site.description },
+    { title: seoText("/", locale).title },
+    { name: "description", content: text.siteDescription },
     { name: "author", content: profile.name },
     {
       name: "robots",
@@ -333,18 +414,22 @@ export function defaultMeta(): Meta[] {
     // Head meta is de-duplicated by name, so only one theme-color can be emitted.
     { name: "theme-color", content: "#fafaf8" },
     { property: "og:site_name", content: site.name },
-    { property: "og:locale", content: site.locale },
+    { property: "og:locale", content: locales[locale].og },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
-    ...imageMeta(site.image),
+    ...imageMeta({ ...site.image, alt: text.imageAlt }),
   ];
 }
 
 const personId = `${site.url}/#person`;
 const websiteId = `${site.url}/#website`;
 
-export function siteJsonLd(portraitUrl?: string) {
+export function siteJsonLd(
+  portraitUrl?: string,
+  locale: Locale = defaultLocale,
+) {
   const current = experience[0];
+  const text = messagesFor(locale).seo;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -355,8 +440,9 @@ export function siteJsonLd(portraitUrl?: string) {
         url: canonicalUrl("/"),
         name: site.name,
         alternateName: ["Rudresh Oza Portfolio", "rudresh98.github.io"],
-        description: site.description,
-        inLanguage: "en",
+        description: text.siteDescription,
+        // The site is published in English plus the translated pages' languages.
+        inLanguage: localeCodes.map((code) => locales[code].hreflang),
         publisher: { "@id": personId },
       },
       {
@@ -365,9 +451,16 @@ export function siteJsonLd(portraitUrl?: string) {
         name: profile.name,
         url: canonicalUrl("/"),
         jobTitle: profile.role,
-        description: site.description,
+        description: text.siteDescription,
         ...(portraitUrl ? { image: absoluteUrl(portraitUrl) } : {}),
         email: `mailto:${profile.email}`,
+        // Client work was delivered in the countries listed on the site; remote work is open worldwide.
+        areaServed: [
+          ...deliveryRegions.flatMap((entry) =>
+            entry.places.map((name) => ({ "@type": "Country", name })),
+          ),
+          { "@type": "Place", name: "Worldwide (remote)" },
+        ],
         address: {
           "@type": "PostalAddress",
           addressLocality: "Jaipur",
@@ -415,18 +508,27 @@ export function siteJsonLd(portraitUrl?: string) {
   };
 }
 
-export function profilePageJsonLd(path: string, name: string) {
+export function profilePageJsonLd(
+  path: string,
+  name: string,
+  locale: Locale = defaultLocale,
+) {
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    url: canonicalUrl(path),
+    url: canonicalUrl(localizedCanonicalPath(path, locale)),
+    inLanguage:
+      locales[isTranslatedPath(path) ? locale : defaultLocale].hreflang,
     name,
     isPartOf: { "@id": websiteId },
     mainEntity: { "@id": personId },
   };
 }
 
-export function breadcrumbJsonLd(trail: { name: string; path: string }[]) {
+export function breadcrumbJsonLd(
+  trail: { name: string; path: string }[],
+  locale: Locale = defaultLocale,
+) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -434,17 +536,18 @@ export function breadcrumbJsonLd(trail: { name: string; path: string }[]) {
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: canonicalUrl(item.path),
+      item: canonicalUrl(localizedCanonicalPath(item.path, locale)),
     })),
   };
 }
 
-export function projectListJsonLd() {
+export function projectListJsonLd(locale: Locale = defaultLocale) {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    url: canonicalUrl("/projects"),
-    name: "Selected Projects",
+    url: canonicalUrl(localizedCanonicalPath("/projects", locale)),
+    inLanguage: locales[locale].hreflang,
+    name: messagesFor(locale).work.galleryHeading,
     isPartOf: { "@id": websiteId },
     mainEntity: {
       "@type": "ItemList",
@@ -595,16 +698,17 @@ export function courseJsonLd(course: Course) {
 
 // A role page is a WebPage about the occupation, with the countries where client work was delivered as its
 // occupationLocation, so search and AI engines can tie the role to the US, UK, European, and Chinese markets.
-export function roleJsonLd(role: Role) {
-  const url = canonicalUrl(role.path);
+export function roleJsonLd(role: Role, locale: Locale = defaultLocale) {
+  const url = canonicalUrl(localePath(role.path, locale));
+  const text = seoText(role.path, locale);
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": `${url}#webpage`,
     url,
-    name: pageSeo[role.path].title,
-    description: pageSeo[role.path].description,
-    inLanguage: "en",
+    name: text.title,
+    description: text.description,
+    inLanguage: locales[locale].hreflang,
     isPartOf: { "@id": websiteId },
     mainEntity: { "@id": personId },
     about: {
@@ -619,11 +723,16 @@ export function roleJsonLd(role: Role) {
 }
 
 // FAQPage markup for the visible FAQ sections; questions and answers match the page text exactly.
-export function faqJsonLd(path: string, faqs: Faq[]) {
+export function faqJsonLd(
+  path: string,
+  faqs: Faq[],
+  locale: Locale = defaultLocale,
+) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    url: canonicalUrl(path),
+    url: canonicalUrl(localizedCanonicalPath(path, locale)),
+    inLanguage: locales[locale].hreflang,
     isPartOf: { "@id": websiteId },
     mainEntity: faqs.map((faq) => ({
       "@type": "Question",
@@ -641,6 +750,21 @@ export function llmsTxt() {
     `# ${profile.name}`,
     "",
     `> ${site.description} Available for remote work worldwide and on-site in Jaipur, India.`,
+    "",
+    "## Languages",
+    "The home, about, projects, training, contact, and hire-by-role pages are also published in these languages (the English pages are the original; other languages are translations, and case studies and course syllabi stay in English):",
+    ...localeCodes
+      .filter((code) => code !== defaultLocale)
+      .map((code) =>
+        line(
+          `${locales[code].english} (${locales[code].native})`,
+          localePath("/", code),
+          `Home page in ${locales[code].english}; also ${translatedPaths
+            .filter((path) => path !== "/")
+            .map((path) => canonicalUrl(localePath(path, code)))
+            .join(", ")}`,
+        ),
+      ),
     "",
     "## About",
     ...aboutFaqs.map((faq) => `- ${faq.question} ${faq.answer}`),

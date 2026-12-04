@@ -18,32 +18,32 @@ import { achievements, heroCredentials, profile } from "@/lib/portfolio";
 import { heroSystem, type HeroPanel } from "@/lib/portfolio-visuals";
 import { Counter } from "./motion";
 import { SocialLinks } from "./shell";
+import { useI18n } from "./i18n";
+import { fmt } from "@/lib/i18n";
 
 // Router-aware LineHoverLink keeps type-safe navigation and preloading for the scribble CTA.
 const ScribbleLink = createLink(LineHoverLink);
 
 // Entrance motion lives in CSS so it runs from the first prerendered paint; Motion only drives interaction.
 export function Hero() {
+  const { t, number } = useI18n();
   return (
     <section className="hero-x" aria-labelledby="hero-title">
       <div className="hero-x-stage">
         <div className="hero-x-copy">
           <h1 id="hero-title" className="hero-x-title hero-x-fade">
-            Forward Deployed Engineer{" "}
-            <span className="hero-x-muted">
-              building GenAI agents, apps and cloud platforms
-            </span>
+            {t.hero.titleLead}{" "}
+            <span className="hero-x-muted">{t.hero.titleMuted}</span>
           </h1>
           <p className="hero-x-description hero-x-fade">
-            I work inside client teams, from the first conversation to
-            production: freelance AI supply chain solutions today, and before
-            that transfer and split for Anchor&rsquo;s booking platform, used by{" "}
-            {achievements.clients.toLocaleString("en-US")}+ clients
+            {fmt(t.hero.description, {
+              clients: number(achievements.clients),
+            })}
           </p>
           <div className="hero-x-actions hero-x-fade">
             <Button asChild className="hero-x-cta h-12 px-6 shadow-none">
               <ScribbleLink to="/projects" variant="scribble">
-                Explore my work <ArrowUpRight />
+                {t.hero.exploreWork} <ArrowUpRight />
               </ScribbleLink>
             </Button>
             <Button
@@ -52,14 +52,14 @@ export function Hero() {
               className="hero-x-cta h-12 px-6 shadow-none"
             >
               <a href={resume} download="Rudresh-Oza-Resume.pdf">
-                Download resume <ArrowDown />
+                {t.chrome.downloadResume} <ArrowDown />
               </a>
             </Button>
           </div>
           <div className="hero-x-status hero-x-fade">
             <img
               src={portrait}
-              alt="Rudresh Oza"
+              alt={t.hero.portraitAlt}
               width={36}
               height={36}
               decoding="async"
@@ -67,11 +67,11 @@ export function Hero() {
             <div className="hero-x-status-text">
               <p className="hero-x-available">
                 <span className="hero-x-dot" aria-hidden="true" />
-                {profile.availability}
+                {t.site.availability}
               </p>
               <p className="hero-x-location">
                 <MapPin size={12} aria-hidden="true" />
-                {profile.location} · {profile.timezone}
+                {t.site.location} · {profile.timezone}
               </p>
             </div>
             <SocialLinks />
@@ -79,10 +79,12 @@ export function Hero() {
         </div>
         <HeroSystem />
       </div>
-      <ul className="hero-x-strip" aria-label="Professional highlights">
-        {heroCredentials.map((fact) => (
+      <ul className="hero-x-strip" aria-label={t.hero.highlights}>
+        {heroCredentials.map((fact, index) => (
           <li className="hero-x-fact" key={fact.label}>
-            <p className="hero-x-fact-context">{fact.context}</p>
+            <p className="hero-x-fact-context">
+              {t.hero.facts[index]?.context ?? fact.context}
+            </p>
             <p className="hero-x-fact-value">
               <Counter
                 value={fact.value}
@@ -91,7 +93,9 @@ export function Hero() {
                 format={fact.format ?? "full"}
               />
             </p>
-            <p className="hero-x-fact-label">{fact.label}</p>
+            <p className="hero-x-fact-label">
+              {t.hero.facts[index]?.label ?? fact.label}
+            </p>
           </li>
         ))}
       </ul>
@@ -154,6 +158,7 @@ function PanelDetail({ kind }: { kind: HeroPanel["detail"] }) {
 }
 
 export function HeroSystem() {
+  const { contentLang } = useI18n();
   const { width, height, hub, panels } = heroSystem;
   const [activeId, setActiveId] = useState(panels[0].id);
   const active = panels.find((panel) => panel.id === activeId) ?? panels[0];
@@ -168,6 +173,7 @@ export function HeroSystem() {
   return (
     <figure
       className="hero-map"
+      lang={contentLang}
       aria-labelledby="hero-map-title"
       aria-describedby="hero-map-note"
     >

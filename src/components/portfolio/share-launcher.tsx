@@ -15,6 +15,8 @@ import {
   type ShareTarget,
 } from "@/lib/share";
 import { shareIcons } from "@/lib/share-icons";
+import { fmt } from "@/lib/i18n";
+import { useI18n } from "./i18n";
 
 // Wide enough that neighbouring 44px bubbles keep a visible gap along the quarter arc.
 // Every link has the same targets, so the fan is laid out once.
@@ -24,7 +26,8 @@ const origin = { x: 0, y: 0 };
 const spring = { type: "spring", stiffness: 200, damping: 15 } as const;
 
 export function ShareLauncher({ pathname = "/" }: { pathname?: string }) {
-  const link = shareLinkFor(pathname);
+  const { t, locale } = useI18n();
+  const link = shareLinkFor(pathname, locale);
   const targets = shareTargets(link);
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState("");
@@ -61,9 +64,9 @@ export function ShareLauncher({ pathname = "/" }: { pathname?: string }) {
   const copyLink = async (target: ShareTarget) => {
     try {
       await navigator.clipboard.writeText(link.url);
-      setStatus(`Link copied. Paste it in an ${target.label} chat.`);
+      setStatus(fmt(t.share.copied, { target: target.label }));
     } catch {
-      setStatus(`Copy this link: ${link.url}`);
+      setStatus(fmt(t.share.copyManually, { url: link.url }));
     }
   };
   const choose = (target: ShareTarget) => {
@@ -97,7 +100,7 @@ export function ShareLauncher({ pathname = "/" }: { pathname?: string }) {
               key="targets"
               id={listId}
               className="share-targets"
-              aria-label="Share on"
+              aria-label={t.share.shareOn}
             >
               {targets.map((target, i) => {
                 const { x, y } = positions[i] ?? origin;

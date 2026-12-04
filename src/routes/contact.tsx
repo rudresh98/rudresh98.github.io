@@ -5,32 +5,41 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/components/portfolio/auth";
 import { Page, PageIntro } from "@/components/portfolio/content";
 import { SocialLinks } from "@/components/portfolio/shell";
-import { authCopy } from "@/lib/auth";
+import { useI18n } from "@/components/portfolio/i18n";
+import { fmt } from "@/lib/i18n";
+import { navText } from "@/lib/navigation";
 import { profile, emailDraft } from "@/lib/portfolio";
 import { pageHead, pageSeo, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
-import { contactFaqs } from "@/lib/faq";
+import { getContactFaqs } from "@/lib/faq";
 import { FaqSection } from "@/components/portfolio/faq";
 import resume from "@/assets/rudresh-oza-resume.pdf";
 export const Route = createFileRoute("/contact")({
-  head: () =>
-    pageHead(
+  head: ({ match }) => {
+    const locale = match.context.locale;
+    return pageHead(
       pageSeo["/contact"].title,
       pageSeo["/contact"].description,
       "/contact",
       {
         fullTitle: true,
+        locale,
         jsonLd: [
-          breadcrumbJsonLd([
-            { name: "Home", path: "/" },
-            { name: "Contact", path: "/contact" },
-          ]),
-          faqJsonLd("/contact", contactFaqs),
+          breadcrumbJsonLd(
+            [
+              { name: navText("/", locale).label, path: "/" },
+              { name: navText("/contact", locale).label, path: "/contact" },
+            ],
+            locale,
+          ),
+          faqJsonLd("/contact", getContactFaqs(locale), locale),
         ],
       },
-    ),
+    );
+  },
   component: Contact,
 });
 function Contact() {
+  const { t, locale } = useI18n();
   const [status, setStatus] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -57,23 +66,19 @@ function Contact() {
       subject = String(data.get("subject") ?? "").trim(),
       message = String(data.get("message") ?? "").trim();
     const next: Record<string, string> = {};
-    if (!name) next["name"] = "Please enter your name.";
+    if (!name) next["name"] = t.contact.errorName;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-      next["email"] = "Please enter a valid email address.";
-    if (!subject) next["subject"] = "Please enter a subject.";
-    if (!message) next["message"] = "Please enter your message.";
+      next["email"] = t.contact.errorEmail;
+    if (!subject) next["subject"] = t.contact.errorSubject;
+    if (!message) next["message"] = t.contact.errorMessage;
     setErrors(next);
     if (Object.keys(next).length) return;
     setBusy(true);
     try {
       window.location.href = emailDraft(name, email, subject, message);
-      setStatus(
-        "Your email draft is ready. Send it from your email app to complete your message.",
-      );
+      setStatus(t.contact.draftReady);
     } catch {
-      setStatus(
-        `Could not open your email app. Please email ${profile.email} directly.`,
-      );
+      setStatus(fmt(t.contact.draftFailed, { email: profile.email }));
     } finally {
       setBusy(false);
     }
@@ -81,16 +86,15 @@ function Contact() {
   return (
     <Page>
       <PageIntro
-        eyebrow="Get in touch"
-        title="Let's Build Something Meaningful."
-        description="Have an opportunity involving full-stack engineering, cloud platforms, Generative AI, or data systems? I'd be happy to connect."
+        eyebrow={t.contact.eyebrow}
+        title={t.contact.title}
+        description={t.contact.description}
       />
       <section className="section grid gap-14 md:grid-cols-[1fr_1.4fr]">
         <div>
-          <h2 className="text-xl font-bold">A conversation is a good start.</h2>
+          <h2 className="text-xl font-bold">{t.contact.heading}</h2>
           <p className="mt-4 text-sm leading-8 text-muted-foreground">
-            I'm interested in international remote teams that value engineering
-            quality, ownership, collaboration, and continuous learning.
+            {t.contact.intro}
           </p>
           <a
             className="mt-7 flex items-center gap-3 break-all text-sm font-semibold text-primary"
@@ -101,7 +105,7 @@ function Contact() {
           </a>
           <p className="mt-5 flex items-center gap-3 text-sm text-muted-foreground">
             <MapPin size={17} />
-            Jaipur, India
+            {t.site.location}
           </p>
           <div className="mt-7">
             <SocialLinks />
@@ -109,28 +113,37 @@ function Contact() {
           <Button asChild variant="outline" className="mt-8 shadow-none">
             <a href={resume} download="Rudresh-Oza-Resume.pdf">
               <Download />
-              Download Resume
+              {t.contact.downloadResume}
             </a>
           </Button>
         </div>
         <form ref={form} onSubmit={submit} noValidate className="space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
-            {field("name", "Name", "Your name")}
-            {field("email", "Work email", "you@company.com", "email")}
+            {field("name", t.contact.nameLabel, t.contact.namePlaceholder)}
+            {field(
+              "email",
+              t.contact.emailLabel,
+              t.contact.emailPlaceholder,
+              "email",
+            )}
           </div>
-          {field("subject", "Subject", "An opportunity to build together")}
+          {field(
+            "subject",
+            t.contact.subjectLabel,
+            t.contact.subjectPlaceholder,
+          )}
           <div>
             <label
               htmlFor="message"
               className="mb-2 block text-xs font-semibold"
             >
-              Message
+              {t.contact.messageLabel}
             </label>
             <textarea
               className="contact-input min-h-36 resize-y"
               name="message"
               id="message"
-              placeholder="Tell me about your team or project…"
+              placeholder={t.contact.messagePlaceholder}
               aria-invalid={!!errors["message"]}
               aria-describedby={errors["message"] ? "message-error" : undefined}
             />
@@ -150,21 +163,20 @@ function Contact() {
                 onFocus={auth.warm}
                 onClick={auth.signIn}
               >
-                {authCopy.signIn}
+                {t.contact.signIn}
               </button>{" "}
-              {authCopy.contactPrompt}
+              {t.contact.signInPrompt}
             </p>
           )}
           <p className="text-xs leading-6 text-muted-foreground">
-            Opens a draft in your email app. Your message is sent only when you
-            send the email.
+            {t.contact.draftNote}
           </p>
           <Button
             type="submit"
             disabled={busy}
             className="h-11 px-5 shadow-none"
           >
-            {busy ? "Opening draft…" : "Open Email Draft"}
+            {busy ? t.contact.submitting : t.contact.submit}
             <ArrowUpRight />
           </Button>
           <p role="status" className="text-sm leading-7 text-primary">
@@ -172,7 +184,7 @@ function Contact() {
           </p>
         </form>
       </section>
-      <FaqSection faqs={contactFaqs} />
+      <FaqSection faqs={getContactFaqs(locale)} />
     </Page>
   );
   function field(

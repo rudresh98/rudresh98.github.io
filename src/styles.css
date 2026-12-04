@@ -6523,3 +6523,146 @@ html[data-text-size="larger"] {
   text-decoration-thickness: from-font;
   text-underline-offset: 0.22em;
 }
+
+/* Skip link: off-screen until it takes keyboard focus, then the first thing on the page. */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.875rem;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible {
+  transform: none;
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+main:focus {
+  outline: none;
+}
+
+/* Language switcher: a compact globe + code button in the header, native names in the menu. */
+.header-language {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding-inline: 10px;
+  border-radius: 999px;
+  color: var(--foreground);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.header-language:hover,
+.header-language[data-state="open"] {
+  background: var(--accent);
+}
+.header-language svg {
+  width: 17px;
+  height: 17px;
+}
+.language-menu {
+  min-width: 11rem;
+}
+.language-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+@media (max-width: 479px) {
+  .header-language-code {
+    display: none;
+  }
+  .header-language {
+    padding-inline: 8px;
+  }
+}
+
+/* Typography per script. The Latin web font has no CJK glyphs, so name the system faces that do (the
+   page falls back to them anyway, but this picks the right regional forms), and drop the letter-spacing
+   and uppercase styling that only suits Latin text. */
+:lang(zh) {
+  font-family:
+    var(--font-sans), "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
+    "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+}
+:lang(ja) {
+  font-family:
+    var(--font-sans), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic",
+    "Noto Sans JP", Meiryo, sans-serif;
+}
+:lang(zh),
+:lang(ja) {
+  /* Break lines between characters, but never before closing punctuation. */
+  line-break: strict;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+/* Japanese: break between phrases (bunsetsu) rather than mid-word where the browser can tell. */
+:lang(ja) {
+  word-break: auto-phrase;
+}
+:lang(zh) :is(h1, h2, h3, h4, .section-heading, .hero-x-title),
+:lang(ja) :is(h1, h2, h3, h4, .section-heading, .hero-x-title) {
+  letter-spacing: 0;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+:lang(zh) :is(p, li, dd, .section-description),
+:lang(ja) :is(p, li, dd, .section-description) {
+  line-height: 1.9;
+}
+:lang(zh) *,
+:lang(ja) * {
+  text-transform: none;
+}
+/* Compound words in German, Dutch, and Swedish can exceed a narrow column: hyphenate instead of overflowing. */
+:lang(de) :is(p, li, dd, h1, h2, h3),
+:lang(nl) :is(p, li, dd, h1, h2, h3),
+:lang(sv) :is(p, li, dd, h1, h2, h3) {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+/* English text inside a translated page keeps its own typography. */
+:lang(en) {
+  line-break: auto;
+  overflow-wrap: normal;
+}
+
+.language-menu-note {
+  max-width: 16rem;
+  padding: 6px 8px 8px;
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+.language-more > summary {
+  width: fit-content;
+}
+/* Hindi: Devanagari needs a system face that carries it, taller lines for the matras, and no Latin-only styling. */
+:lang(hi) {
+  font-family:
+    var(--font-sans), "Noto Sans Devanagari", "Kohinoor Devanagari",
+    "Nirmala UI", Mangal, "Devanagari Sangam MN", sans-serif;
+}
+:lang(hi) :is(h1, h2, h3, h4, .section-heading, .hero-x-title) {
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+:lang(hi) :is(p, li, dd, .section-description) {
+  line-height: 1.95;
+}
+:lang(hi) * {
+  text-transform: none;
+  letter-spacing: 0;
+}

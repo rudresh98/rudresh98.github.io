@@ -26,6 +26,7 @@ import resume from "@/assets/rudresh-oza-resume.pdf";
 import {
   activeOptions,
   navCount,
+  navText,
   navigation,
   previewHref,
   type NavItem,
@@ -34,19 +35,23 @@ import { navigationIcons } from "@/lib/navigation-icons";
 import { cn } from "@/lib/utils";
 import { useCommandPalette, useShortcutLabel } from "./command-palette";
 import { TalkLink } from "./shell";
+import { useI18n } from "./i18n";
+import { fmt } from "@/lib/i18n";
 
 const RESUME_FILENAME = "Rudresh-Oza-Resume.pdf";
 
 // A live, scaled-down render of the destination page; mounted only while its card is open.
 function PagePreview({ item, current }: { item: NavItem; current: boolean }) {
   const [loaded, setLoaded] = useState(false);
+  const { t, locale } = useI18n();
+  const text = navText(item.to, locale);
   const count = navCount(item.to);
   return (
     <div className="dock-preview" aria-hidden="true">
       <div className="dock-preview-frame">
         <iframe
-          src={previewHref(item.to)}
-          title={`${item.label} preview`}
+          src={previewHref(item.to, locale)}
+          title={fmt(t.chrome.previewTitle, { page: text.label })}
           className={cn("dock-preview-iframe", loaded && "is-loaded")}
           tabIndex={-1}
           loading="eager"
@@ -59,10 +64,12 @@ function PagePreview({ item, current }: { item: NavItem; current: boolean }) {
       <div className="dock-preview-meta">
         <div>
           <p className="dock-preview-title">
-            {item.label}
-            {current && <span className="dock-preview-here">You are here</span>}
+            {text.label}
+            {current && (
+              <span className="dock-preview-here">{t.chrome.youAreHere}</span>
+            )}
           </p>
-          <p className="dock-preview-summary">{item.summary}</p>
+          <p className="dock-preview-summary">{text.summary}</p>
         </div>
         {count !== undefined && (
           <span className="dock-preview-count">{count}</span>
@@ -95,6 +102,8 @@ function DockLink({
     damping: 14,
   });
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { locale } = useI18n();
+  const label = navText(item.to, locale).label;
   const current =
     item.to === "/"
       ? pathname === "/"
@@ -105,7 +114,7 @@ function DockLink({
       ref={ref}
       to={item.to}
       activeOptions={activeOptions(item.to)}
-      aria-label={item.label}
+      aria-label={label}
       className="dock-link"
     >
       {({ isActive }) => (
@@ -147,7 +156,7 @@ function DockLink({
     <Tooltip>
       <TooltipTrigger asChild>{link}</TooltipTrigger>
       <TooltipContent side="top" sideOffset={12} className="dock-tooltip">
-        {item.label}
+        {label}
       </TooltipContent>
     </Tooltip>
   );
@@ -162,13 +171,14 @@ function MoreMenu({
 }) {
   // Links also close on click, which covers selecting the page you are already on.
   const close = () => onOpenChange(false);
+  const { t, locale } = useI18n();
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Trigger asChild>
         <button
           type="button"
           className="dock-button dock-more"
-          aria-label="Open menu"
+          aria-label={t.chrome.openMenu}
         >
           <span className="dock-icon">
             <Menu aria-hidden="true" />
@@ -180,19 +190,21 @@ function MoreMenu({
         <Dialog.Content className="mobile-menu" aria-describedby={undefined}>
           <span className="mobile-menu-handle" aria-hidden="true" />
           <div className="mobile-menu-head">
-            <Dialog.Title className="mobile-menu-title">Menu</Dialog.Title>
+            <Dialog.Title className="mobile-menu-title">
+              {t.chrome.menu}
+            </Dialog.Title>
             <Dialog.Close asChild>
               <Button
                 variant="ghost"
                 size="icon"
                 className="size-11 rounded-full"
-                aria-label="Close menu"
+                aria-label={t.chrome.closeMenu}
               >
                 <X />
               </Button>
             </Dialog.Close>
           </div>
-          <nav aria-label="Mobile navigation">
+          <nav aria-label={t.chrome.mobileNavigation}>
             <ul className="mobile-menu-grid">
               {navigation.map((item, i) => {
                 const Icon = navigationIcons[item.to];
@@ -209,7 +221,7 @@ function MoreMenu({
                       className="mobile-menu-link"
                     >
                       <Icon aria-hidden="true" />
-                      {item.label}
+                      {navText(item.to, locale).label}
                     </Link>
                   </li>
                 );
@@ -227,7 +239,7 @@ function MoreMenu({
               className="mobile-menu-resume"
             >
               <Download aria-hidden="true" />
-              Download Resume
+              {t.contact.downloadResume}
             </a>
           </div>
         </Dialog.Content>
@@ -245,6 +257,7 @@ export function Dock() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { setOpen } = useCommandPalette();
   const shortcut = useShortcutLabel();
+  const { t } = useI18n();
   const magnify = fine && !reduced;
 
   useEffect(() => {
@@ -284,7 +297,7 @@ export function Dock() {
   return (
     <TooltipProvider delayDuration={80}>
       <motion.nav
-        aria-label="Main navigation"
+        aria-label={t.chrome.mainNavigation}
         className={cn("dock", hidden && "dock-hidden")}
         onMouseMove={(e) => mouseX.set(e.clientX)}
         onMouseLeave={() => mouseX.set(Infinity)}
@@ -313,7 +326,7 @@ export function Dock() {
                   type="button"
                   className="dock-button"
                   onClick={() => setOpen(true)}
-                  aria-label="Search the site"
+                  aria-label={t.chrome.searchSite}
                   aria-keyshortcuts="Meta+K Control+K"
                 >
                   <span className="dock-icon">
@@ -326,7 +339,7 @@ export function Dock() {
                 sideOffset={12}
                 className="dock-tooltip"
               >
-                Search <kbd>{shortcut}</kbd>
+                {t.chrome.search} <kbd>{shortcut}</kbd>
               </TooltipContent>
             </Tooltip>
           </li>

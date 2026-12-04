@@ -17,21 +17,15 @@ import {
 import { projectVisuals } from "@/lib/portfolio-visuals";
 import { Architecture } from "./visuals";
 import { Reveal } from "./motion";
+import { useI18n } from "./i18n";
+import { fmt } from "@/lib/i18n";
 export { Architecture } from "./visuals";
 
-const categoryLabel: Partial<Record<Category, string>> = {
-  GenAI: "Generative AI",
-  Cloud: "Cloud & Engineering",
-};
 const liveCount = projects.filter((p) => p.links?.length).length;
 const visibleTags = 4;
-const projectCount = (n: number) => `${n} ${n === 1 ? "project" : "projects"}`;
-const namedClients = new Intl.ListFormat("en-US").format(
-  [...new Set(projects.flatMap((p) => (p.client ? [p.client] : [])))].slice(
-    0,
-    3,
-  ),
-);
+const namedClientList = [
+  ...new Set(projects.flatMap((p) => (p.client ? [p.client] : []))),
+].slice(0, 3);
 
 // Decorative spotlight: CSS reads the pointer position, so moving the mouse never re-renders the card.
 function trackSpotlight(e: PointerEvent<HTMLElement>) {
@@ -55,6 +49,7 @@ function ProjectCard({
   onOpen: (e: MouseEvent<HTMLElement>, projectId: string) => void;
 }) {
   const reduced = useReducedMotionConfig();
+  const { t, contentLang } = useI18n();
   const tags = p.tags.slice(0, visibleTags);
   const hiddenTags = p.tags.length - tags.length;
   const visual = projectVisuals[p.id];
@@ -82,21 +77,31 @@ function ProjectCard({
           <div className="project-meta">
             <span className="project-categories">
               {projectCategories(p).map((c) => (
-                <span key={c}>{categoryLabel[c] ?? c}</span>
+                <span key={c}>
+                  {(t.work.categoryCard as Record<string, string>)[c] ??
+                    t.work.categories[c]}
+                </span>
               ))}
             </span>
           </div>
-          <CardHeading className="project-title">{p.title}</CardHeading>
+          <CardHeading className="project-title" lang={contentLang}>
+            {p.title}
+          </CardHeading>
           {p.client && (
             <p className="project-client">
-              Client · <strong>{p.client}</strong>
+              {t.work.client} · <strong lang={contentLang}>{p.client}</strong>
             </p>
           )}
-          <p className="project-summary">{p.description}</p>
+          <p className="project-summary" lang={contentLang}>
+            {p.description}
+          </p>
           {steps.length > 0 && (
             <ol
               className="project-flow"
-              aria-label={`${visual?.title ?? p.title}: request flow`}
+              aria-label={fmt(t.work.requestFlow, {
+                title: visual?.title ?? p.title,
+              })}
+              lang={contentLang}
             >
               {steps.map((step) => (
                 <li key={step.id}>{step.label}</li>
@@ -104,7 +109,7 @@ function ProjectCard({
             </ol>
           )}
           {impact && (
-            <dl className="card-impact">
+            <dl className="card-impact" lang={contentLang}>
               {impact.map((metric) => (
                 <div key={metric.label}>
                   <dt>{metric.label}</dt>
@@ -120,7 +125,7 @@ function ProjectCard({
             {hiddenTags > 0 && (
               <span className="project-tags-more">
                 +{hiddenTags}
-                <span className="sr-only"> more technologies</span>
+                <span className="sr-only"> {t.work.moreTech}</span>
               </span>
             )}
           </div>
@@ -129,9 +134,9 @@ function ProjectCard({
               to="/projects/$projectId"
               params={{ projectId: p.id }}
               className="case-study-link"
-              aria-label={`Explore case study: ${p.title}`}
+              aria-label={fmt(t.work.exploreCaseStudyAria, { title: p.title })}
             >
-              Explore case study <ArrowRight aria-hidden="true" />
+              {t.work.exploreCaseStudy} <ArrowRight aria-hidden="true" />
             </Link>
             {p.links?.[0] && (
               <a
@@ -139,9 +144,12 @@ function ProjectCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="project-live-link"
-                aria-label={`${p.links[0].label} for ${p.title} (opens in a new tab)`}
+                aria-label={fmt(t.work.liveAria, {
+                  label: p.links[0].label,
+                  title: p.title,
+                })}
               >
-                Live <ArrowUpRight aria-hidden="true" />
+                {t.work.live} <ArrowUpRight aria-hidden="true" />
               </a>
             )}
           </div>
@@ -155,6 +163,9 @@ export function ProjectGrid({ preview = false }: { preview?: boolean }) {
   const [category, setCategory] = useState<Category>("All");
   const reduced = useReducedMotionConfig();
   const navigate = useNavigate();
+  const { t, list, contentLang } = useI18n();
+  const projectCount = (n: number) =>
+    fmt(n === 1 ? t.work.projectOne : t.work.projectMany, { count: n });
   const shown = preview
     ? projectsInTier(projects, "flagship")
     : filterProjects(category);
@@ -176,28 +187,31 @@ export function ProjectGrid({ preview = false }: { preview?: boolean }) {
       <Reveal className="gallery-heading">
         <div>
           <Heading className="section-heading">
-            {preview ? "Selected work" : "Projects & Case Studies"}
+            {preview ? t.work.selectedHeading : t.work.galleryHeading}
           </Heading>
           <p className="section-description">
             {preview
-              ? `Three of ${projects.length} projects, each with its architecture and the request flow it runs`
-              : `${projects.length} projects, with clients including ${namedClients}`}
+              ? fmt(t.work.selectedDescription, { count: projects.length })
+              : fmt(t.work.galleryDescription, {
+                  count: projects.length,
+                  clients: list(namedClientList),
+                })}
           </p>
         </div>
         {preview ? (
           <Button asChild variant="link" className="gallery-all-link">
             <Link to="/projects">
-              View all projects ({projects.length}) <ArrowUpRight />
+              {fmt(t.work.viewAll, { count: projects.length })} <ArrowUpRight />
             </Link>
           </Button>
         ) : (
           <dl className="gallery-stats">
             <div>
-              <dt>Case studies</dt>
+              <dt>{t.work.caseStudies}</dt>
               <dd>{projects.length}</dd>
             </div>
             <div>
-              <dt>Live products</dt>
+              <dt>{t.work.liveProducts}</dt>
               <dd>{liveCount}</dd>
             </div>
           </dl>
@@ -207,7 +221,7 @@ export function ProjectGrid({ preview = false }: { preview?: boolean }) {
         <div
           className="project-filters"
           role="group"
-          aria-label="Project categories"
+          aria-label={t.work.categoriesLabel}
         >
           {categories.map((c) => (
             <Button
@@ -227,7 +241,7 @@ export function ProjectGrid({ preview = false }: { preview?: boolean }) {
                   }}
                 />
               )}
-              {c}
+              {t.work.categories[c]}
               <span className="filter-count" aria-hidden="true">
                 {filterProjects(c).length}
               </span>
@@ -240,7 +254,8 @@ export function ProjectGrid({ preview = false }: { preview?: boolean }) {
       )}
       <div className="sr-only" role="status">
         {projectCount(shown.length)}
-        {!preview && ` in ${category}`}
+        {!preview &&
+          ` ${fmt(t.work.inCategory, { category: t.work.categories[category] })}`}
       </div>
       {flagships.length > 0 && (
         <div className="project-grid project-grid-flagship">
@@ -279,23 +294,29 @@ export function ProjectGrid({ preview = false }: { preview?: boolean }) {
       {briefs.length > 0 && (
         <section className="project-briefs" aria-labelledby="briefs-heading">
           <h2 id="briefs-heading" className="project-briefs-heading">
-            Company websites
+            {t.work.companyWebsites}
           </h2>
           <ul>
             {briefs.map((p) => (
               <li key={p.id} className="project-brief">
                 <div>
-                  <h3 className="project-brief-title">{p.title}</h3>
-                  <p className="project-brief-summary">{p.description}</p>
+                  <h3 className="project-brief-title" lang={contentLang}>
+                    {p.title}
+                  </h3>
+                  <p className="project-brief-summary" lang={contentLang}>
+                    {p.description}
+                  </p>
                 </div>
                 <div className="project-brief-links">
                   <Link
                     to="/projects/$projectId"
                     params={{ projectId: p.id }}
                     className="case-study-link"
-                    aria-label={`Explore case study: ${p.title}`}
+                    aria-label={fmt(t.work.exploreCaseStudyAria, {
+                      title: p.title,
+                    })}
                   >
-                    Case study <ArrowRight aria-hidden="true" />
+                    {t.work.caseStudy} <ArrowRight aria-hidden="true" />
                   </Link>
                   {p.links?.[0] && (
                     <a
@@ -303,9 +324,12 @@ export function ProjectGrid({ preview = false }: { preview?: boolean }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="project-live-link"
-                      aria-label={`${p.links[0].label} for ${p.title} (opens in a new tab)`}
+                      aria-label={fmt(t.work.liveAria, {
+                        label: p.links[0].label,
+                        title: p.title,
+                      })}
                     >
-                      Live <ArrowUpRight aria-hidden="true" />
+                      {t.work.live} <ArrowUpRight aria-hidden="true" />
                     </a>
                   )}
                 </div>
@@ -316,9 +340,9 @@ export function ProjectGrid({ preview = false }: { preview?: boolean }) {
       )}
       {shown.length === 0 && (
         <div className="project-empty">
-          <p>No projects in this category yet.</p>
+          <p>{t.work.empty}</p>
           <Button variant="outline" onClick={() => setCategory("All")}>
-            Show all projects
+            {t.work.showAll}
           </Button>
         </div>
       )}
@@ -327,6 +351,7 @@ export function ProjectGrid({ preview = false }: { preview?: boolean }) {
 }
 
 export function Collaboration() {
+  const { t } = useI18n();
   return (
     <section
       className="collaboration-band"
@@ -334,10 +359,12 @@ export function Collaboration() {
     >
       <Reveal className="container-shell collaboration-inner">
         <div>
-          <h2 id="collaboration-heading">{profile.availability}</h2>
+          <h2 id="collaboration-heading">{t.site.availability}</h2>
           <p>
-            Based in {profile.location}, on {profile.timezone}, with clients in
-            eight countries. Send a role, a project brief, or a question.
+            {fmt(t.collab.description, {
+              location: t.site.location,
+              timezone: profile.timezone,
+            })}
           </p>
         </div>
         <div className="collaboration-actions">
@@ -346,7 +373,7 @@ export function Collaboration() {
             className="h-12 w-full justify-between px-6 shadow-none"
           >
             <Link to="/contact">
-              Contact me <ArrowRight />
+              {t.collab.contact} <ArrowRight />
             </Link>
           </Button>
           <Button
@@ -355,7 +382,7 @@ export function Collaboration() {
             className="h-11 w-full justify-between px-5 shadow-none"
           >
             <a href={resume} download="Rudresh-Oza-Resume.pdf">
-              Download resume <ArrowDown />
+              {t.collab.downloadResume} <ArrowDown />
             </a>
           </Button>
           <Button
@@ -368,8 +395,8 @@ export function Collaboration() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Connect on LinkedIn <ArrowUpRight />
-              <span className="sr-only"> (opens in a new tab)</span>
+              {t.collab.linkedin} <ArrowUpRight />
+              <span className="sr-only"> {t.chrome.opensInNewTab}</span>
             </a>
           </Button>
         </div>
