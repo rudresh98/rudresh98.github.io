@@ -32,7 +32,7 @@ describe("Search titles and descriptions", () => {
     );
   });
   it("covers every static page in the sitemap", () => {
-    const dynamic = /^\/(projects|training)\/.+/;
+    const dynamic = /^\/(projects|training|guides)\/.+/;
     for (const page of sitePages.filter((p) => !dynamic.test(p.path)))
       expect(pageSeo).toHaveProperty([page.path]);
   });

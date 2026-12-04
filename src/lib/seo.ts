@@ -13,6 +13,7 @@ import { apps, type AppShowcase } from "./apps";
 import { aboutFaqs, contactFaqs, trainingFaqs, type Faq } from "./faq";
 import { deliveryRegions, roleFaqs, roles, type Role } from "./roles";
 import { landingPages, type LandingPage } from "./landing-pages";
+import { guideMarkdown, guides, type Guide } from "./guides";
 import {
   alternatesFor,
   defaultLocale,
@@ -159,6 +160,36 @@ export const pageSeo = {
     description:
       "Hire freelance full-stack developer Rudresh Oza in Jaipur, India: React, Node.js, FastAPI and cloud delivery. Email and contact form details on the page.",
   },
+  "/full-stack-developer-gujarat": {
+    title: "Full-Stack, Mobile & FDE Developer in Gujarat | Rudresh Oza",
+    description:
+      "Hire Rudresh Oza, a freelance full-stack developer, React Native mobile developer and Forward Deployed Engineer for businesses in Gujarat and Ahmedabad.",
+  },
+  "/full-stack-developer-karnataka": {
+    title: "Full-Stack, Mobile & FDE Developer, Karnataka | Rudresh Oza",
+    description:
+      "Hire Rudresh Oza, a freelance full-stack developer, React Native mobile developer and Forward Deployed Engineer for teams in Karnataka and Bangalore.",
+  },
+  "/full-stack-developer-indore": {
+    title: "Full-Stack, Mobile & FDE Developer in Indore | Rudresh Oza",
+    description:
+      "Hire Rudresh Oza, a freelance full-stack developer, React Native mobile developer and Forward Deployed Engineer for businesses in Indore, Madhya Pradesh.",
+  },
+  "/guides": {
+    title: "Guides: FDE, Hiring and React Native | Rudresh Oza",
+    description:
+      "Practical guides by Rudresh Oza: what a Forward Deployed Engineer does, how to hire a freelance full-stack developer, and React Native for iOS and Android.",
+  },
+  "/mobile-app-developer": {
+    title: "React Native Mobile App Developer for Hire | Rudresh Oza",
+    description:
+      "Hire Rudresh Oza, a freelance mobile app developer in Jaipur, India: iOS and Android apps in React Native with Node.js and AWS backends, shipped to Google Play.",
+  },
+  "/mobile-app-developer-jaipur": {
+    title: "Mobile App Developer in Jaipur (iOS & Android) | Rudresh Oza",
+    description:
+      "Mobile app developer in Jaipur, Rajasthan: Rudresh Oza builds iOS and Android apps in React Native, on-site in Jaipur or remote, with backend and cloud.",
+  },
   "/accessibility": {
     title: "Accessibility Settings & Statement | Rudresh Oza",
     description:
@@ -273,6 +304,12 @@ export const landingUpdatedLabel = new Date(
   year: "numeric",
   timeZone: "UTC",
 });
+export const guideSeo = (guide: Guide) => ({
+  title: guide.seoTitle,
+  description: guide.description,
+});
+export const guideMarkdownPath = (guide: Guide) => `${guide.path}.md`;
+
 export const sitePages: {
   path: string;
   priority: number;
@@ -309,9 +346,24 @@ export const sitePages: {
   // Place and engagement landing pages for "full stack developer in Rajasthan / India" and "hire freelance".
   ...landingPages.map((page) => ({
     path: page.path,
-    priority: 0.9,
+    priority:
+      page.id === "gujarat" || page.id === "karnataka" || page.id === "indore"
+        ? 0.7
+        : 0.9,
     changefreq: "monthly" as const,
     updated: landingUpdated,
+  })),
+  {
+    path: "/guides",
+    priority: 0.8,
+    changefreq: "monthly",
+    updated: landingUpdated,
+  },
+  ...guides.map((guide) => ({
+    path: guide.path,
+    priority: 0.8,
+    changefreq: "monthly" as const,
+    updated: guide.updated,
   })),
   { path: "/contact", priority: 0.6, changefreq: "yearly" },
   { path: "/accessibility", priority: 0.3, changefreq: "yearly" },
@@ -366,6 +418,8 @@ type HeadOptions = {
   jsonLd?: object[];
   // Replaces the site-wide preview image on this page only.
   image?: SocialImage;
+  // Other formats of the same page, e.g. the plain-text Markdown copy of a guide.
+  alternateFormats?: { href: string; type: string }[];
   // The visitor's language. Translated pages swap in that language's title and description and canonicalize to
   // their own URL with hreflang alternates; other pages stay English and canonicalize to the English URL.
   locale?: Locale;
@@ -433,7 +487,15 @@ export function pageHead(
     meta,
     links: options.noindex
       ? []
-      : [{ rel: "canonical", href: url }, ...alternates],
+      : [
+          { rel: "canonical", href: url },
+          ...alternates,
+          ...(options.alternateFormats ?? []).map((format) => ({
+            rel: "alternate",
+            type: format.type,
+            href: absoluteUrl(format.href),
+          })),
+        ],
   };
 }
 
@@ -766,13 +828,10 @@ export function roleJsonLd(role: Role, locale: Locale = defaultLocale) {
 export function landingJsonLd(page: LandingPage) {
   const url = canonicalUrl(page.path);
   const text = pageSeo[page.path as SeoPath];
-  const place =
-    page.id === "rajasthan"
-      ? [
-          { "@type": "AdministrativeArea", name: "Rajasthan" },
-          { "@type": "City", name: "Jaipur" },
-        ]
-      : [{ "@type": "Country", name: "India" }];
+  const place = page.places.map((entry) => ({
+    "@type": entry.type,
+    name: entry.name,
+  }));
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -790,8 +849,53 @@ export function landingJsonLd(page: LandingPage) {
     },
     about: {
       "@type": "Occupation",
-      name: "Full-Stack Developer",
+      name: page.occupation,
       occupationLocation: place,
+    },
+  };
+}
+
+// A guide is a TechArticle written by the site's Person, with the answer block marked speakable.
+export function guideJsonLd(guide: Guide) {
+  const url = canonicalUrl(guide.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "@id": `${url}#article`,
+    url,
+    mainEntityOfPage: url,
+    headline: guide.title,
+    description: guide.description,
+    inLanguage: "en",
+    datePublished: guide.published,
+    dateModified: guide.updated,
+    author: { "@id": personId },
+    publisher: { "@id": personId },
+    isPartOf: { "@id": websiteId },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["[data-speakable]"],
+    },
+  };
+}
+
+export function guideListJsonLd() {
+  const url = canonicalUrl("/guides");
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}#collection`,
+    url,
+    name: "Guides by Rudresh Oza",
+    isPartOf: { "@id": websiteId },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: guides.map((guide, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: canonicalUrl(guide.path),
+        name: guide.title,
+      })),
     },
   };
 }
@@ -861,6 +965,15 @@ export function llmsTxt() {
       page.faqs.map((faq) => `- ${faq.question} ${faq.answer}`),
     ),
     "",
+    "## Guides",
+    ...guides.map((guide) =>
+      line(
+        guide.title,
+        guide.path,
+        `${guide.description} Plain-text copy: ${canonicalUrl(guideMarkdownPath(guide))}`,
+      ),
+    ),
+    "",
     "## Hire by role",
     ...roles.map((role) =>
       line(role.title, role.path, pageSeo[role.path].description),
@@ -925,6 +1038,11 @@ export function llmsFullTxt() {
         ...roleFaqs(role).map((faq) => `Q: ${faq.question}\nA: ${faq.answer}`),
       ),
     ),
+    "## Full text: guides",
+    ...guides.flatMap((guide) => [
+      `### ${guide.title} (${canonicalUrl(guide.path)})`,
+      guideMarkdown(guide).split("\n").slice(2).join("\n"),
+    ]),
     "## Full text: case studies",
     ...projects.flatMap((project) =>
       section(

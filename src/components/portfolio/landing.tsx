@@ -6,6 +6,7 @@ import {
   landingCoursePath,
   landingPages,
   landingProjects,
+  landingSkills,
   type LandingPage,
 } from "@/lib/landing-pages";
 import { profile } from "@/lib/portfolio";
@@ -113,6 +114,18 @@ export function LandingPageView({ page }: { page: LandingPage }) {
               Technologies and areas
             </h2>
           </Reveal>
+          {page.skillIds && (
+            <dl className="mt-8 grid gap-6 md:grid-cols-3">
+              {landingSkills(page).map((skill) => (
+                <div key={skill.id} className="border-t border-border pt-4">
+                  <dt className="text-base font-bold">{skill.name}</dt>
+                  <dd className="mt-2 text-sm leading-7 text-muted-foreground">
+                    {skill.usage}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
           <div className="mt-8 grid gap-8 md:grid-cols-3">
             {landingAreas(page).map((area) => (
               <div key={area.id}>
@@ -187,7 +200,9 @@ export function LandingPageView({ page }: { page: LandingPage }) {
         >
           <span className="text-muted-foreground">Also:</span>
           {landingPages
-            .filter((other) => other.id !== page.id)
+            .filter(
+              (other) => other.id !== page.id && (page.region || !other.region),
+            )
             .map((other) => (
               <Link key={other.id} to={other.path}>
                 {other.label}

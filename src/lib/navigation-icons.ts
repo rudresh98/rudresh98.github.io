@@ -1,6 +1,7 @@
 import {
   Accessibility,
   Award,
+  BookOpen,
   Bookmark,
   Bot,
   BriefcaseBusiness,
@@ -13,6 +14,7 @@ import {
   House,
   Mail,
   Rocket,
+  Smartphone,
   Sparkles,
   UserRound,
   Wallet,
@@ -24,7 +26,7 @@ import type { Role } from "./roles";
 
 // Decorative, monochrome symbols keyed by page path; page labels remain the accessible names.
 export const navigationIcons: Record<
-  PagePath | Role["path"] | LandingPath,
+  PagePath | Role["path"] | LandingPath | "/guides",
   LucideIcon
 > = {
   "/": House,
@@ -44,4 +46,10 @@ export const navigationIcons: Record<
   "/full-stack-developer-rajasthan": MapPin,
   "/full-stack-developer-india": Globe,
   "/hire-freelance-full-stack-developer": UserRoundCheck,
+  "/mobile-app-developer": Smartphone,
+  "/mobile-app-developer-jaipur": MapPin,
+  "/full-stack-developer-gujarat": MapPin,
+  "/full-stack-developer-karnataka": MapPin,
+  "/full-stack-developer-indore": MapPin,
+  "/guides": BookOpen,
 };

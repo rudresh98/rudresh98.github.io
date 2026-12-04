@@ -7,6 +7,7 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import type { Plugin } from "vite";
 import { llmsFullTxt, llmsTxt, sitemapXml } from "./src/lib/seo";
+import { guideMarkdown, guides } from "./src/lib/guides";
 import { localeCodes, localePath } from "./src/lib/i18n";
 
 // Emits sitemap.xml, llms.txt, and llms-full.txt from portfolio data so every page is listed with its canonical URL.
@@ -21,6 +22,13 @@ const sitemap: Plugin = {
       source: sitemapXml(),
     });
     this.emitFile({ type: "asset", fileName: "llms.txt", source: llmsTxt() });
+    // A plain-text copy beside each guide (/guides/<slug>.md) for AI crawlers.
+    for (const guide of guides)
+      this.emitFile({
+        type: "asset",
+        fileName: `guides/${guide.slug}.md`,
+        source: guideMarkdown(guide),
+      });
     this.emitFile({
       type: "asset",
       fileName: "llms-full.txt",

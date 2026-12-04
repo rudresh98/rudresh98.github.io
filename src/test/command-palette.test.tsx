@@ -74,9 +74,13 @@ describe("Command index", () => {
     const entries = commandIndex();
     const by = (group: string) => entries.filter((e) => e.group === group);
     expect(by("Pages").map((e) => e.href)).toEqual(
-      [...navigation, ...utilityPages, ...roles, ...landingPages].map((n) =>
-        "to" in n ? n.to : n.path,
-      ),
+      [
+        ...navigation,
+        ...utilityPages,
+        ...roles,
+        ...landingPages,
+        { to: "/guides" },
+      ].map((n) => ("to" in n ? n.to : n.path)),
     );
     expect(by("Projects").map((e) => e.href)).toEqual(
       projects.map((p) => `/projects/${p.id}`),

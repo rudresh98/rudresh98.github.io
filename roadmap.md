@@ -78,6 +78,8 @@
 - [x] Jaipur and freelance wording in the Home-adjacent titles and descriptions (contact, training, full-stack role), Rajasthan and Jaipur in `areaServed`.
 - [x] `llms-full.txt`, per-page sitemap dates, and explicit AI-crawler entries in `robots.txt`.
 - [x] Monthly AI-visibility prompt log in `docs/ai-visibility-log.md`.
+- [x] Mobile app developer pages (global and Jaipur), and three guides (FDE, hiring a freelance full-stack developer, React Native) with Markdown copies for AI crawlers.
+- [ ] More guides from real work, a "how I work" page once Rudresh supplies his actual process, and pricing only if he supplies numbers.
 - [ ] Custom domain: add `public/CNAME`, change `site.url` in `src/lib/seo.ts`, re-verify Search Console, and add Bing Webmaster Tools and IndexNow.
 - [ ] Company entity: company page and `Organization`/`ProfessionalService` JSON-LD once the legal name, address, and phone/WhatsApp are confirmed (reverses the "no services page" rule and the `makesOffer` test).
 - [ ] Google Business Profile, directory listings (Clutch, GoodFirms, Upwork, LinkedIn company page), and real client reviews.

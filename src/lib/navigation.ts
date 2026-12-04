@@ -167,6 +167,13 @@ export function commandIndex(locale: Locale = defaultLocale): CommandEntry[] {
       keywords: [page.title, ...page.keywords],
       href: go(page.path),
     })),
+    {
+      id: "page:/guides",
+      group: "Pages" as const,
+      label: "Guides",
+      keywords: ["guides", "blog", "articles", "FDE guide", "how to hire"],
+      href: go("/guides"),
+    },
     ...projects.map((project) => ({
       id: `project:${project.id}`,
       group: "Projects" as const,

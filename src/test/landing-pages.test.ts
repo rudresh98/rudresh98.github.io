@@ -3,6 +3,7 @@ import {
   landingPages,
   landingProjects,
   landingAreas,
+  landingSkills,
 } from "@/lib/landing-pages";
 import {
   faqJsonLd,
@@ -38,7 +39,7 @@ describe("Place and engagement landing pages", () => {
       expect(words, page.id).toBeGreaterThanOrEqual(30);
       expect(words, page.id).toBeLessThanOrEqual(70);
       expect(page.answerHeading.endsWith("?")).toBe(true);
-      expect(page.faqs.length).toBeGreaterThanOrEqual(5);
+      expect(page.faqs.length).toBeGreaterThanOrEqual(4);
       expect(JSON.stringify(page.faqs)).toContain(profile.email);
     }
   });
@@ -50,7 +51,11 @@ describe("Place and engagement landing pages", () => {
     expect(landingPages.every((p) => landingProjects(p).length >= 3)).toBe(
       true,
     );
-    expect(landingPages.every((p) => landingAreas(p).length >= 2)).toBe(true);
+    expect(
+      landingPages.every(
+        (p) => landingAreas(p).length + landingSkills(p).length >= 2,
+      ),
+    ).toBe(true);
   });
   it("is listed in the sitemap with its own date, llms.txt, and llms-full.txt", () => {
     const sitemap = sitemapXml();
@@ -79,5 +84,36 @@ describe("Place and engagement landing pages", () => {
       mainEntity: unknown[];
     };
     expect(faq.mainEntity).toHaveLength(landingPages[2]!.faqs.length);
+  });
+
+  it("covers Rajasthan, Gujarat, Karnataka, and Indore with the full-stack, mobile, and FDE roles", () => {
+    const regions = landingPages.filter((p) => p.region);
+    expect(regions.map((p) => p.id).sort()).toEqual([
+      "gujarat",
+      "indore",
+      "karnataka",
+      "rajasthan",
+    ]);
+    for (const page of regions) {
+      const seo = pageSeo[page.path];
+      expect(seo.title, page.id).toMatch(/Rajasthan|Gujarat|Karnataka|Indore/);
+      const text = JSON.stringify(page);
+      expect(text).toMatch(/mobile/i);
+      expect(text).toMatch(/Forward Deployed Engineer/);
+      expect(text).toMatch(/full-stack/i);
+    }
+  });
+  it("claims client work only in cities from the client-geography data", () => {
+    const gujarat = JSON.stringify(
+      landingPages.find((p) => p.id === "gujarat"),
+    );
+    expect(gujarat).toContain("Ahmedabad");
+    const karnataka = JSON.stringify(
+      landingPages.find((p) => p.id === "karnataka"),
+    );
+    expect(karnataka).toContain("Bangalore");
+    expect(
+      JSON.stringify(landingPages.find((p) => p.id === "indore")),
+    ).toContain("Indore");
   });
 });

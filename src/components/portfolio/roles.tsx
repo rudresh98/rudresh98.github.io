@@ -15,6 +15,7 @@ import {
   type Role,
 } from "@/lib/roles";
 import { fmt } from "@/lib/i18n";
+import { landingPages } from "@/lib/landing-pages";
 import { Page, PageIntro } from "./content";
 import { FaqSection } from "./faq";
 import { Reveal } from "./motion";
@@ -198,6 +199,23 @@ export function RoleLanding({ role }: { role: Role }) {
               {roleText(other, locale).title}
             </Link>
           ))}
+        {role.id === "forward-deployed-engineer" && (
+          <Link
+            to="/guides/$slug"
+            params={{ slug: "forward-deployed-engineer-guide" }}
+            lang={contentLang}
+          >
+            What is a Forward Deployed Engineer? (guide)
+          </Link>
+        )}
+        {role.id === "full-stack-developer" &&
+          landingPages
+            .filter((page) => page.occupation === "Full-Stack Developer")
+            .map((page) => (
+              <Link key={page.id} to={page.path} lang={contentLang}>
+                {page.label}
+              </Link>
+            ))}
       </nav>
     </Page>
   );
