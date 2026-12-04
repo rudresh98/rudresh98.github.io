@@ -6,10 +6,10 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import type { Plugin } from "vite";
-import { llmsTxt, sitemapXml } from "./src/lib/seo";
+import { llmsFullTxt, llmsTxt, sitemapXml } from "./src/lib/seo";
 import { localeCodes, localePath } from "./src/lib/i18n";
 
-// Emits sitemap.xml and llms.txt from portfolio data so every page is listed with its canonical URL.
+// Emits sitemap.xml, llms.txt, and llms-full.txt from portfolio data so every page is listed with its canonical URL.
 const sitemap: Plugin = {
   name: "portfolio-sitemap",
   apply: "build",
@@ -21,6 +21,11 @@ const sitemap: Plugin = {
       source: sitemapXml(),
     });
     this.emitFile({ type: "asset", fileName: "llms.txt", source: llmsTxt() });
+    this.emitFile({
+      type: "asset",
+      fileName: "llms-full.txt",
+      source: llmsFullTxt(),
+    });
   },
 };
 

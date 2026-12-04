@@ -5,6 +5,9 @@ import {
   Bot,
   BriefcaseBusiness,
   CodeXml,
+  Globe,
+  MapPin,
+  UserRoundCheck,
   FolderKanban,
   GraduationCap,
   House,
@@ -16,10 +19,14 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { PagePath } from "./navigation";
+import type { LandingPath } from "./landing-pages";
 import type { Role } from "./roles";
 
 // Decorative, monochrome symbols keyed by page path; page labels remain the accessible names.
-export const navigationIcons: Record<PagePath | Role["path"], LucideIcon> = {
+export const navigationIcons: Record<
+  PagePath | Role["path"] | LandingPath,
+  LucideIcon
+> = {
   "/": House,
   "/about": UserRound,
   "/expertise": Sparkles,
@@ -34,4 +41,7 @@ export const navigationIcons: Record<PagePath | Role["path"], LucideIcon> = {
   "/forward-deployed-engineer": Rocket,
   "/genai-developer": Bot,
   "/full-stack-developer": CodeXml,
+  "/full-stack-developer-rajasthan": MapPin,
+  "/full-stack-developer-india": Globe,
+  "/hire-freelance-full-stack-developer": UserRoundCheck,
 };

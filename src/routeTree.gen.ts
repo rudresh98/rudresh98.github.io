@@ -18,7 +18,10 @@ import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as ExpertiseRouteImport } from './routes/expertise'
 import { Route as ForwardDeployedEngineerRouteImport } from './routes/forward-deployed-engineer'
 import { Route as FullStackDeveloperRouteImport } from './routes/full-stack-developer'
+import { Route as FullStackDeveloperIndiaRouteImport } from './routes/full-stack-developer-india'
+import { Route as FullStackDeveloperRajasthanRouteImport } from './routes/full-stack-developer-rajasthan'
 import { Route as GenaiDeveloperRouteImport } from './routes/genai-developer'
+import { Route as HireFreelanceFullStackDeveloperRouteImport } from './routes/hire-freelance-full-stack-developer'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as SnugboxRouteImport } from './routes/snugbox'
 import { Route as SplitMoneyRouteImport } from './routes/split-money'
@@ -73,11 +76,28 @@ const FullStackDeveloperRoute = FullStackDeveloperRouteImport.update({
   path: '/full-stack-developer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FullStackDeveloperIndiaRoute = FullStackDeveloperIndiaRouteImport.update({
+  id: '/full-stack-developer-india',
+  path: '/full-stack-developer-india',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FullStackDeveloperRajasthanRoute =
+  FullStackDeveloperRajasthanRouteImport.update({
+    id: '/full-stack-developer-rajasthan',
+    path: '/full-stack-developer-rajasthan',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const GenaiDeveloperRoute = GenaiDeveloperRouteImport.update({
   id: '/genai-developer',
   path: '/genai-developer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HireFreelanceFullStackDeveloperRoute =
+  HireFreelanceFullStackDeveloperRouteImport.update({
+    id: '/hire-freelance-full-stack-developer',
+    path: '/hire-freelance-full-stack-developer',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
@@ -129,7 +149,10 @@ export interface FileRoutesByFullPath {
   '/expertise': typeof ExpertiseRoute
   '/forward-deployed-engineer': typeof ForwardDeployedEngineerRoute
   '/full-stack-developer': typeof FullStackDeveloperRoute
+  '/full-stack-developer-india': typeof FullStackDeveloperIndiaRoute
+  '/full-stack-developer-rajasthan': typeof FullStackDeveloperRajasthanRoute
   '/genai-developer': typeof GenaiDeveloperRoute
+  '/hire-freelance-full-stack-developer': typeof HireFreelanceFullStackDeveloperRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/snugbox': typeof SnugboxRoute
   '/split-money': typeof SplitMoneyRoute
@@ -149,7 +172,10 @@ export interface FileRoutesByTo {
   '/expertise': typeof ExpertiseRoute
   '/forward-deployed-engineer': typeof ForwardDeployedEngineerRoute
   '/full-stack-developer': typeof FullStackDeveloperRoute
+  '/full-stack-developer-india': typeof FullStackDeveloperIndiaRoute
+  '/full-stack-developer-rajasthan': typeof FullStackDeveloperRajasthanRoute
   '/genai-developer': typeof GenaiDeveloperRoute
+  '/hire-freelance-full-stack-developer': typeof HireFreelanceFullStackDeveloperRoute
   '/snugbox': typeof SnugboxRoute
   '/split-money': typeof SplitMoneyRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
@@ -168,7 +194,10 @@ export interface FileRoutesById {
   '/expertise': typeof ExpertiseRoute
   '/forward-deployed-engineer': typeof ForwardDeployedEngineerRoute
   '/full-stack-developer': typeof FullStackDeveloperRoute
+  '/full-stack-developer-india': typeof FullStackDeveloperIndiaRoute
+  '/full-stack-developer-rajasthan': typeof FullStackDeveloperRajasthanRoute
   '/genai-developer': typeof GenaiDeveloperRoute
+  '/hire-freelance-full-stack-developer': typeof HireFreelanceFullStackDeveloperRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/snugbox': typeof SnugboxRoute
   '/split-money': typeof SplitMoneyRoute
@@ -190,7 +219,10 @@ export interface FileRouteTypes {
     | '/expertise'
     | '/forward-deployed-engineer'
     | '/full-stack-developer'
+    | '/full-stack-developer-india'
+    | '/full-stack-developer-rajasthan'
     | '/genai-developer'
+    | '/hire-freelance-full-stack-developer'
     | '/projects'
     | '/snugbox'
     | '/split-money'
@@ -210,7 +242,10 @@ export interface FileRouteTypes {
     | '/expertise'
     | '/forward-deployed-engineer'
     | '/full-stack-developer'
+    | '/full-stack-developer-india'
+    | '/full-stack-developer-rajasthan'
     | '/genai-developer'
+    | '/hire-freelance-full-stack-developer'
     | '/snugbox'
     | '/split-money'
     | '/projects/$projectId'
@@ -228,7 +263,10 @@ export interface FileRouteTypes {
     | '/expertise'
     | '/forward-deployed-engineer'
     | '/full-stack-developer'
+    | '/full-stack-developer-india'
+    | '/full-stack-developer-rajasthan'
     | '/genai-developer'
+    | '/hire-freelance-full-stack-developer'
     | '/projects'
     | '/snugbox'
     | '/split-money'
@@ -249,7 +287,10 @@ export interface RootRouteChildren {
   ExpertiseRoute: typeof ExpertiseRoute
   ForwardDeployedEngineerRoute: typeof ForwardDeployedEngineerRoute
   FullStackDeveloperRoute: typeof FullStackDeveloperRoute
+  FullStackDeveloperIndiaRoute: typeof FullStackDeveloperIndiaRoute
+  FullStackDeveloperRajasthanRoute: typeof FullStackDeveloperRajasthanRoute
   GenaiDeveloperRoute: typeof GenaiDeveloperRoute
+  HireFreelanceFullStackDeveloperRoute: typeof HireFreelanceFullStackDeveloperRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
   SnugboxRoute: typeof SnugboxRoute
   SplitMoneyRoute: typeof SplitMoneyRoute
@@ -321,11 +362,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FullStackDeveloperRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/full-stack-developer-india': {
+      id: '/full-stack-developer-india'
+      path: '/full-stack-developer-india'
+      fullPath: '/full-stack-developer-india'
+      preLoaderRoute: typeof FullStackDeveloperIndiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/full-stack-developer-rajasthan': {
+      id: '/full-stack-developer-rajasthan'
+      path: '/full-stack-developer-rajasthan'
+      fullPath: '/full-stack-developer-rajasthan'
+      preLoaderRoute: typeof FullStackDeveloperRajasthanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/genai-developer': {
       id: '/genai-developer'
       path: '/genai-developer'
       fullPath: '/genai-developer'
       preLoaderRoute: typeof GenaiDeveloperRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hire-freelance-full-stack-developer': {
+      id: '/hire-freelance-full-stack-developer'
+      path: '/hire-freelance-full-stack-developer'
+      fullPath: '/hire-freelance-full-stack-developer'
+      preLoaderRoute: typeof HireFreelanceFullStackDeveloperRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects': {
@@ -425,7 +487,10 @@ const rootRouteChildren: RootRouteChildren = {
   ExpertiseRoute: ExpertiseRoute,
   ForwardDeployedEngineerRoute: ForwardDeployedEngineerRoute,
   FullStackDeveloperRoute: FullStackDeveloperRoute,
+  FullStackDeveloperIndiaRoute: FullStackDeveloperIndiaRoute,
+  FullStackDeveloperRajasthanRoute: FullStackDeveloperRajasthanRoute,
   GenaiDeveloperRoute: GenaiDeveloperRoute,
+  HireFreelanceFullStackDeveloperRoute: HireFreelanceFullStackDeveloperRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
   SnugboxRoute: SnugboxRoute,
   SplitMoneyRoute: SplitMoneyRoute,

@@ -167,7 +167,9 @@ export function CommandPalette() {
                       const Icon =
                         entry.group === "Pages"
                           ? navigationIcons[
-                              entry.id.slice("page:".length) as PagePath
+                              entry.id.slice(
+                                "page:".length,
+                              ) as keyof typeof navigationIcons
                             ]
                           : groupIcons[entry.group];
                       return (

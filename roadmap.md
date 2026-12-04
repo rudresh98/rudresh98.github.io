@@ -73,6 +73,17 @@
 - [x] Sitemap lastmod, descriptive portrait alt text, and a generated llms.txt for AI answer engines.
 - [ ] After deploy: submit the sitemap in Search Console, share-test OG cards, and check `site:rudresh98.github.io`.
 
+## Rajasthan, India and AI search
+- [x] Landing pages for "full stack developer in Rajasthan", "in India", and "hire a freelance full-stack developer", with answer-first summaries, FAQs, contact details, and speakable markup.
+- [x] Jaipur and freelance wording in the Home-adjacent titles and descriptions (contact, training, full-stack role), Rajasthan and Jaipur in `areaServed`.
+- [x] `llms-full.txt`, per-page sitemap dates, and explicit AI-crawler entries in `robots.txt`.
+- [x] Monthly AI-visibility prompt log in `docs/ai-visibility-log.md`.
+- [ ] Custom domain: add `public/CNAME`, change `site.url` in `src/lib/seo.ts`, re-verify Search Console, and add Bing Webmaster Tools and IndexNow.
+- [ ] Company entity: company page and `Organization`/`ProfessionalService` JSON-LD once the legal name, address, and phone/WhatsApp are confirmed (reverses the "no services page" rule and the `makesOffer` test).
+- [ ] Google Business Profile, directory listings (Clutch, GoodFirms, Upwork, LinkedIn company page), and real client reviews.
+- [ ] Phone/WhatsApp on the contact and landing pages, with `telephone` in JSON-LD and click events in GA4.
+- [ ] Course fees, batch dates, and certificate details on the full-stack course page, once confirmed.
+
 ## Experience route
 - [x] Replace the vertical timeline with a scroll-linked road and car (after the Maitrii fleet-logistics "Route"), cards alternating sides.
 - [x] Mobile lane with the car driving down, reduced-motion parking, and light/dark verification.

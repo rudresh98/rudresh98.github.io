@@ -12,6 +12,7 @@ import { courses, coursePath, trainingFormats, type Course } from "./training";
 import { apps, type AppShowcase } from "./apps";
 import { aboutFaqs, contactFaqs, trainingFaqs, type Faq } from "./faq";
 import { deliveryRegions, roleFaqs, roles, type Role } from "./roles";
+import { landingPages, type LandingPage } from "./landing-pages";
 import {
   alternatesFor,
   defaultLocale,
@@ -117,14 +118,14 @@ export const pageSeo = {
       "Verified credentials held by Rudresh Oza: Claude Certified Developer, Databricks Data Engineer Professional and Associate, and Microsoft Azure Fundamentals.",
   },
   "/training": {
-    title: "GenAI, Full Stack & Databricks Training | Rudresh Oza",
+    title: "Full-Stack & GenAI Training in Jaipur | Rudresh Oza",
     description:
-      "Corporate training and online courses by Rudresh Oza in Jaipur, India: GenAI, full stack, backend, cloud, Databricks, and Forward Deployed Engineering.",
+      "Full-stack developer course and corporate training by Rudresh Oza in Jaipur, India, online or on-site: full stack, backend, cloud, GenAI, Databricks and FDE.",
   },
   "/contact": {
     title: "Contact & Hire Rudresh Oza — Remote Developer, India",
     description:
-      "Contact Rudresh Oza to hire a remote GenAI, full-stack, or cloud developer, book corporate training, or discuss Forward Deployed Engineer roles.",
+      "Contact Rudresh Oza, a freelance full-stack and GenAI developer in Jaipur, India: hire for remote or on-site work, book training, or discuss FDE roles.",
   },
   // Role pages target the searches hiring managers and clients actually type, for the US, UK, Europe, and China.
   "/forward-deployed-engineer": {
@@ -140,7 +141,23 @@ export const pageSeo = {
   "/full-stack-developer": {
     title: "Full-Stack Developer for Hire: React & Node | Rudresh Oza",
     description:
-      "Hire Rudresh Oza, a full-stack developer for React, Next.js, Node.js, FastAPI, AWS and Azure, working remotely with teams in the US, UK, Europe and China.",
+      "Hire Rudresh Oza, a full-stack developer in Jaipur, India for React, Next.js, Node.js, FastAPI, AWS and Azure, with teams in the US, UK, Europe and China.",
+  },
+  // Place and engagement landing pages: the searches people type with a location or "freelance" in them.
+  "/full-stack-developer-rajasthan": {
+    title: "Full-Stack Developer in Rajasthan (Jaipur) | Rudresh Oza",
+    description:
+      "Hire Rudresh Oza, a freelance full-stack developer in Jaipur, Rajasthan: React, Next.js, Node.js, FastAPI and cloud apps, on-site in Jaipur or remote.",
+  },
+  "/full-stack-developer-india": {
+    title: "Hire a Full-Stack Developer in India | Rudresh Oza",
+    description:
+      "Hire Rudresh Oza, a freelance full-stack developer in Jaipur, India with 6+ years in React, Node.js, FastAPI, AWS and Azure for Indian and global teams.",
+  },
+  "/hire-freelance-full-stack-developer": {
+    title: "Hire a Freelance Full-Stack Developer | Rudresh Oza",
+    description:
+      "Hire freelance full-stack developer Rudresh Oza in Jaipur, India: React, Node.js, FastAPI and cloud delivery. Email and contact form details on the page.",
   },
   "/accessibility": {
     title: "Accessibility Settings & Statement | Rudresh Oza",
@@ -245,10 +262,23 @@ export function courseSeo(course: Course) {
   };
 }
 
+// The date the landing pages were last revised; they carry their own date so the sitemap stays truthful.
+export const landingUpdated = "2026-12-05";
+// The same date as visible copy; fixed locale and UTC so prerender and hydration always match.
+export const landingUpdatedLabel = new Date(
+  `${landingUpdated}T00:00:00Z`,
+).toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
 export const sitePages: {
   path: string;
   priority: number;
   changefreq: "monthly" | "yearly";
+  // Overrides contentUpdated for a page that changed on its own date.
+  updated?: string;
 }[] = [
   { path: "/", priority: 1, changefreq: "monthly" },
   { path: "/about", priority: 0.8, changefreq: "yearly" },
@@ -275,6 +305,13 @@ export const sitePages: {
     path: role.path,
     priority: 0.9,
     changefreq: "monthly" as const,
+  })),
+  // Place and engagement landing pages for "full stack developer in Rajasthan / India" and "hire freelance".
+  ...landingPages.map((page) => ({
+    path: page.path,
+    priority: 0.9,
+    changefreq: "monthly" as const,
+    updated: landingUpdated,
   })),
   { path: "/contact", priority: 0.6, changefreq: "yearly" },
   { path: "/accessibility", priority: 0.3, changefreq: "yearly" },
@@ -309,7 +346,7 @@ export function sitemapXml() {
           )
           .join("")
       : "";
-    return `  <url>\n    <loc>${canonicalUrl(path)}</loc>\n    <lastmod>${contentUpdated}</lastmod>\n    <changefreq>${page.changefreq}</changefreq>\n    <priority>${page.priority.toFixed(1)}</priority>${links}\n  </url>`;
+    return `  <url>\n    <loc>${canonicalUrl(path)}</loc>\n    <lastmod>${page.updated ?? contentUpdated}</lastmod>\n    <changefreq>${page.changefreq}</changefreq>\n    <priority>${page.priority.toFixed(1)}</priority>${links}\n  </url>`;
   };
   const urls = sitePages.flatMap((page) =>
     isTranslatedPath(page.path)
@@ -459,6 +496,8 @@ export function siteJsonLd(
           ...deliveryRegions.flatMap((entry) =>
             entry.places.map((name) => ({ "@type": "Country", name })),
           ),
+          { "@type": "AdministrativeArea", name: "Rajasthan" },
+          { "@type": "City", name: "Jaipur" },
           { "@type": "Place", name: "Worldwide (remote)" },
         ],
         address: {
@@ -722,6 +761,41 @@ export function roleJsonLd(role: Role, locale: Locale = defaultLocale) {
   };
 }
 
+// A landing page is a WebPage about the occupation in a place. The answer block is marked speakable so voice
+// assistants and AI answer engines can read the summary aloud or quote it.
+export function landingJsonLd(page: LandingPage) {
+  const url = canonicalUrl(page.path);
+  const text = pageSeo[page.path as SeoPath];
+  const place =
+    page.id === "rajasthan"
+      ? [
+          { "@type": "AdministrativeArea", name: "Rajasthan" },
+          { "@type": "City", name: "Jaipur" },
+        ]
+      : [{ "@type": "Country", name: "India" }];
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: text.title,
+    description: text.description,
+    inLanguage: "en",
+    isPartOf: { "@id": websiteId },
+    mainEntity: { "@id": personId },
+    dateModified: landingUpdated,
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["[data-speakable]"],
+    },
+    about: {
+      "@type": "Occupation",
+      name: "Full-Stack Developer",
+      occupationLocation: place,
+    },
+  };
+}
+
 // FAQPage markup for the visible FAQ sections; questions and answers match the page text exactly.
 export function faqJsonLd(
   path: string,
@@ -749,7 +823,7 @@ export function llmsTxt() {
   return [
     `# ${profile.name}`,
     "",
-    `> ${site.description} Available for remote work worldwide and on-site in Jaipur, India.`,
+    `> ${site.description} Available for remote work worldwide and on-site in Jaipur, Rajasthan, India.`,
     "",
     "## Languages",
     "The home, about, projects, training, contact, and hire-by-role pages are also published in these languages (the English pages are the original; other languages are translations, and case studies and course syllabi stay in English):",
@@ -778,6 +852,14 @@ export function llmsTxt() {
       ),
     ),
     `Formats: ${trainingFormats.map((format) => format.title).join("; ")}. ${achievements.studentsTrained.toLocaleString("en-US")}+ students trained.`,
+    "",
+    "## Hire in your region or as a freelancer",
+    ...landingPages.map((page) =>
+      line(page.title, page.path, pageSeo[page.path as SeoPath].description),
+    ),
+    ...landingPages.flatMap((page) =>
+      page.faqs.map((faq) => `- ${faq.question} ${faq.answer}`),
+    ),
     "",
     "## Hire by role",
     ...roles.map((role) =>
@@ -812,5 +894,57 @@ export function llmsTxt() {
       (faq) => `- ${faq.question} ${faq.answer}`,
     ),
     "",
+  ].join("\n");
+}
+
+// llms-full.txt: llms.txt plus the full text AI answer engines would otherwise have to crawl page by page
+// (landing pages, role pages, case studies, and course outlines), generated from the same data.
+export function llmsFullTxt() {
+  const section = (title: string, ...body: string[]) => [
+    `### ${title}`,
+    ...body,
+    "",
+  ];
+  return [
+    llmsTxt().trimEnd(),
+    "",
+    "## Full text: hire pages",
+    ...landingPages.flatMap((page) =>
+      section(
+        `${page.title} (${canonicalUrl(page.path)})`,
+        page.answer,
+        page.intro,
+        ...page.placeParagraphs,
+        ...page.faqs.map((faq) => `Q: ${faq.question}\nA: ${faq.answer}`),
+      ),
+    ),
+    ...roles.flatMap((role) =>
+      section(
+        `${role.title} (${canonicalUrl(role.path)})`,
+        role.intro,
+        ...roleFaqs(role).map((faq) => `Q: ${faq.question}\nA: ${faq.answer}`),
+      ),
+    ),
+    "## Full text: case studies",
+    ...projects.flatMap((project) =>
+      section(
+        `${project.title}${project.client ? ` for ${project.client}` : ""} (${canonicalUrl(`/projects/${project.id}`)})`,
+        project.context,
+        ...project.contributions.map((item) => `- ${item}`),
+        `Outcome: ${project.outcome}`,
+        `Stack: ${project.tags.join(", ")}`,
+      ),
+    ),
+    "## Full text: course outlines",
+    ...courses.flatMap((course) =>
+      section(
+        `${course.title}, ${course.hours} hours (${canonicalUrl(coursePath(course.id))})`,
+        course.summary,
+        `Audience: ${course.audience}`,
+        ...course.modules.map(
+          (module) => `- ${module.title}: ${module.topics.join("; ")}`,
+        ),
+      ),
+    ),
   ].join("\n");
 }

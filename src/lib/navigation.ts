@@ -4,6 +4,7 @@ import { courses, coursePath } from "./training";
 import { certifications, sortCertifications } from "./certifications";
 import { canonicalPath } from "./seo";
 import { roleText, roles } from "./roles";
+import { landingPages } from "./landing-pages";
 import { defaultLocale, fmt, localePath, type Locale } from "./i18n";
 import { messagesFor } from "./messages";
 
@@ -158,6 +159,13 @@ export function commandIndex(locale: Locale = defaultLocale): CommandEntry[] {
       label: fmt(t.palette.hireRole, { role: roleText(role, locale).title }),
       keywords: [role.title, roleText(role, locale).title, ...role.keywords],
       href: go(role.path),
+    })),
+    ...landingPages.map((page) => ({
+      id: `page:${page.path}`,
+      group: "Pages" as const,
+      label: page.label,
+      keywords: [page.title, ...page.keywords],
+      href: go(page.path),
     })),
     ...projects.map((project) => ({
       id: `project:${project.id}`,

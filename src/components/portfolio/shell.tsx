@@ -16,6 +16,7 @@ import { profile } from "@/lib/portfolio";
 import { prefersReducedMotion } from "@/lib/accessibility";
 import { utilityPages } from "@/lib/navigation";
 import { roleText, roles } from "@/lib/roles";
+import { landingPages } from "@/lib/landing-pages";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
 import { AccountMenu } from "./account-menu";
@@ -195,6 +196,15 @@ export function Footer() {
           {roles.map((role) => (
             <Link key={role.id} to={role.path}>
               {roleText(role, locale).title}
+            </Link>
+          ))}
+          {landingPages.map((page) => (
+            <Link
+              key={page.id}
+              to={page.path}
+              lang={locale === "en" ? undefined : "en"}
+            >
+              {page.label}
             </Link>
           ))}
         </nav>
