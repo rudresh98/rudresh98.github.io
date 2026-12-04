@@ -23,7 +23,11 @@
   "resolutions": {
     "rolldown": "1.2.1",
     "@firebase/firestore/@grpc/grpc-js": "^1.14.7",
-    "@typescript-eslint/typescript-estree/minimatch": "^11.0.4"
+    "@typescript-eslint/typescript-estree/minimatch": "^11.0.10",
+    "tar": "8.1.0",
+    "websocket-driver": "^0.8.3",
+    "cross-spawn": "^7.1.0",
+    "ws": "^8.23.1"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -103,7 +107,7 @@
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^15.15.0",
     "husky": "^9.1.7",
-    "jsdom": "^20.0.3",
+    "jsdom": "^31.0.1",
     "nitro": "3.0.260603-beta",
     "prettier": "^3.7.3",
     "typescript": "^5.8.3",

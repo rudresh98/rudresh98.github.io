@@ -61,7 +61,7 @@ describe("Accessibility page", () => {
     expect(
       await screen.findByRole("switch", { name: "Underline links" }),
     ).toBeChecked();
-    expect(screen.getByRole("radio", { name: /^Large\b(?!r)/ })).toBeChecked();
+    expect(screen.getByRole("radio", { name: /^Large(?!r)/ })).toBeChecked();
     expect(root).toHaveAttribute("data-underline-links");
 
     fireEvent.click(screen.getByRole("button", { name: "Reset to defaults" }));
