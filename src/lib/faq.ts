@@ -4,7 +4,7 @@
 // no new figures, prices, dates, or claims.
 import { achievements, experience, profile, projects } from "./portfolio";
 import { certifications, sortCertifications } from "./certifications";
-import { courses, trainingFormats } from "./training";
+import { courses, trainingFormats, type Course } from "./training";
 
 export type Faq = { question: string; answer: string };
 
@@ -14,18 +14,22 @@ const clients = projects
   .map((project) => project.client)
   .filter((client): client is string => Boolean(client))
   .map((client) => client.split(" · ")[0]!);
-const list = (items: string[]) =>
+export const list = (items: string[]) =>
   items.length < 2
     ? (items[0] ?? "")
     : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 const shortest = Math.min(...courses.map((course) => course.hours));
 const longest = Math.max(...courses.map((course) => course.hours));
 
+// The one-sentence definition, reused on Home, Experience, and the FDE course so the term is explained
+// wherever it is central.
+export const fdeDefinition =
+  "A Forward Deployed Engineer (FDE) is a software engineer who works directly inside a client's team to turn a product or AI platform into a working solution for that client.";
+
 export const aboutFaqs: Faq[] = [
   {
     question: "What is a Forward Deployed Engineer?",
-    answer:
-      "A Forward Deployed Engineer (FDE) is a software engineer who works directly inside a client's team to turn a product or AI platform into a working solution for that client. An FDE scopes the problem with users, builds and integrates the software, and stays through production rollout, combining full-stack, cloud, and customer-facing skills.",
+    answer: `${fdeDefinition} An FDE scopes the problem with users, builds and integrates the software, and stays through production rollout, combining full-stack, cloud, and customer-facing skills.`,
   },
   {
     question: "What does Rudresh Oza do?",
@@ -72,3 +76,33 @@ export const trainingFaqs: Faq[] = [
       "Email a training enquiry or use the contact page with your audience, goals, and preferred format. Rudresh will suggest the right course structure and modules for your group.",
   },
 ];
+
+// Per-course questions answered only from the course's own data (hours, modules, audience, tools) and
+// the confirmed training formats, so nothing is added beyond what the course page already states.
+export function courseFaqs(course: Course): Faq[] {
+  const faqs: Faq[] = [
+    {
+      question: `How long is the ${course.title} course?`,
+      answer: `${course.hours} hours across ${course.modules.length} modules, ending in a capstone project.`,
+    },
+    {
+      question: `Who is the ${course.title} course for?`,
+      answer: `${course.audience.replace(/\.$/, "")}.`,
+    },
+    {
+      question: `What does the ${course.title} course cover?`,
+      answer: `${course.modules.length} modules: ${list(course.modules.map((module) => module.title))}.`,
+    },
+    {
+      question: `Which tools does the ${course.title} course use?`,
+      answer: `${list(course.tools)}.`,
+    },
+    {
+      question: `Is the ${course.title} course online or on-site?`,
+      answer: `It runs online or on-site, in these formats: ${list(trainingFormats.map((format) => format.title))}.`,
+    },
+  ];
+  // The FDE course is built around the term, so it opens by defining it.
+  if (course.id === "fde") faqs.unshift(aboutFaqs[0]!);
+  return faqs;
+}

@@ -10,6 +10,8 @@ import {
   projectJsonLd,
   projectSeo,
   breadcrumbJsonLd,
+  contentUpdated,
+  contentUpdatedLabel,
 } from "@/lib/seo";
 import { projectExtraVisuals, projectVisuals } from "@/lib/portfolio-visuals";
 
@@ -182,6 +184,10 @@ function ProjectPage() {
             </div>
           </Reveal>
         </div>
+        <p className="mt-10 text-xs text-muted-foreground">
+          Last updated{" "}
+          <time dateTime={contentUpdated}>{contentUpdatedLabel}</time>
+        </p>
         <nav
           className="project-detail-navigation"
           aria-label="Case study navigation"

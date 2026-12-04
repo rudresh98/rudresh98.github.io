@@ -4,6 +4,9 @@ import { motion, AnimatePresence, useReducedMotionConfig } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Flame, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { achievements } from "@/lib/portfolio";
+import { courseFaqs } from "@/lib/faq";
+import { contentUpdated, contentUpdatedLabel } from "@/lib/seo";
+import { FaqSection } from "./faq";
 import {
   courseCategories,
   courseEnquiryHref,
@@ -300,6 +303,12 @@ export function CourseDetail({ course }: { course: Course }) {
             <dt>Formats</dt>
             <dd>{trainingFormats.map((f) => f.title).join(" · ")}</dd>
           </div>
+          <div>
+            <dt>Last updated</dt>
+            <dd>
+              <time dateTime={contentUpdated}>{contentUpdatedLabel}</time>
+            </dd>
+          </div>
         </dl>
       </Reveal>
       <section
@@ -328,6 +337,11 @@ export function CourseDetail({ course }: { course: Course }) {
           </Reveal>
         ))}
       </section>
+      <FaqSection
+        faqs={courseFaqs(course)}
+        eyebrow="Course questions"
+        title={`Questions about ${course.title}`}
+      />
       <Reveal className="course-detail-enquiry">
         <div>
           <h2>Interested in this course?</h2>
@@ -370,5 +384,74 @@ export function CourseDetail({ course }: { course: Course }) {
         )}
       </nav>
     </article>
+  );
+}
+
+// A plain comparison of every course from the course data, so the differences can be scanned (and quoted)
+// without opening each page.
+export function CourseComparison() {
+  return (
+    <section className="section" aria-labelledby="compare-heading">
+      <Reveal>
+        <p className="eyebrow">Compare</p>
+        <h2 id="compare-heading" className="section-heading">
+          Which course fits?
+        </h2>
+        <p className="section-description">
+          Every course side by side: category, length, structure, and who it is
+          built for.
+        </p>
+      </Reveal>
+      <div
+        className="mt-8 overflow-x-auto"
+        role="region"
+        aria-label="Course comparison table"
+        tabIndex={0}
+      >
+        <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
+          <caption className="sr-only">
+            Course comparison: category, hours, modules, and audience
+          </caption>
+          <thead>
+            <tr className="border-b border-border">
+              <th scope="col" className="py-3 pr-4 font-bold">
+                Course
+              </th>
+              <th scope="col" className="py-3 pr-4 font-bold">
+                Category
+              </th>
+              <th scope="col" className="py-3 pr-4 font-bold">
+                Hours
+              </th>
+              <th scope="col" className="py-3 pr-4 font-bold">
+                Modules
+              </th>
+              <th scope="col" className="py-3 font-bold">
+                Who it is for
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {courses.map((c) => (
+              <tr key={c.id} className="border-b border-border align-top">
+                <th scope="row" className="py-3 pr-4 font-semibold">
+                  <Link to="/training/$courseId" params={{ courseId: c.id }}>
+                    {c.title}
+                  </Link>
+                </th>
+                <td className="py-3 pr-4 text-muted-foreground">
+                  {c.category}
+                </td>
+                <td className="py-3 pr-4 text-muted-foreground">{c.hours}</td>
+                <td className="py-3 pr-4 text-muted-foreground">
+                  {c.modules.length}
+                </td>
+                <td className="py-3 text-muted-foreground">{c.audience}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }

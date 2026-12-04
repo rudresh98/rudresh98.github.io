@@ -4,7 +4,14 @@ import { Button } from "@/components/ui/button";
 import { Page } from "@/components/portfolio/content";
 import { CourseDetail } from "@/components/portfolio/training";
 import { getCourse } from "@/lib/training";
-import { pageHead, courseJsonLd, courseSeo, breadcrumbJsonLd } from "@/lib/seo";
+import {
+  pageHead,
+  courseJsonLd,
+  courseSeo,
+  breadcrumbJsonLd,
+  faqJsonLd,
+} from "@/lib/seo";
+import { courseFaqs } from "@/lib/faq";
 
 export const Route = createFileRoute("/training/$courseId")({
   loader: ({ params }) => {
@@ -27,6 +34,7 @@ export const Route = createFileRoute("/training/$courseId")({
                 { name: "Training", path: "/training" },
                 { name: loaderData.title, path: `/training/${loaderData.id}` },
               ]),
+              faqJsonLd(`/training/${loaderData.id}`, courseFaqs(loaderData)),
             ],
           },
         )

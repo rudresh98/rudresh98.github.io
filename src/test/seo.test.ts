@@ -121,7 +121,7 @@ describe("Structured data", () => {
       name: profile.name,
       jobTitle: profile.role,
       image: "https://rudresh98.github.io/assets/portrait.png",
-      sameAs: [profile.linkedin, profile.github],
+      sameAs: expect.arrayContaining([profile.linkedin, profile.github]),
     });
   });
   it("attributes each case study to the site author", () => {

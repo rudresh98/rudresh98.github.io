@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LineHoverLink } from "@/components/ui/line-hover-link";
-import portrait from "@/assets/rudresh-oza.png";
+import portrait from "@/assets/rudresh-oza-thumb.webp";
 import resume from "@/assets/rudresh-oza-resume.pdf";
 import { achievements, heroCredentials, profile } from "@/lib/portfolio";
 import { heroSystem, type HeroPanel } from "@/lib/portfolio-visuals";

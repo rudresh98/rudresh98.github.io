@@ -11,6 +11,7 @@ import { certifications, sortCertifications } from "./certifications";
 import { courses, coursePath, trainingFormats, type Course } from "./training";
 import { apps, type AppShowcase } from "./apps";
 import { aboutFaqs, contactFaqs, trainingFaqs, type Faq } from "./faq";
+import { deliveryRegions, roleFaqs, roles, type Role } from "./roles";
 
 // A link-preview image served from public/; previews crop to 1.91:1, so cards are 1200×630.
 export type SocialImage = {
@@ -112,6 +113,22 @@ export const pageSeo = {
     description:
       "Contact Rudresh Oza to hire a remote GenAI, full-stack, or cloud developer, book corporate training, or discuss Forward Deployed Engineer roles.",
   },
+  // Role pages target the searches hiring managers and clients actually type, for the US, UK, Europe, and China.
+  "/forward-deployed-engineer": {
+    title: "Forward Deployed Engineer (FDE) for Hire | Rudresh Oza",
+    description:
+      "Hire Rudresh Oza, a Forward Deployed Engineer in Jaipur, India building GenAI agents and cloud platforms for teams in the US, UK, Europe and China.",
+  },
+  "/genai-developer": {
+    title: "GenAI Developer for Hire: LangGraph Agents | Rudresh Oza",
+    description:
+      "Hire Rudresh Oza, a GenAI developer building LangChain and LangGraph agents with RAG and tracing, working with teams in the US, UK, Europe and China.",
+  },
+  "/full-stack-developer": {
+    title: "Full-Stack Developer for Hire: React & Node | Rudresh Oza",
+    description:
+      "Hire Rudresh Oza, a full-stack developer for React, Next.js, Node.js, FastAPI, AWS and Azure, working remotely with teams in the US, UK, Europe and China.",
+  },
   "/accessibility": {
     title: "Accessibility Settings & Statement | Rudresh Oza",
     description:
@@ -120,10 +137,18 @@ export const pageSeo = {
 } as const;
 export type SeoPath = keyof typeof pageSeo;
 
-// Trim generated descriptions to the 160 characters search results show, at a word boundary.
+// Trim generated descriptions to the 160 characters search results show. Prefer ending on a whole
+// clause (before a dash or at a sentence end) so it reads finished; else cut at a word with an ellipsis.
 export function metaDescription(text: string, max = 160) {
   const clean = text.replace(/\s+/g, " ").trim();
   if (clean.length <= max) return clean;
+  const head = clean.slice(0, max);
+  const dash = head.lastIndexOf("—");
+  const stop = head.lastIndexOf(". ");
+  const clauseEnd = Math.max(dash, stop === -1 ? -1 : stop + 1);
+  if (clauseEnd >= max * 0.5) {
+    return `${head.slice(0, clauseEnd).replace(/[\s,.;:—-]+$/, "")}.`;
+  }
   const cut = clean.slice(0, max - 1);
   return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,.;:—-]+$/, "")}…`;
 }
@@ -172,8 +197,12 @@ export function courseSeo(course: Course) {
       `${course.title} Course | Rudresh Oza`,
       `${course.title} | Rudresh Oza`,
     ),
-    description: metaDescription(
+    // The name leads so it survives trimming; the module and delivery detail is dropped before the
+    // summary itself is cut.
+    description: fitDescription(
       `${course.hours}-hour, ${course.modules.length}-module course by Rudresh Oza, online or on-site: ${course.summary}`,
+      `${course.hours}-hour course by Rudresh Oza: ${course.summary}`,
+      `Rudresh Oza: ${course.summary}`,
     ),
   };
 }
@@ -203,13 +232,28 @@ export const sitePages: {
     priority: 0.6,
     changefreq: "yearly" as const,
   })),
+  // Role landing pages are the pages built to rank for hiring searches.
+  ...roles.map((role) => ({
+    path: role.path,
+    priority: 0.9,
+    changefreq: "monthly" as const,
+  })),
   { path: "/contact", priority: 0.6, changefreq: "yearly" },
   { path: "/accessibility", priority: 0.3, changefreq: "yearly" },
 ];
 
 // The date site content last changed. Bump it whenever pages, projects, courses, or credentials
 // change, so sitemap lastmod stays truthful instead of moving with every deploy.
-export const contentUpdated = "2026-11-11";
+export const contentUpdated = "2026-12-03";
+// The same date as visible copy; fixed locale and UTC so prerender and hydration always match.
+export const contentUpdatedLabel = new Date(
+  `${contentUpdated}T00:00:00Z`,
+).toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 export function sitemapXml() {
   const urls = sitePages.map(
@@ -330,7 +374,14 @@ export function siteJsonLd(portraitUrl?: string) {
           addressRegion: "Rajasthan",
           addressCountry: "IN",
         },
-        sameAs: [profile.linkedin, profile.github],
+        // Profiles plus the issuers' public credential pages the Certifications page already links.
+        sameAs: [
+          profile.linkedin,
+          profile.github,
+          ...new Set(
+            certifications.flatMap((c) => (c.verifyUrl ? [c.verifyUrl] : [])),
+          ),
+        ],
         hasOccupation: {
           "@type": "Occupation",
           name: profile.role,
@@ -542,6 +593,31 @@ export function courseJsonLd(course: Course) {
   };
 }
 
+// A role page is a WebPage about the occupation, with the countries where client work was delivered as its
+// occupationLocation, so search and AI engines can tie the role to the US, UK, European, and Chinese markets.
+export function roleJsonLd(role: Role) {
+  const url = canonicalUrl(role.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: pageSeo[role.path].title,
+    description: pageSeo[role.path].description,
+    inLanguage: "en",
+    isPartOf: { "@id": websiteId },
+    mainEntity: { "@id": personId },
+    about: {
+      "@type": "Occupation",
+      name: role.occupation,
+      occupationLocation: deliveryRegions
+        .filter((entry) => entry.region !== "India")
+        .flatMap((entry) => entry.places)
+        .map((name) => ({ "@type": "Country", name })),
+    },
+  };
+}
+
 // FAQPage markup for the visible FAQ sections; questions and answers match the page text exactly.
 export function faqJsonLd(path: string, faqs: Faq[]) {
   return {
@@ -578,6 +654,14 @@ export function llmsTxt() {
       ),
     ),
     `Formats: ${trainingFormats.map((format) => format.title).join("; ")}. ${achievements.studentsTrained.toLocaleString("en-US")}+ students trained.`,
+    "",
+    "## Hire by role",
+    ...roles.map((role) =>
+      line(role.title, role.path, pageSeo[role.path].description),
+    ),
+    ...roles.flatMap((role) =>
+      roleFaqs(role).map((faq) => `- ${faq.question} ${faq.answer}`),
+    ),
     "",
     "## Case studies",
     ...projects.map((project) =>

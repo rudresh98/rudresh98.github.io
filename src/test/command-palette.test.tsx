@@ -28,6 +28,7 @@ import {
   utilityPages,
 } from "@/lib/navigation";
 import { projects } from "@/lib/portfolio";
+import { roles } from "@/lib/roles";
 import { courses } from "@/lib/training";
 import { enableFirebase } from "./firebase-env";
 
@@ -72,7 +73,9 @@ describe("Command index", () => {
     const entries = commandIndex();
     const by = (group: string) => entries.filter((e) => e.group === group);
     expect(by("Pages").map((e) => e.href)).toEqual(
-      [...navigation, ...utilityPages].map((n) => n.to),
+      [...navigation, ...utilityPages, ...roles].map((n) =>
+        "to" in n ? n.to : n.path,
+      ),
     );
     expect(by("Projects").map((e) => e.href)).toEqual(
       projects.map((p) => `/projects/${p.id}`),

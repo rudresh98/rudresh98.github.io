@@ -31,7 +31,7 @@ import {
   siteJsonLd,
 } from "@/lib/seo";
 import { isPreviewSearch } from "@/lib/navigation";
-import portrait from "@/assets/rudresh-oza.png";
+import portrait from "@/assets/rudresh-oza.webp";
 
 function NotFoundComponent() {
   return (

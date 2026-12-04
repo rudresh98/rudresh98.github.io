@@ -2,7 +2,8 @@ import { type ReactNode } from "react";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import portrait from "@/assets/rudresh-oza.png";
+import { fdeDefinition } from "@/lib/faq";
+import portrait from "@/assets/rudresh-oza.webp";
 import { Counter, Reveal } from "./motion";
 import { ExperienceRoute } from "./experience-route";
 import { achievements, profile, training } from "@/lib/portfolio";
@@ -107,6 +108,18 @@ export function AboutContent({ compact = false }: { compact?: boolean }) {
       <div>
         <h2 className="section-heading">How I work</h2>
         <div className="content-prose mt-6">
+          {compact && <p>{fdeDefinition}</p>}
+          {compact && (
+            <p>
+              Hire me as a{" "}
+              <Link to="/forward-deployed-engineer">
+                Forward Deployed Engineer
+              </Link>
+              , a <Link to="/genai-developer">GenAI developer</Link>, or a{" "}
+              <Link to="/full-stack-developer">full-stack developer</Link> for
+              teams in the US, UK, Europe, and China.
+            </p>
+          )}
           <p>
             I'm Rudresh, a software engineer with {profile.experience} years of
             experience building web applications, enterprise software,

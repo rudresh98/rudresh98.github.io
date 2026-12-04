@@ -11,6 +11,7 @@ import { FaqSection } from "@/components/portfolio/faq";
 import { Page, PageIntro } from "@/components/portfolio/content";
 import {
   CourseCards,
+  CourseComparison,
   TrainingCta,
   TrainingFormats,
   TrainingStats,
@@ -48,6 +49,7 @@ function Training() {
         />
         <TrainingStats />
         <CourseCards />
+        <CourseComparison />
         <TrainingFormats />
         <FaqSection faqs={trainingFaqs} eyebrow="Training questions" />
       </Page>

@@ -14,6 +14,8 @@ import {
   sitePages,
 } from "@/lib/seo";
 import { courses } from "@/lib/training";
+import { courseFaqs } from "@/lib/faq";
+import { roleFaqs, roles, deliveryRegions } from "@/lib/roles";
 
 describe("Search titles and descriptions", () => {
   it("keeps every static page within search-result limits and unique", () => {
@@ -42,6 +44,31 @@ describe("Search titles and descriptions", () => {
       expect(seo.description.length, seo.description).toBeLessThanOrEqual(160);
       expect(seo.description).toContain("Rudresh Oza");
     }
+  });
+  it("never leaves a course description cut off mid-sentence", () => {
+    for (const course of courses)
+      expect(courseSeo(course).description, course.id).not.toMatch(/…$/);
+  });
+  it("answers course questions only from the course data", () => {
+    for (const course of courses) {
+      const faqs = courseFaqs(course);
+      expect(faqs.length).toBeGreaterThanOrEqual(5);
+      expect(faqs[0]!.question).toContain(
+        course.id === "fde" ? "Forward" : course.title,
+      );
+      expect(
+        faqs.find((f) => f.question.startsWith("How long"))?.answer,
+      ).toContain(
+        `${course.hours} hours across ${course.modules.length} modules`,
+      );
+      for (const faq of faqs)
+        expect(faq.answer.trim().endsWith(".")).toBe(true);
+    }
+  });
+  it("ends a trimmed description on a whole clause when it can", () => {
+    const text = `${"Designing services ".repeat(5)}and performance—using patterns from production platforms that run long past the limit.`;
+    const trimmed = metaDescription(text);
+    expect(trimmed.endsWith("performance.")).toBe(true);
   });
   it("trims long text at a word boundary", () => {
     const trimmed = metaDescription("word ".repeat(60));
@@ -104,5 +131,43 @@ describe("Crawl files", () => {
       );
     for (const project of projects) expect(text).toContain(project.title);
     expect(text).toContain("ozarudresh18@gmail.com");
+  });
+});
+
+describe("Role landing pages", () => {
+  it("targets each hiring phrase in the title and description", () => {
+    const phrases: Record<string, RegExp> = {
+      "/forward-deployed-engineer": /Forward Deployed Engineer/,
+      "/genai-developer": /GenAI Developer/i,
+      "/full-stack-developer": /Full-Stack Developer/i,
+    };
+    for (const role of roles) {
+      const seo = pageSeo[role.path];
+      expect(seo.title, role.path).toMatch(phrases[role.path]!);
+      expect(seo.description, role.path).toMatch(phrases[role.path]!);
+      expect(seo.description).toMatch(/US, UK, Europe and China/);
+      expect(sitePages.map((p) => p.path)).toContain(role.path);
+    }
+  });
+  it("only names regions where client work was delivered", () => {
+    const places = deliveryRegions.flatMap((entry) => entry.places);
+    for (const name of [
+      "United States",
+      "United Kingdom",
+      "Germany",
+      "Switzerland",
+      "Sweden",
+      "China",
+    ])
+      expect(places).toContain(name);
+    for (const role of roles) {
+      const regionAnswer = roleFaqs(role)[1]!.answer;
+      expect(regionAnswer).toContain("China");
+      expect(regionAnswer).toContain("Germany");
+    }
+  });
+  it("lists every role page in llms.txt", () => {
+    const text = llmsTxt();
+    for (const role of roles) expect(text).toContain(role.path);
   });
 });

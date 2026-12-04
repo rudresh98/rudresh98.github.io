@@ -16,6 +16,9 @@ import { Route as CertificationsRouteImport } from './routes/certifications'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as ExpertiseRouteImport } from './routes/expertise'
+import { Route as ForwardDeployedEngineerRouteImport } from './routes/forward-deployed-engineer'
+import { Route as FullStackDeveloperRouteImport } from './routes/full-stack-developer'
+import { Route as GenaiDeveloperRouteImport } from './routes/genai-developer'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as SnugboxRouteImport } from './routes/snugbox'
 import { Route as SplitMoneyRouteImport } from './routes/split-money'
@@ -58,6 +61,21 @@ const ExperienceRoute = ExperienceRouteImport.update({
 const ExpertiseRoute = ExpertiseRouteImport.update({
   id: '/expertise',
   path: '/expertise',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForwardDeployedEngineerRoute = ForwardDeployedEngineerRouteImport.update({
+  id: '/forward-deployed-engineer',
+  path: '/forward-deployed-engineer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FullStackDeveloperRoute = FullStackDeveloperRouteImport.update({
+  id: '/full-stack-developer',
+  path: '/full-stack-developer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GenaiDeveloperRoute = GenaiDeveloperRouteImport.update({
+  id: '/genai-developer',
+  path: '/genai-developer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsRoute = ProjectsRouteImport.update({
@@ -109,6 +127,9 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/experience': typeof ExperienceRoute
   '/expertise': typeof ExpertiseRoute
+  '/forward-deployed-engineer': typeof ForwardDeployedEngineerRoute
+  '/full-stack-developer': typeof FullStackDeveloperRoute
+  '/genai-developer': typeof GenaiDeveloperRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/snugbox': typeof SnugboxRoute
   '/split-money': typeof SplitMoneyRoute
@@ -126,6 +147,9 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/experience': typeof ExperienceRoute
   '/expertise': typeof ExpertiseRoute
+  '/forward-deployed-engineer': typeof ForwardDeployedEngineerRoute
+  '/full-stack-developer': typeof FullStackDeveloperRoute
+  '/genai-developer': typeof GenaiDeveloperRoute
   '/snugbox': typeof SnugboxRoute
   '/split-money': typeof SplitMoneyRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
@@ -142,6 +166,9 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/experience': typeof ExperienceRoute
   '/expertise': typeof ExpertiseRoute
+  '/forward-deployed-engineer': typeof ForwardDeployedEngineerRoute
+  '/full-stack-developer': typeof FullStackDeveloperRoute
+  '/genai-developer': typeof GenaiDeveloperRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/snugbox': typeof SnugboxRoute
   '/split-money': typeof SplitMoneyRoute
@@ -161,6 +188,9 @@ export interface FileRouteTypes {
     | '/contact'
     | '/experience'
     | '/expertise'
+    | '/forward-deployed-engineer'
+    | '/full-stack-developer'
+    | '/genai-developer'
     | '/projects'
     | '/snugbox'
     | '/split-money'
@@ -178,6 +208,9 @@ export interface FileRouteTypes {
     | '/contact'
     | '/experience'
     | '/expertise'
+    | '/forward-deployed-engineer'
+    | '/full-stack-developer'
+    | '/genai-developer'
     | '/snugbox'
     | '/split-money'
     | '/projects/$projectId'
@@ -193,6 +226,9 @@ export interface FileRouteTypes {
     | '/contact'
     | '/experience'
     | '/expertise'
+    | '/forward-deployed-engineer'
+    | '/full-stack-developer'
+    | '/genai-developer'
     | '/projects'
     | '/snugbox'
     | '/split-money'
@@ -211,6 +247,9 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ExperienceRoute: typeof ExperienceRoute
   ExpertiseRoute: typeof ExpertiseRoute
+  ForwardDeployedEngineerRoute: typeof ForwardDeployedEngineerRoute
+  FullStackDeveloperRoute: typeof FullStackDeveloperRoute
+  GenaiDeveloperRoute: typeof GenaiDeveloperRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
   SnugboxRoute: typeof SnugboxRoute
   SplitMoneyRoute: typeof SplitMoneyRoute
@@ -266,6 +305,27 @@ declare module '@tanstack/react-router' {
       path: '/expertise'
       fullPath: '/expertise'
       preLoaderRoute: typeof ExpertiseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forward-deployed-engineer': {
+      id: '/forward-deployed-engineer'
+      path: '/forward-deployed-engineer'
+      fullPath: '/forward-deployed-engineer'
+      preLoaderRoute: typeof ForwardDeployedEngineerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/full-stack-developer': {
+      id: '/full-stack-developer'
+      path: '/full-stack-developer'
+      fullPath: '/full-stack-developer'
+      preLoaderRoute: typeof FullStackDeveloperRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/genai-developer': {
+      id: '/genai-developer'
+      path: '/genai-developer'
+      fullPath: '/genai-developer'
+      preLoaderRoute: typeof GenaiDeveloperRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects': {
@@ -363,6 +423,9 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ExperienceRoute: ExperienceRoute,
   ExpertiseRoute: ExpertiseRoute,
+  ForwardDeployedEngineerRoute: ForwardDeployedEngineerRoute,
+  FullStackDeveloperRoute: FullStackDeveloperRoute,
+  GenaiDeveloperRoute: GenaiDeveloperRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
   SnugboxRoute: SnugboxRoute,
   SplitMoneyRoute: SplitMoneyRoute,

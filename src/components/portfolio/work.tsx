@@ -176,7 +176,7 @@ export function ProjectGrid({ preview = false }: { preview?: boolean }) {
       <Reveal className="gallery-heading">
         <div>
           <Heading className="section-heading">
-            {preview ? "Selected work" : "Projects"}
+            {preview ? "Selected work" : "Projects & Case Studies"}
           </Heading>
           <p className="section-description">
             {preview

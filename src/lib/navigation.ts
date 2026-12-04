@@ -3,6 +3,7 @@ import { profile, projects } from "./portfolio";
 import { courses, coursePath } from "./training";
 import { certifications, sortCertifications } from "./certifications";
 import { canonicalPath } from "./seo";
+import { roles } from "./roles";
 
 export const navigation = [
   {
@@ -135,6 +136,13 @@ export function commandIndex(): CommandEntry[] {
       label: page.label,
       keywords: [page.label, ...page.keywords],
       href: page.to,
+    })),
+    ...roles.map((role) => ({
+      id: `page:${role.path}`,
+      group: "Pages" as const,
+      label: `Hire a ${role.title}`,
+      keywords: [role.title, ...role.keywords],
+      href: role.path,
     })),
     ...projects.map((project) => ({
       id: `project:${project.id}`,

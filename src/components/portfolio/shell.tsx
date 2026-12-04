@@ -15,6 +15,7 @@ import resume from "@/assets/rudresh-oza-resume.pdf";
 import { profile } from "@/lib/portfolio";
 import { prefersReducedMotion } from "@/lib/accessibility";
 import { utilityPages } from "@/lib/navigation";
+import { roles } from "@/lib/roles";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
 import { AccountMenu } from "./account-menu";
@@ -178,7 +179,18 @@ export function Footer() {
             <ArrowUp />
           </Button>
         </div>
-        <div className="mt-7 flex flex-wrap justify-between gap-3 border-t border-border pt-5 text-[0.625rem] text-muted-foreground">
+        <nav
+          aria-label="Hire by role"
+          className="mt-7 flex flex-wrap gap-x-5 gap-y-2 border-t border-border pt-5 text-xs"
+        >
+          <span className="text-muted-foreground">Hire:</span>
+          {roles.map((role) => (
+            <Link key={role.id} to={role.path}>
+              {role.title}
+            </Link>
+          ))}
+        </nav>
+        <div className="mt-5 flex flex-wrap justify-between gap-3 border-t border-border pt-5 text-[0.625rem] text-muted-foreground">
           <p>© {new Date().getFullYear()} Rudresh Oza</p>
           {utilityPages.map((page) => (
             <p key={page.to}>
