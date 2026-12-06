@@ -160,6 +160,11 @@ export const pageSeo = {
       "Hire Rudresh Oza, a full-stack developer in Jaipur, India for React, Next.js, Node.js, FastAPI, AWS and Azure, with teams in the US, UK, Europe and China.",
   },
   // Place and engagement landing pages: the searches people type with a location or "freelance" in them.
+  "/freelance-developer-jaipur": {
+    title: "Freelance FDE, GenAI & Full-Stack Developer in Jaipur",
+    description:
+      "Hire Rudresh Oza, freelance Forward Deployed Engineer (FDE), GenAI and full-stack developer in Jaipur: LangGraph agents, React, Node.js, AWS, on-site or remote.",
+  },
   "/full-stack-developer-rajasthan": {
     title: "Full-Stack Developer in Rajasthan (Jaipur) | Rudresh Oza",
     description:
@@ -189,6 +194,47 @@ export const pageSeo = {
     title: "Full-Stack, Mobile & FDE Developer in Indore | Rudresh Oza",
     description:
       "Hire Rudresh Oza, a freelance full-stack developer, React Native mobile developer and Forward Deployed Engineer for businesses in Indore, Madhya Pradesh.",
+  },
+  // International market pages: English searches by companies in the US, UK, Europe, Asia-Pacific, and Japan.
+  "/hire-remote-developer-usa": {
+    title: "Remote FDE, GenAI & Full-Stack Developer for US Teams",
+    description:
+      "Hire Rudresh Oza remotely: Forward Deployed Engineer, GenAI and full-stack developer for US teams. LangGraph agents, React, Node.js, AWS. US client work.",
+  },
+  "/hire-remote-developer-uk": {
+    title: "Remote FDE, GenAI & Full-Stack Developer for UK Teams",
+    description:
+      "Hire Rudresh Oza remotely: Forward Deployed Engineer, GenAI and full-stack developer for UK teams. LangGraph agents, React, Node.js, Azure, AWS. UK client work.",
+  },
+  "/hire-remote-developer-europe": {
+    title: "Remote FDE, GenAI & Full-Stack Developer for European Teams",
+    description:
+      "Hire Rudresh Oza remotely: Forward Deployed Engineer, GenAI and full-stack developer for teams in Germany, Switzerland, Sweden and across Europe.",
+  },
+  "/hire-remote-developer-australia": {
+    title: "Remote FDE, GenAI & Full-Stack Developer, Australia",
+    description:
+      "Hire Rudresh Oza remotely: Forward Deployed Engineer, GenAI and full-stack developer for Australian teams. LangGraph agents, React, Node.js, AWS and Azure.",
+  },
+  "/hire-remote-developer-new-zealand": {
+    title: "Remote FDE, GenAI & Full-Stack Developer, New Zealand",
+    description:
+      "Hire Rudresh Oza remotely: Forward Deployed Engineer, GenAI and full-stack developer for New Zealand teams, with NZ client work. LangGraph, React, Node.js.",
+  },
+  "/hire-remote-developer-japan": {
+    title: "Remote FDE, GenAI & Full-Stack Developer for Teams in Japan",
+    description:
+      "Hire Rudresh Oza remotely from India: Forward Deployed Engineer, GenAI and full-stack developer for teams in Japan, 3.5 hours behind JST. Site in Japanese.",
+  },
+  "/hire-remote-developer-singapore": {
+    title: "Remote FDE, GenAI & Full-Stack Developer for Singapore Teams",
+    description:
+      "Hire Rudresh Oza remotely: Forward Deployed Engineer, GenAI and full-stack developer for Singapore teams, with Singapore client work, 2.5 hours behind SGT.",
+  },
+  "/hire-remote-developer-malaysia": {
+    title: "Remote FDE, GenAI & Full-Stack Developer for Malaysian Teams",
+    description:
+      "Hire Rudresh Oza remotely from India: Forward Deployed Engineer, GenAI and full-stack developer for Malaysian teams, 2.5 hours behind MYT. Site in Malay.",
   },
   "/guides": {
     title: "Guides: FDE, Hiring and React Native | Rudresh Oza",
@@ -309,7 +355,7 @@ export function courseSeo(course: Course) {
 }
 
 // The date the landing pages were last revised; they carry their own date so the sitemap stays truthful.
-export const landingUpdated = "2026-12-05";
+export const landingUpdated = "2026-12-06";
 // The same date as visible copy; fixed locale and UTC so prerender and hydration always match.
 export const landingUpdatedLabel = new Date(
   `${landingUpdated}T00:00:00Z`,
@@ -574,11 +620,19 @@ export function siteJsonLd(
         description: text.siteDescription,
         ...(portraitUrl ? { image: absoluteUrl(portraitUrl) } : {}),
         email: `mailto:${profile.email}`,
-        // Client work was delivered in the countries listed on the site; remote work is open worldwide.
+        // Client work was delivered in the countries listed on the site, and the market pages offer remote work
+        // to a few more (Japan, Singapore, Malaysia); remote work is open worldwide.
         areaServed: [
-          ...deliveryRegions.flatMap((entry) =>
-            entry.places.map((name) => ({ "@type": "Country", name })),
-          ),
+          ...[
+            ...new Set([
+              ...deliveryRegions.flatMap((entry) => entry.places),
+              ...landingPages.flatMap((page) =>
+                page.places
+                  .filter((place) => place.type === "Country")
+                  .map((place) => place.name),
+              ),
+            ]),
+          ].map((name) => ({ "@type": "Country", name })),
           { "@type": "AdministrativeArea", name: "Rajasthan" },
           { "@type": "City", name: "Jaipur" },
           { "@type": "Place", name: "Worldwide (remote)" },

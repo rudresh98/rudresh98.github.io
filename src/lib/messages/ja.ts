@@ -12,6 +12,8 @@ export const ja: Messages = {
       SE: "スウェーデン",
       CN: "中国",
       AU: "オーストラリア",
+      SG: "シンガポール",
+      NZ: "ニュージーランド",
       IN: "インド",
     },
     regions: {
@@ -19,7 +21,7 @@ export const ja: Messages = {
       "United Kingdom": "イギリス",
       Europe: "ヨーロッパ",
       China: "中国",
-      Australia: "オーストラリア",
+      "Asia-Pacific": "アジア太平洋",
       India: "インド",
     },
   },
@@ -199,7 +201,7 @@ export const ja: Messages = {
   },
 
   globe: {
-    heading: "8か国のクライアント",
+    heading: "10か国のクライアント",
     description:
       "インド国内の9都市を含みます。場所を選ぶと地球儀がその地点へ回転します。",
     countriesLabel: "クライアントの国",
@@ -213,7 +215,7 @@ export const ja: Messages = {
 
   collab: {
     description:
-      "拠点は{location}、タイムゾーンは{timezone}で、8か国のクライアントと仕事をしています。ポジションのご相談、プロジェクトの概要、ご質問をお送りください。",
+      "拠点は{location}、タイムゾーンは{timezone}で、10か国のクライアントと仕事をしています。ポジションのご相談、プロジェクトの概要、ご質問をお送りください。",
     contact: "お問い合わせ",
     downloadResume: "履歴書をダウンロード",
     linkedin: "LinkedInでつながる",
@@ -460,7 +462,7 @@ export const ja: Messages = {
       {
         question: "Rudresh Ozaはリモートワークに対応していますか？",
         answer:
-          "はい。{name}は海外のリモートワークを歓迎しており、{location}から{timezone}で働いています。8か国のクライアントに成果を届けた実績があり、ジャイプールでの現地勤務にも対応できます。",
+          "はい。{name}は海外のリモートワークを歓迎しており、{location}から{timezone}で働いています。10か国のクライアントに成果を届けた実績があり、ジャイプールでの現地勤務にも対応できます。",
       },
       {
         question: "Rudresh Ozaにはどのようなことを相談できますか？",

@@ -208,14 +208,20 @@ export function RoleLanding({ role }: { role: Role }) {
             What is a Forward Deployed Engineer? (guide)
           </Link>
         )}
-        {role.id === "full-stack-developer" &&
-          landingPages
-            .filter((page) => page.occupation === "Full-Stack Developer")
-            .map((page) => (
-              <Link key={page.id} to={page.path} lang={contentLang}>
-                {page.label}
-              </Link>
-            ))}
+        {/* Every role links the Jaipur and international market pages; the full-stack role also the place pages. */}
+        {landingPages
+          .filter(
+            (page) =>
+              page.id === "jaipur" ||
+              page.path.startsWith("/hire-remote-developer-") ||
+              (role.id === "full-stack-developer" &&
+                page.occupation === "Full-Stack Developer"),
+          )
+          .map((page) => (
+            <Link key={page.id} to={page.path} lang={contentLang}>
+              {page.label}
+            </Link>
+          ))}
       </nav>
     </Page>
   );

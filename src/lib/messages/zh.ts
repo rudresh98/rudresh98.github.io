@@ -13,6 +13,8 @@ export const zh: Messages = {
       SE: "瑞典",
       CN: "中国",
       AU: "澳大利亚",
+      SG: "新加坡",
+      NZ: "新西兰",
       IN: "印度",
     },
     regions: {
@@ -20,7 +22,7 @@ export const zh: Messages = {
       "United Kingdom": "英国",
       Europe: "欧洲",
       China: "中国",
-      Australia: "澳大利亚",
+      "Asia-Pacific": "亚太地区",
       India: "印度",
     },
   },
@@ -190,7 +192,7 @@ export const zh: Messages = {
   },
 
   globe: {
-    heading: "客户遍及八个国家",
+    heading: "客户遍及十个国家",
     description: "其中包括印度的九座城市。选择一个地点，地球仪会转向该处。",
     countriesLabel: "客户所在国家",
     canvasLabel: "标有客户国家的地球；已选中{country}",
@@ -202,7 +204,7 @@ export const zh: Messages = {
 
   collab: {
     description:
-      "常驻{location}，使用{timezone}时区，客户遍及八个国家。欢迎发来职位、项目简介或任何问题。",
+      "常驻{location}，使用{timezone}时区，客户遍及十个国家。欢迎发来职位、项目简介或任何问题。",
     contact: "联系我",
     downloadResume: "下载简历",
     linkedin: "在 LinkedIn 上联系",
@@ -437,7 +439,7 @@ export const zh: Messages = {
       {
         question: "Rudresh Oza 可以远程工作吗？",
         answer:
-          "可以。{name} 欢迎国际远程合作机会，在{location}工作，使用{timezone}时区。已为八个国家的客户交付项目，也可在斋浦尔现场工作。",
+          "可以。{name} 欢迎国际远程合作机会，在{location}工作，使用{timezone}时区。已为十个国家的客户交付项目，也可在斋浦尔现场工作。",
       },
       {
         question: "可以就哪些事宜联系 Rudresh Oza？",

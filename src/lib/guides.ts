@@ -82,7 +82,7 @@ export const guides: Guide[] = [
         heading: "How to hire a Forward Deployed Engineer",
         paragraphs: [
           "Ask for a system the candidate shipped inside a customer's environment, and what they owned. Check that they can describe discovery and trade-offs, not only code. Look for observability and hand-off practices on past projects.",
-          `Rudresh Oza works as a freelance FDE from Jaipur, India with teams in the United States, the United Kingdom, Europe, China, Australia, and India. ${contactLine}`,
+          `Rudresh Oza works as a freelance FDE from Jaipur, India with teams in the United States, the United Kingdom, Europe, China, Singapore, Australia, New Zealand, and India. ${contactLine}`,
         ],
       },
       {
@@ -113,6 +113,10 @@ export const guides: Guide[] = [
       {
         label: "Forward Deployed Engineer for hire",
         path: "/forward-deployed-engineer",
+      },
+      {
+        label: "Freelance FDE, GenAI & full-stack developer in Jaipur",
+        path: "/freelance-developer-jaipur",
       },
       { label: "Forward Deployed Engineering course", path: "/training/fde" },
       { label: "Case studies", path: "/projects" },

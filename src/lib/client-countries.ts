@@ -2,10 +2,12 @@ export const clientCountries = [
   { code: "US", name: "United States", latitude: 37, longitude: -95 },
   { code: "UK", name: "United Kingdom", latitude: 55, longitude: -2 },
   { code: "AU", name: "Australia", latitude: -25, longitude: 133 },
+  { code: "NZ", name: "New Zealand", latitude: -41, longitude: 174 },
   { code: "DE", name: "Germany", latitude: 51, longitude: 10 },
   { code: "CH", name: "Switzerland", latitude: 46, longitude: 8 },
   { code: "SE", name: "Sweden", latitude: 60, longitude: 18 },
   { code: "CN", name: "China", latitude: 35, longitude: 104 },
+  { code: "SG", name: "Singapore", latitude: 1.35, longitude: 103.82 },
   { code: "IN-JDH", name: "Jodhpur, India", latitude: 26.24, longitude: 73.02 },
   {
     code: "IN-AMD",

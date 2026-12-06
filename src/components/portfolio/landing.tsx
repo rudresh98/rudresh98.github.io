@@ -9,6 +9,7 @@ import {
   landingSkills,
   type LandingPage,
 } from "@/lib/landing-pages";
+import { locales, localePath, rememberLanguage } from "@/lib/i18n";
 import { profile } from "@/lib/portfolio";
 import { landingUpdated, landingUpdatedLabel } from "@/lib/seo";
 import { Page, PageIntro } from "./content";
@@ -77,6 +78,25 @@ export function LandingPageView({ page }: { page: LandingPage }) {
                 {paragraph}
               </p>
             ))}
+            {page.languages && (
+              <p className="text-sm leading-7 text-muted-foreground">
+                Read the Forward Deployed Engineer page in{" "}
+                {page.languages.map((code, index) => (
+                  <span key={code}>
+                    {index > 0 && ", "}
+                    <a
+                      href={localePath("/forward-deployed-engineer", code)}
+                      lang={locales[code].hreflang}
+                      hrefLang={locales[code].hreflang}
+                      onClick={() => rememberLanguage(code)}
+                    >
+                      {locales[code].native}
+                    </a>
+                  </span>
+                ))}
+                , translated with AI assistance.
+              </p>
+            )}
           </div>
         </section>
         <section className="section" aria-labelledby="landing-work-heading">

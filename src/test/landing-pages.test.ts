@@ -29,6 +29,21 @@ describe("Place and engagement landing pages", () => {
     expect(pageSeo["/contact"].description).toMatch(/freelance/);
     expect(pageSeo["/training"].description).toMatch(/Jaipur/);
   });
+  it("targets the freelance FDE, GenAI, and full-stack search in Jaipur", () => {
+    const page = landingPages.find((p) => p.id === "jaipur")!;
+    const seo = pageSeo[page.path];
+    for (const term of [/Freelance/, /FDE/, /GenAI/, /Full-Stack/, /Jaipur/])
+      expect(seo.title).toMatch(term);
+    expect(seo.title.length).toBeLessThanOrEqual(60);
+    expect(seo.description.length).toBeLessThanOrEqual(160);
+    expect(seo.description).toMatch(/Forward Deployed Engineer/);
+    expect(page.title).toBe(seo.title);
+    expect(page.answer).toMatch(/Jaipur/);
+    expect(page.places.map((p) => p.name)).toContain("Jaipur");
+    // Leads the footer's hire links and stays out of the region group.
+    expect(landingPages[0]).toBe(page);
+    expect(page.region).toBeUndefined();
+  });
   it("stays English-only, so each page canonicalizes to its English URL", () => {
     for (const page of landingPages)
       expect(isTranslatedPath(page.path)).toBe(false);
@@ -89,19 +104,54 @@ describe("Place and engagement landing pages", () => {
   it("covers Rajasthan, Gujarat, Karnataka, and Indore with the full-stack, mobile, and FDE roles", () => {
     const regions = landingPages.filter((p) => p.region);
     expect(regions.map((p) => p.id).sort()).toEqual([
+      "australia",
+      "europe",
       "gujarat",
       "indore",
+      "japan",
       "karnataka",
+      "malaysia",
+      "new-zealand",
       "rajasthan",
+      "singapore",
+      "uk",
+      "usa",
     ]);
     for (const page of regions) {
       const seo = pageSeo[page.path];
-      expect(seo.title, page.id).toMatch(/Rajasthan|Gujarat|Karnataka|Indore/);
+      expect(seo.title, page.id).toMatch(
+        /Rajasthan|Gujarat|Karnataka|Indore|US|UK|Europe|Australia|New Zealand|Japan|Singapore|Malaysia/,
+      );
+      expect(seo.title.length, page.id).toBeLessThanOrEqual(60);
+      expect(seo.description.length, page.id).toBeLessThanOrEqual(160);
       const text = JSON.stringify(page);
       expect(text).toMatch(/mobile/i);
       expect(text).toMatch(/Forward Deployed Engineer/);
       expect(text).toMatch(/full-stack/i);
     }
+  });
+  it("claims client work abroad only where the client-geography data holds it", () => {
+    const market = (id: string) =>
+      JSON.stringify(landingPages.find((p) => p.id === id));
+    for (const id of [
+      "usa",
+      "uk",
+      "europe",
+      "australia",
+      "new-zealand",
+      "singapore",
+    ])
+      expect(market(id), id).toContain("Client work has included");
+    for (const id of ["japan", "malaysia"])
+      expect(market(id), id).toContain("no client work in");
+    expect(market("japan")).toContain("3 hours 30 minutes behind Japan");
+    expect(market("singapore")).toContain(
+      "2 hours 30 minutes behind Singapore",
+    );
+    expect(market("uk")).toContain("5 hours 30 minutes ahead of UK time");
+    expect(market("new-zealand")).toContain(
+      "6 hours 30 minutes behind New Zealand Time",
+    );
   });
   it("claims client work only in cities from the client-geography data", () => {
     const gujarat = JSON.stringify(

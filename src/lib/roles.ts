@@ -53,7 +53,10 @@ export const deliveryRegions = [
   { region: "United Kingdom", places: [named("UK")] },
   { region: "Europe", places: [named("DE"), named("CH"), named("SE")] },
   { region: "China", places: [named("CN")] },
-  { region: "Australia", places: [named("AU")] },
+  {
+    region: "Asia-Pacific",
+    places: [named("SG"), named("AU"), named("NZ")],
+  },
   { region: "India", places: ["India"] },
 ] as const;
 // "the United States, the United Kingdom, Germany, ..." as one phrase for copy and answers.
@@ -62,7 +65,9 @@ const countryPhrase = list([
   "the United Kingdom",
   ...deliveryRegions[2]!.places,
   "China",
+  "Singapore",
   "Australia",
+  "New Zealand",
   "India",
 ]);
 

@@ -12,6 +12,8 @@ export const ms: Messages = {
       SE: "Sweden",
       CN: "China",
       AU: "Australia",
+      SG: "Singapura",
+      NZ: "New Zealand",
       IN: "India",
     },
     regions: {
@@ -19,7 +21,7 @@ export const ms: Messages = {
       "United Kingdom": "United Kingdom",
       Europe: "Eropah",
       China: "China",
-      Australia: "Australia",
+      "Asia-Pacific": "Asia Pasifik",
       India: "India",
     },
   },
@@ -202,7 +204,7 @@ export const ms: Messages = {
   },
 
   globe: {
-    heading: "Klien di lapan buah negara",
+    heading: "Klien di sepuluh buah negara",
     description:
       "Termasuk sembilan buah bandar di India. Pilih sesuatu tempat untuk memutar glob ke sana.",
     earthAlt: "Bumi yang menunjukkan benua",
@@ -215,7 +217,7 @@ export const ms: Messages = {
 
   collab: {
     description:
-      "Berpangkalan di {location}, mengikut {timezone}, dengan klien di lapan buah negara. Hantarkan peranan, ringkasan projek atau soalan.",
+      "Berpangkalan di {location}, mengikut {timezone}, dengan klien di sepuluh buah negara. Hantarkan peranan, ringkasan projek atau soalan.",
     contact: "Hubungi saya",
     downloadResume: "Muat turun resume",
     linkedin: "Berhubung di LinkedIn",
@@ -387,7 +389,7 @@ export const ms: Messages = {
       {
         question: "Adakah Rudresh Oza tersedia untuk kerja jauh?",
         answer:
-          "Ya. {name} terbuka kepada peluang kerja jauh antarabangsa dan bekerja dari {location} mengikut {timezone}. Rudresh telah menyampaikan hasil kerja untuk klien di lapan buah negara dan juga tersedia di lokasi di Jaipur.",
+          "Ya. {name} terbuka kepada peluang kerja jauh antarabangsa dan bekerja dari {location} mengikut {timezone}. Rudresh telah menyampaikan hasil kerja untuk klien di sepuluh buah negara dan juga tersedia di lokasi di Jaipur.",
       },
       {
         question: "Apakah yang boleh saya bincangkan dengan Rudresh Oza?",
