@@ -95,7 +95,7 @@ export const pageSeo = {
   "/": {
     title: "Rudresh Oza — Forward Deployed Engineer & GenAI Developer",
     description:
-      "Hire Rudresh Oza, a Forward Deployed Engineer in Jaipur, India building GenAI agents, full-stack apps, and AWS and Azure cloud platforms for remote teams.",
+      "Hire Rudresh Oza, a freelance Forward Deployed Engineer in Jaipur, India: GenAI agents, full-stack apps and AWS and Azure cloud platforms for remote teams.",
   },
   "/about": {
     title: "About Rudresh Oza — Full-Stack, Cloud & GenAI Engineer",
@@ -147,17 +147,17 @@ export const pageSeo = {
   "/forward-deployed-engineer": {
     title: "Forward Deployed Engineer (FDE) for Hire | Rudresh Oza",
     description:
-      "Hire Rudresh Oza, a Forward Deployed Engineer in Jaipur, India building GenAI agents and cloud platforms for teams in the US, UK, Europe and China.",
+      "Hire Rudresh Oza, a freelance Forward Deployed Engineer in Jaipur, India building GenAI agents and cloud platforms for teams in the US, UK, Europe and China.",
   },
   "/genai-developer": {
-    title: "GenAI Developer for Hire: LangGraph Agents | Rudresh Oza",
+    title: "Freelance GenAI Developer in India: LangGraph | Rudresh Oza",
     description:
-      "Hire Rudresh Oza, a GenAI developer building LangChain and LangGraph agents with RAG and tracing, working with teams in the US, UK, Europe and China.",
+      "Hire Rudresh Oza, a freelance GenAI developer in India building LangChain and LangGraph agents with RAG and tracing for teams in the US, UK, Europe and China.",
   },
   "/full-stack-developer": {
     title: "Full-Stack Developer for Hire: React & Node | Rudresh Oza",
     description:
-      "Hire Rudresh Oza, a full-stack developer in Jaipur, India for React, Next.js, Node.js, FastAPI, AWS and Azure, with teams in the US, UK, Europe and China.",
+      "Hire Rudresh Oza, a freelance full-stack developer in Jaipur, India: React, Next.js, Node.js, FastAPI, AWS and Azure for teams in the US, UK, Europe and China.",
   },
   // Place and engagement landing pages: the searches people type with a location or "freelance" in them.
   "/freelance-developer-jaipur": {
@@ -171,7 +171,7 @@ export const pageSeo = {
       "Hire Rudresh Oza, a freelance full-stack developer in Jaipur, Rajasthan: React, Next.js, Node.js, FastAPI and cloud apps, on-site in Jaipur or remote.",
   },
   "/full-stack-developer-india": {
-    title: "Hire a Full-Stack Developer in India | Rudresh Oza",
+    title: "Freelance Full-Stack Developer in India | Rudresh Oza",
     description:
       "Hire Rudresh Oza, a freelance full-stack developer in Jaipur, India with 6+ years in React, Node.js, FastAPI, AWS and Azure for Indian and global teams.",
   },
@@ -355,7 +355,7 @@ export function courseSeo(course: Course) {
 }
 
 // The date the landing pages were last revised; they carry their own date so the sitemap stays truthful.
-export const landingUpdated = "2026-12-06";
+export const landingUpdated = "2026-12-10";
 // The same date as visible copy; fixed locale and UTC so prerender and hydration always match.
 export const landingUpdatedLabel = new Date(
   `${landingUpdated}T00:00:00Z`,
@@ -438,7 +438,7 @@ export const sitePages: {
 
 // The date site content last changed. Bump it whenever pages, projects, courses, or credentials
 // change, so sitemap lastmod stays truthful instead of moving with every deploy.
-export const contentUpdated = "2026-12-04";
+export const contentUpdated = "2026-12-10";
 // The same date as visible copy; fixed locale and UTC so prerender and hydration always match.
 export const contentUpdatedLabel = new Date(
   `${contentUpdated}T00:00:00Z`,

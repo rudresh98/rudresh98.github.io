@@ -531,9 +531,9 @@ export const landingPages: LandingPage[] = [
   {
     id: "india",
     path: "/full-stack-developer-india",
-    label: "Hire a Full-Stack Developer in India",
-    eyebrow: "Hire a full-stack developer in India",
-    title: "Hire a Full-Stack Developer in India",
+    label: "Freelance Full-Stack Developer in India",
+    eyebrow: "Freelance full-stack developer in India",
+    title: "Hire a Freelance Full-Stack Developer in India",
     answerHeading: "Where can I hire a full-stack developer in India?",
     answer: `Rudresh Oza is a full-stack developer in Jaipur, India, available as a freelancer with ${years} years of experience. He builds React and Next.js interfaces, Node.js and FastAPI services, and Azure and AWS platforms, and has delivered for clients in ${list(indianCities.slice(0, 4))} and abroad.`,
     intro:

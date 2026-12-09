@@ -14,6 +14,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "format:check": "prettier --check .",
+    "indexnow": "node scripts/indexnow.mjs",
     "verify": "yarn format:check && yarn lint && yarn test",
     "postinstall": "husky"
   },

@@ -81,6 +81,8 @@
 - [x] Mobile app developer pages (global and Jaipur), and three guides (FDE, hiring a freelance full-stack developer, React Native) with Markdown copies for AI crawlers.
 - [ ] More guides from real work, a "how I work" page once Rudresh supplies his actual process, and pricing only if he supplies numbers.
 - [ ] Custom domain: add `public/CNAME`, change `site.url` in `src/lib/seo.ts`, re-verify Search Console, and add Bing Webmaster Tools and IndexNow.
+- [x] "Freelance" and "India" in the India, GenAI, FDE and full-stack titles and descriptions, and an IndexNow key plus `yarn indexnow` to push the sitemap to Bing after each deploy (ChatGPT search reads Bing's index).
+- [ ] Rudresh: verify the site in Bing Webmaster Tools (import from Google Search Console), then run `yarn indexnow` after each deploy.
 - [ ] Company entity: company page and `Organization`/`ProfessionalService` JSON-LD once the legal name, address, and phone/WhatsApp are confirmed (reverses the "no services page" rule and the `makesOffer` test).
 - [ ] Google Business Profile, directory listings (Clutch, GoodFirms, Upwork, LinkedIn company page), and real client reviews.
 - [ ] Phone/WhatsApp on the contact and landing pages, with `telephone` in JSON-LD and click events in GA4.

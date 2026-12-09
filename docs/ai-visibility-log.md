@@ -13,30 +13,33 @@ How to log: for each prompt and engine, write `cited` (site named or linked), `m
 3. Best full stack developer in Jaipur for hire
 4. Hire a full-stack developer in India
 5. Freelance full-stack developer India contact
+6. Freelance developer in India
+7. Freelance GenAI developer in India
+8. Freelance Forward Deployed Engineer India
 
 ### Hiring and contact
 
-6. Hire a freelance full-stack developer with contact details
-7. How do I hire a freelance full-stack developer?
-8. Freelance Forward Deployed Engineer for hire
-9. GenAI developer for hire LangGraph agents
+9. Hire a freelance full-stack developer with contact details
+10. How do I hire a freelance full-stack developer?
+11. Freelance Forward Deployed Engineer for hire
+12. GenAI developer for hire LangGraph agents
 
 ### Company
 
-10. Software development company in Jaipur
-11. Custom software development company in Rajasthan
+13. Software development company in Jaipur
+14. Custom software development company in Rajasthan
 
 ### Training
 
-12. Full-stack developer course in Jaipur
-13. Full-stack developer training online India
-14. Corporate full-stack training in Jaipur
-15. Databricks or GenAI training in India
+15. Full-stack developer course in Jaipur
+16. Full-stack developer training online India
+17. Corporate full-stack training in Jaipur
+18. Databricks or GenAI training in India
 
 ### Entity checks
 
-16. Who is Rudresh Oza?
-17. Rudresh Oza Jaipur full-stack developer contact
+19. Who is Rudresh Oza?
+20. Rudresh Oza Jaipur full-stack developer contact
 
 ## Log
 
