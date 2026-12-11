@@ -28,6 +28,8 @@ type AuthContextValue = {
   user: AuthUser | null;
   // A sign-in or sign-out is in flight.
   pending: boolean;
+  // Why the last sign-in failed, for pages without a toaster (Folio); null after a success or a closed popup.
+  error: string | null;
   // Starts downloading the SDK on hover or focus, so the click can open the popup straight away.
   warm: () => void;
   signIn: () => void;
@@ -39,6 +41,7 @@ const disabledAuth: AuthContextValue = {
   status: "disabled",
   user: null,
   pending: false,
+  error: null,
   warm: noop,
   signIn: noop,
   signOut: noop,
@@ -62,6 +65,7 @@ export function AuthProvider({
   const [user, setUser] = useState<AuthUser | null>(null);
   const [known, setKnown] = useState(false);
   const [pending, setPending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const unsubscribe = useRef<Unsubscribe | null>(null);
 
   const connect = useCallback(async () => {
@@ -94,6 +98,7 @@ export function AuthProvider({
   const signIn = useCallback(() => {
     if (!config) return;
     setPending(true);
+    setError(null);
     const ready = loadedFirebaseAuth();
     // With the SDK loaded, the popup opens in the same task as the click, so browsers treat it as
     // user-initiated; otherwise it opens as soon as the download finishes.
@@ -111,6 +116,7 @@ export function AuthProvider({
         },
         (error: unknown) => {
           const message = signInErrorMessage(errorCode(error));
+          setError(message);
           if (message) toast.error(message);
         },
       )
@@ -141,12 +147,13 @@ export function AuthProvider({
             status: !known ? "unknown" : user ? "signed-in" : "signed-out",
             user,
             pending,
+            error,
             warm,
             signIn,
             signOut,
           }
         : disabledAuth,
-    [config, known, user, pending, warm, signIn, signOut],
+    [config, known, user, pending, error, warm, signIn, signOut],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

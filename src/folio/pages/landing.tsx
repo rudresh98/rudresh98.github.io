@@ -66,22 +66,22 @@ const CAPABILITIES = [
   {
     label: "Private local storage",
     detail:
-      "No sign-up, no cloud tracking. Your resume lives exclusively in your browser.",
+      "No cloud tracking. Your resume lives exclusively in your browser; a Google sign-in is needed only to download the PDF.",
   },
 ];
 
 const FAQ = [
   {
     q: "Is Folio completely free?",
-    a: "Yes. Every template, spacing control, and PDF export is free with no watermark and no export limit.",
+    a: "Yes. Every template, spacing control, and PDF export is free with no watermark and no export limit. Downloading the PDF needs a free Google sign-in.",
   },
   {
     q: "Where is my resume saved?",
-    a: "In your browser’s local storage on this device. Nothing is sent to a server. Keep a PDF copy of anything important before clearing browser data.",
+    a: "In your browser’s local storage on this device. Your resume is never sent to a server; Google sign-in only unlocks the PDF download. Keep a PDF copy of anything important before clearing browser data.",
   },
   {
     q: "How do I export a PDF?",
-    a: "Click “Download PDF” in the editor and pick “Save as PDF” in the print dialog. Turn off browser headers and footers for edge-to-edge output.",
+    a: "Click “Download PDF” in the editor and sign in with Google when asked, then pick “Save as PDF” in the print dialog. Turn off browser headers and footers for edge-to-edge output.",
   },
   {
     q: "Will applicant tracking systems parse it?",
@@ -155,7 +155,7 @@ export function LandingPage() {
               <div className="mt-3.5 hidden items-center gap-2 pl-2 sm:flex">
                 <CurvedCtaArrow className="size-10 -scale-y-100 text-accent" />
                 <span className="font-display text-sm italic text-ink-muted">
-                  Free forever · no sign-up required
+                  Free forever · Google sign-in to download
                 </span>
               </div>
 
@@ -239,7 +239,7 @@ export function LandingPage() {
                 Four steps from first draft to print-ready PDF.
               </h2>
               <p className="font-mono text-xs text-ink-muted">
-                Zero account walls · 100% in-browser
+                No account to build · 100% in-browser
               </p>
             </div>
 

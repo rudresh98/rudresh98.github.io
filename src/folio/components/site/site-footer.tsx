@@ -8,8 +8,8 @@ export function SiteFooter() {
         <div className="max-w-sm">
           <Logo />
           <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-            Precision resume typesetting in your browser. Zero accounts, zero
-            watermarks, selectable ATS-safe PDF output.
+            Precision resume typesetting in your browser. Google sign-in only to
+            download, zero watermarks, selectable ATS-safe PDF output.
           </p>
         </div>
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start md:justify-end md:gap-16">

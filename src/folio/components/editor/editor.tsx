@@ -22,6 +22,8 @@ import { InstallButton } from "@/folio/components/install-button";
 import { ResumeDocument } from "@/folio/components/resume/resume-document";
 import { Logo } from "@/folio/components/site/logo";
 import { ThemeToggle } from "@/folio/components/theme-toggle";
+import { downloadNeedsSignIn } from "@/folio/lib/download-gate";
+import { useAuth } from "@/components/portfolio/auth";
 import { getPaper } from "@/folio/lib/resume/design-options";
 import {
   clearResume,
@@ -33,6 +35,7 @@ import { LayoutPanel, StylePanel, TemplatesPanel } from "./design-panel";
 import { ImportResumeModal } from "./import-resume-modal";
 import { OnboardingTour, type TourStep } from "./onboarding-tour";
 import { PreviewPane } from "./preview-pane";
+import { SignInDialog } from "./sign-in-dialog";
 
 const TOUR_STORAGE_KEY = "folio:onboarding-tour:v1";
 
@@ -79,6 +82,8 @@ export function Editor() {
   const [mobileView, setMobileView] = useState<MobileView>("edit");
   const [tourOpen, setTourOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
+  const [signInOpen, setSignInOpen] = useState(false);
+  const auth = useAuth();
   const paper = getPaper(resume.design.paper);
   const activeMeta =
     RAIL_ITEMS.find((item) => item.id === tab) ?? RAIL_ITEMS[0];
@@ -93,6 +98,21 @@ export function Editor() {
       // Ignore storage errors in restricted browsing contexts.
     }
   }, []);
+
+  const resumeName = resume.basics.name;
+  // Asking to download signs the visitor in first; the PDF opens as soon as they are.
+  const requestDownload = () => {
+    if (downloadNeedsSignIn(auth.status)) {
+      auth.warm();
+      setSignInOpen(true);
+    } else downloadPdf(resumeName);
+  };
+  useEffect(() => {
+    if (signInOpen && auth.status === "signed-in") {
+      setSignInOpen(false);
+      downloadPdf(resumeName);
+    }
+  }, [signInOpen, auth.status, resumeName]);
 
   const handleCloseTour = useCallback(() => {
     setTourOpen(false);
@@ -163,7 +183,7 @@ export function Editor() {
         target: '[data-tour="download-pdf"]',
         title: "Export a clean PDF",
         description:
-          "When you’re ready, click Download PDF and choose “Save as PDF” for a selectable, ATS-readable file.",
+          "When you’re ready, click Download PDF, sign in with Google, then choose “Save as PDF” for a selectable, ATS-readable file.",
         placement: "bottom",
         beforeShow: () => {
           setTab("content");
@@ -251,7 +271,7 @@ export function Editor() {
             <button
               type="button"
               data-tour="download-pdf"
-              onClick={() => downloadPdf(resume.basics.name)}
+              onClick={requestDownload}
               title="Choose “Save as PDF” as the destination in the print dialog"
               className="ml-1.5 inline-flex h-8 items-center gap-2 rounded-md bg-ink px-3.5 text-xs font-semibold text-paper transition-colors duration-150 hover:bg-accent"
             >
@@ -400,6 +420,16 @@ export function Editor() {
           onClose={() => setImportOpen(false)}
         />
       ) : null}
+
+      <SignInDialog
+        open={signInOpen}
+        status={auth.status}
+        pending={auth.pending}
+        error={auth.error}
+        onSignIn={auth.signIn}
+        onWarm={auth.warm}
+        onClose={() => setSignInOpen(false)}
+      />
 
       {/* Print-only resume at true paper size */}
       <div className="hidden print:block">

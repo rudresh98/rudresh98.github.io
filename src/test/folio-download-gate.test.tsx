@@ -1,0 +1,54 @@
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import { SignInDialog } from "@/folio/components/editor/sign-in-dialog";
+import { downloadNeedsSignIn } from "@/folio/lib/download-gate";
+
+const props = {
+  open: true,
+  status: "signed-out" as const,
+  pending: false,
+  error: null,
+  onSignIn: vi.fn(),
+  onWarm: vi.fn(),
+  onClose: vi.fn(),
+};
+
+describe("Folio download gate", () => {
+  it("asks for a sign-in unless signed in, or when sign-in isn't configured", () => {
+    expect(downloadNeedsSignIn("signed-out")).toBe(true);
+    expect(downloadNeedsSignIn("unknown")).toBe(true);
+    expect(downloadNeedsSignIn("signed-in")).toBe(false);
+    expect(downloadNeedsSignIn("disabled")).toBe(false);
+  });
+
+  it("offers Google sign-in, says the resume stays on the device, and can be closed", () => {
+    render(<SignInDialog {...props} />);
+    expect(screen.getByRole("dialog")).toHaveAccessibleName(
+      /Sign in with Google to download/,
+    );
+    expect(screen.getByText(/stays on this device/)).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole("button", { name: /Continue with Google/ }),
+    );
+    expect(props.onSignIn).toHaveBeenCalledTimes(1);
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(props.onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("waits while the saved session is checked and shows a failed sign-in", () => {
+    const { rerender } = render(<SignInDialog {...props} status="unknown" />);
+    expect(
+      screen.getByRole("button", { name: /Checking your sign-in/ }),
+    ).toBeDisabled();
+    rerender(<SignInDialog {...props} error="Couldn't reach Google." />);
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Couldn't reach Google",
+    );
+  });
+
+  it("renders nothing while closed", () => {
+    render(<SignInDialog {...props} open={false} />);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+});

@@ -230,8 +230,8 @@ function RootComponent() {
       <QueryClientProvider client={queryClient}>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <AccessibilityProvider>
-          {/* Dock previews never load Firebase: sign-in is off inside them. */}
-          <AuthProvider disabled={preview || folio}>
+          {/* Dock previews never load Firebase: sign-in is off inside them. Folio uses it to gate its PDF download. */}
+          <AuthProvider disabled={preview}>
             <CommandPaletteProvider disabled={preview || folio}>
               {folio ? (
                 // Folio brings its own header and footer; the portfolio chrome would sit on top of the editor.

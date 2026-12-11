@@ -199,13 +199,13 @@ export const projects: Project[] = [
     seoDescription:
       "A free in-browser resume builder with exact layout controls, local PDF and DOCX import, and ATS-readable PDF export.",
     context:
-      "A resume builder for detail-minded job seekers who want exact control over layout, spacing, and type, with no account and no server: the resume stays on the visitor's device.",
+      "A resume builder for detail-minded job seekers who want exact control over layout, spacing, and type, with no server for the resume, which stays on the visitor's device; a Google sign-in is needed only to download the PDF.",
     contributions: [
       "Built the editor with React, TypeScript, and Tailwind CSS, with a live preview at true A4 and US Letter size and page-break indicators.",
       "Kept resume content and design apart, so switching templates reflows the same text without retyping.",
       "Added layout controls for margins in millimeters, font size in points, line height, and section, entry, and inline gaps.",
       "Parsed imported PDF, DOCX, and TXT resumes locally in the browser with PDF.js and Mammoth.",
-      "Exported selectable-text PDFs with semantic section headings through the browser print dialog.",
+      "Exported selectable-text PDFs with semantic section headings through the browser print dialog, behind a Google sign-in that unlocks the download.",
       "Made it an installable app that opens offline, with a service worker scoped to the builder and the resume saved only in local storage.",
     ],
     outcome:
