@@ -1,14 +1,8 @@
-import {
-  useEffect,
-  useLayoutEffect,
-  useSyncExternalStore,
-  type MouseEvent,
-} from "react";
+import { useLayoutEffect, useSyncExternalStore, type MouseEvent } from "react";
 import { Moon, Sun } from "@/folio/components/icons";
 import {
   applyTheme,
   currentTheme,
-  readStoredTheme,
   resolveTheme,
   storeTheme,
   type Theme,
@@ -39,16 +33,6 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   // <html>; restore it before paint. A no-op in production.
   useLayoutEffect(() => {
     applyTheme(resolveTheme());
-  }, []);
-
-  // Follow the OS setting until the user picks a theme here.
-  useEffect(() => {
-    const media = matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => {
-      if (!readStoredTheme()) applyTheme(media.matches ? "dark" : "light");
-    };
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
   }, []);
 
   function toggle(event: MouseEvent<HTMLButtonElement>) {
