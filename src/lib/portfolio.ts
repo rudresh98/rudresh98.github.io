@@ -1,3 +1,5 @@
+import { siteUrl } from "./site-url";
+
 export const profile = {
   name: "Rudresh Oza",
   role: "Forward Deployed Engineer (FDE)",
@@ -188,7 +190,7 @@ export const projects: Project[] = [
     links: [
       {
         label: "Open Folio",
-        url: "https://rudresh98.github.io/resume-builder/",
+        url: `${siteUrl}/resume-builder/`,
       },
     ],
     tags: ["React", "TypeScript", "Tailwind CSS", "PDF.js", "Service Worker"],

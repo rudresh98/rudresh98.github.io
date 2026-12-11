@@ -6,6 +6,7 @@ import {
   experience,
   type Project,
 } from "./portfolio";
+import { siteUrl } from "./site-url";
 import { featuredAreas, skills } from "./skills";
 import { certifications, sortCertifications } from "./certifications";
 import { courses, coursePath, trainingFormats, type Course } from "./training";
@@ -44,7 +45,7 @@ export type SocialImage = {
 };
 
 export const site = {
-  url: "https://rudresh98.github.io",
+  url: siteUrl,
   name: "Rudresh Oza",
   titleSuffix: "Rudresh Oza — Forward Deployed Engineer (FDE)",
   description:
