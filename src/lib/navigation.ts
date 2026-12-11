@@ -111,6 +111,10 @@ export function navText(path: PagePath, locale: Locale = defaultLocale) {
     summary: fmt(entry.summary, { years: profile.experience }),
   };
 }
+// Folio, the resume builder, is a standalone app with its own stylesheet, icons, and chrome, so the
+// portfolio's stay out of its pages (and its stay out of the portfolio's).
+export const isFolioPath = (path: string) =>
+  /^\/resume-builder(\/|$)/.test(path);
 export function isPreviewSearch(search: unknown) {
   const value =
     typeof search === "object" && search !== null

@@ -128,6 +128,22 @@ export const pageSeo = {
     description:
       "Split Money is an Android app by Rudresh Oza for sharing trip expenses with friends, with four ways to split and one net balance per friend across trips.",
   },
+  // Folio, the resume builder, keeps the titles it shipped with as a standalone app.
+  "/resume-builder": {
+    title: "Folio — Precision Resume Builder",
+    description:
+      "Build a clear, ATS-readable resume with 24 templates, exact margin and spacing controls, and instant PDF export. Stored locally in your browser.",
+  },
+  "/resume-builder/templates": {
+    title: "Templates · Folio",
+    description:
+      "Twenty-four resume templates across Simple, Modern, Executive, Creative, and Compact styles with live preview and ATS-readable PDF export.",
+  },
+  "/resume-builder/editor": {
+    title: "Editor · Folio",
+    description:
+      "Write and fine-tune your resume in Folio: live A4 or US Letter preview, margins in millimeters, type in points, and PDF export. Saved only in your browser.",
+  },
   "/certifications": {
     title: "Certifications — Claude, Databricks, Azure | Rudresh Oza",
     description:
@@ -396,6 +412,9 @@ export const sitePages: {
     updated: snugboxLegalUpdated,
   })),
   { path: "/split-money", priority: 0.7, changefreq: "monthly" },
+  { path: "/resume-builder", priority: 0.7, changefreq: "monthly" },
+  { path: "/resume-builder/templates", priority: 0.6, changefreq: "monthly" },
+  { path: "/resume-builder/editor", priority: 0.5, changefreq: "monthly" },
   { path: "/certifications", priority: 0.7, changefreq: "monthly" },
   // Training is the primary selling page.
   { path: "/training", priority: 0.9, changefreq: "monthly" },
@@ -438,7 +457,7 @@ export const sitePages: {
 
 // The date site content last changed. Bump it whenever pages, projects, courses, or credentials
 // change, so sitemap lastmod stays truthful instead of moving with every deploy.
-export const contentUpdated = "2026-12-10";
+export const contentUpdated = "2026-12-11";
 // The same date as visible copy; fixed locale and UTC so prerender and hydration always match.
 export const contentUpdatedLabel = new Date(
   `${contentUpdated}T00:00:00Z`,
@@ -1064,6 +1083,11 @@ export function llmsTxt() {
     "",
     "## Apps",
     ...apps.map((app) => line(app.name, app.path, app.description)),
+    line(
+      "Folio resume builder",
+      "/resume-builder",
+      pageSeo["/resume-builder"].description,
+    ),
     ...snugboxLegalPages.map((page) =>
       line(page.label, page.path, pageSeo[page.path].description),
     ),

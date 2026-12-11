@@ -31,7 +31,7 @@ export const skills: Skill[] = [
     group: "frontend",
     usage:
       "Customer booking, redemption, and Manage My Booking journeys for Anchor.",
-    projects: ["anchor", "music-ai"],
+    projects: ["anchor", "music-ai", "resume-builder"],
   },
   {
     id: "nextjs",
@@ -61,7 +61,7 @@ export const skills: Skill[] = [
     group: "frontend",
     usage:
       "JavaScript and TypeScript across the React, Angular 12, and Node.js codebases.",
-    projects: ["anchor", "reporting"],
+    projects: ["anchor", "reporting", "resume-builder"],
   },
   {
     id: "react-native",
@@ -93,7 +93,7 @@ export const skills: Skill[] = [
     group: "frontend",
     usage:
       "Utility-first styling on accessible component primitives, including this portfolio.",
-    projects: ["music-ai", "mealboy"],
+    projects: ["music-ai", "mealboy", "resume-builder"],
   },
   {
     id: "material-ui",

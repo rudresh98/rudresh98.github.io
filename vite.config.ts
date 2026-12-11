@@ -9,6 +9,13 @@ import type { Plugin } from "vite";
 import { llmsFullTxt, llmsTxt, sitemapXml } from "./src/lib/seo";
 import { guideMarkdown, guides } from "./src/lib/guides";
 import { localeCodes, localePath } from "./src/lib/i18n";
+import { serviceWorkerSource } from "./src/folio/lib/service-worker";
+
+// One id per build, shared by Folio's client bundle (VITE_ vars are inlined into import.meta.env)
+// and its service worker, so an open tab can tell when a newer deploy is live. Kept on process.env
+// so every environment that re-reads this file agrees on it.
+const folioBuildId = (process.env["VITE_FOLIO_BUILD_ID"] ||=
+  process.env["GITHUB_SHA"]?.slice(0, 12) || Date.now().toString(36));
 
 // Emits sitemap.xml, llms.txt, and llms-full.txt from portfolio data so every page is listed with its canonical URL.
 const sitemap: Plugin = {
@@ -37,8 +44,22 @@ const sitemap: Plugin = {
   },
 };
 
+// Folio's service worker, written beside its pages so its scope covers only /resume-builder/.
+const folioServiceWorker: Plugin = {
+  name: "folio-service-worker",
+  apply: "build",
+  applyToEnvironment: (environment) => environment.name === "client",
+  generateBundle() {
+    this.emitFile({
+      type: "asset",
+      fileName: "resume-builder/sw.js",
+      source: serviceWorkerSource(folioBuildId),
+    });
+  },
+};
+
 export default defineConfig({
-  plugins: [sitemap],
+  plugins: [sitemap, folioServiceWorker],
   // GitHub Pages only serves static files, so skip the Cloudflare server bundle.
   nitro: false,
   tanstackStart: {
@@ -53,7 +74,11 @@ export default defineConfig({
       failOnError: true,
     },
     // Each language has its own home page; crawling its links prerenders the rest of that language's pages.
-    pages: localeCodes.map((code) => ({ path: localePath("/", code) })),
+    // Folio's landing page links to its templates and editor, so crawling from it covers the app.
+    pages: [
+      ...localeCodes.map((code) => ({ path: localePath("/", code) })),
+      { path: "/resume-builder/" },
+    ],
     // Route-agnostic shell written to 404.html; GitHub Pages serves it for unknown URLs
     // and the client router renders the matching route or the not-found page.
     spa: {

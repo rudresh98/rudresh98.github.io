@@ -1,6 +1,7 @@
 {
   "enabledPlugins": {
     "code-review@claude-plugins-official": true,
-    "github@claude-plugins-official": true
+    "github@claude-plugins-official": true,
+    "video-content-strategist@claude-code-skills": true
   }
 }

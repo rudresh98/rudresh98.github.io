@@ -114,6 +114,7 @@ describe("Portfolio interactions", () => {
     ]));
   it("filters web work", () =>
     expect(filterProjects("Web").map((p) => p.id)).toEqual([
+      "resume-builder",
       "maitrii-infotech",
       "ai2go",
       "qualitech",

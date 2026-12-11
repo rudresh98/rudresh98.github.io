@@ -38,6 +38,7 @@ import { Route as HireRemoteDeveloperUsaRouteImport } from './routes/hire-remote
 import { Route as MobileAppDeveloperRouteImport } from './routes/mobile-app-developer'
 import { Route as MobileAppDeveloperJaipurRouteImport } from './routes/mobile-app-developer-jaipur'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ResumeBuilderRouteImport } from './routes/resume-builder'
 import { Route as SnugboxRouteImport } from './routes/snugbox'
 import { Route as SplitMoneyRouteImport } from './routes/split-money'
 import { Route as TrainingRouteImport } from './routes/training'
@@ -45,6 +46,9 @@ import { Route as GuidesIndexRouteImport } from './routes/guides.index'
 import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
 import { Route as ProjectsProjectIdRouteImport } from './routes/projects.$projectId'
+import { Route as ResumeBuilderIndexRouteImport } from './routes/resume-builder.index'
+import { Route as ResumeBuilderEditorRouteImport } from './routes/resume-builder.editor'
+import { Route as ResumeBuilderTemplatesRouteImport } from './routes/resume-builder.templates'
 import { Route as SnugboxPrivacyRouteImport } from './routes/snugbox_.privacy'
 import { Route as SnugboxSupportRouteImport } from './routes/snugbox_.support'
 import { Route as SnugboxTermsRouteImport } from './routes/snugbox_.terms'
@@ -209,6 +213,11 @@ const ProjectsRoute = ProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResumeBuilderRoute = ResumeBuilderRouteImport.update({
+  id: '/resume-builder',
+  path: '/resume-builder',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SnugboxRoute = SnugboxRouteImport.update({
   id: '/snugbox',
   path: '/snugbox',
@@ -243,6 +252,21 @@ const ProjectsProjectIdRoute = ProjectsProjectIdRouteImport.update({
   id: '/$projectId',
   path: '/$projectId',
   getParentRoute: () => ProjectsRoute,
+} as any)
+const ResumeBuilderIndexRoute = ResumeBuilderIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ResumeBuilderRoute,
+} as any)
+const ResumeBuilderEditorRoute = ResumeBuilderEditorRouteImport.update({
+  id: '/editor',
+  path: '/editor',
+  getParentRoute: () => ResumeBuilderRoute,
+} as any)
+const ResumeBuilderTemplatesRoute = ResumeBuilderTemplatesRouteImport.update({
+  id: '/templates',
+  path: '/templates',
+  getParentRoute: () => ResumeBuilderRoute,
 } as any)
 const SnugboxPrivacyRoute = SnugboxPrivacyRouteImport.update({
   id: '/snugbox_/privacy',
@@ -300,17 +324,21 @@ export interface FileRoutesByFullPath {
   '/mobile-app-developer': typeof MobileAppDeveloperRoute
   '/mobile-app-developer-jaipur': typeof MobileAppDeveloperJaipurRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/resume-builder': typeof ResumeBuilderRouteWithChildren
   '/snugbox': typeof SnugboxRoute
   '/split-money': typeof SplitMoneyRoute
   '/training': typeof TrainingRouteWithChildren
   '/guides/$slug': typeof GuidesSlugRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/resume-builder/editor': typeof ResumeBuilderEditorRoute
+  '/resume-builder/templates': typeof ResumeBuilderTemplatesRoute
   '/snugbox/privacy': typeof SnugboxPrivacyRoute
   '/snugbox/support': typeof SnugboxSupportRoute
   '/snugbox/terms': typeof SnugboxTermsRoute
   '/training/$courseId': typeof TrainingCourseIdRoute
   '/guides/': typeof GuidesIndexRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/resume-builder/': typeof ResumeBuilderIndexRoute
   '/training/': typeof TrainingIndexRoute
 }
 export interface FileRoutesByTo {
@@ -345,12 +373,15 @@ export interface FileRoutesByTo {
   '/split-money': typeof SplitMoneyRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/resume-builder/editor': typeof ResumeBuilderEditorRoute
+  '/resume-builder/templates': typeof ResumeBuilderTemplatesRoute
   '/snugbox/privacy': typeof SnugboxPrivacyRoute
   '/snugbox/support': typeof SnugboxSupportRoute
   '/snugbox/terms': typeof SnugboxTermsRoute
   '/training/$courseId': typeof TrainingCourseIdRoute
   '/guides': typeof GuidesIndexRoute
   '/projects': typeof ProjectsIndexRoute
+  '/resume-builder': typeof ResumeBuilderIndexRoute
   '/training': typeof TrainingIndexRoute
 }
 export interface FileRoutesById {
@@ -384,17 +415,21 @@ export interface FileRoutesById {
   '/mobile-app-developer': typeof MobileAppDeveloperRoute
   '/mobile-app-developer-jaipur': typeof MobileAppDeveloperJaipurRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/resume-builder': typeof ResumeBuilderRouteWithChildren
   '/snugbox': typeof SnugboxRoute
   '/split-money': typeof SplitMoneyRoute
   '/training': typeof TrainingRouteWithChildren
   '/guides/$slug': typeof GuidesSlugRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
+  '/resume-builder/editor': typeof ResumeBuilderEditorRoute
+  '/resume-builder/templates': typeof ResumeBuilderTemplatesRoute
   '/snugbox_/privacy': typeof SnugboxPrivacyRoute
   '/snugbox_/support': typeof SnugboxSupportRoute
   '/snugbox_/terms': typeof SnugboxTermsRoute
   '/training/$courseId': typeof TrainingCourseIdRoute
   '/guides/': typeof GuidesIndexRoute
   '/projects/': typeof ProjectsIndexRoute
+  '/resume-builder/': typeof ResumeBuilderIndexRoute
   '/training/': typeof TrainingIndexRoute
 }
 export interface FileRouteTypes {
@@ -429,17 +464,21 @@ export interface FileRouteTypes {
     | '/mobile-app-developer'
     | '/mobile-app-developer-jaipur'
     | '/projects'
+    | '/resume-builder'
     | '/snugbox'
     | '/split-money'
     | '/training'
     | '/guides/$slug'
     | '/projects/$projectId'
+    | '/resume-builder/editor'
+    | '/resume-builder/templates'
     | '/snugbox/privacy'
     | '/snugbox/support'
     | '/snugbox/terms'
     | '/training/$courseId'
     | '/guides/'
     | '/projects/'
+    | '/resume-builder/'
     | '/training/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -474,12 +513,15 @@ export interface FileRouteTypes {
     | '/split-money'
     | '/guides/$slug'
     | '/projects/$projectId'
+    | '/resume-builder/editor'
+    | '/resume-builder/templates'
     | '/snugbox/privacy'
     | '/snugbox/support'
     | '/snugbox/terms'
     | '/training/$courseId'
     | '/guides'
     | '/projects'
+    | '/resume-builder'
     | '/training'
   id:
     | '__root__'
@@ -512,17 +554,21 @@ export interface FileRouteTypes {
     | '/mobile-app-developer'
     | '/mobile-app-developer-jaipur'
     | '/projects'
+    | '/resume-builder'
     | '/snugbox'
     | '/split-money'
     | '/training'
     | '/guides/$slug'
     | '/projects/$projectId'
+    | '/resume-builder/editor'
+    | '/resume-builder/templates'
     | '/snugbox_/privacy'
     | '/snugbox_/support'
     | '/snugbox_/terms'
     | '/training/$courseId'
     | '/guides/'
     | '/projects/'
+    | '/resume-builder/'
     | '/training/'
   fileRoutesById: FileRoutesById
 }
@@ -556,6 +602,7 @@ export interface RootRouteChildren {
   MobileAppDeveloperRoute: typeof MobileAppDeveloperRoute
   MobileAppDeveloperJaipurRoute: typeof MobileAppDeveloperJaipurRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
+  ResumeBuilderRoute: typeof ResumeBuilderRouteWithChildren
   SnugboxRoute: typeof SnugboxRoute
   SplitMoneyRoute: typeof SplitMoneyRoute
   TrainingRoute: typeof TrainingRouteWithChildren
@@ -769,6 +816,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/resume-builder': {
+      id: '/resume-builder'
+      path: '/resume-builder'
+      fullPath: '/resume-builder'
+      preLoaderRoute: typeof ResumeBuilderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/snugbox': {
       id: '/snugbox'
       path: '/snugbox'
@@ -817,6 +871,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/projects/$projectId'
       preLoaderRoute: typeof ProjectsProjectIdRouteImport
       parentRoute: typeof ProjectsRoute
+    }
+    '/resume-builder/': {
+      id: '/resume-builder/'
+      path: '/'
+      fullPath: '/resume-builder/'
+      preLoaderRoute: typeof ResumeBuilderIndexRouteImport
+      parentRoute: typeof ResumeBuilderRoute
+    }
+    '/resume-builder/editor': {
+      id: '/resume-builder/editor'
+      path: '/editor'
+      fullPath: '/resume-builder/editor'
+      preLoaderRoute: typeof ResumeBuilderEditorRouteImport
+      parentRoute: typeof ResumeBuilderRoute
+    }
+    '/resume-builder/templates': {
+      id: '/resume-builder/templates'
+      path: '/templates'
+      fullPath: '/resume-builder/templates'
+      preLoaderRoute: typeof ResumeBuilderTemplatesRouteImport
+      parentRoute: typeof ResumeBuilderRoute
     }
     '/snugbox_/privacy': {
       id: '/snugbox_/privacy'
@@ -883,6 +958,22 @@ const ProjectsRouteWithChildren = ProjectsRoute._addFileChildren(
   ProjectsRouteChildren,
 )
 
+interface ResumeBuilderRouteChildren {
+  ResumeBuilderEditorRoute: typeof ResumeBuilderEditorRoute
+  ResumeBuilderTemplatesRoute: typeof ResumeBuilderTemplatesRoute
+  ResumeBuilderIndexRoute: typeof ResumeBuilderIndexRoute
+}
+
+const ResumeBuilderRouteChildren: ResumeBuilderRouteChildren = {
+  ResumeBuilderEditorRoute: ResumeBuilderEditorRoute,
+  ResumeBuilderTemplatesRoute: ResumeBuilderTemplatesRoute,
+  ResumeBuilderIndexRoute: ResumeBuilderIndexRoute,
+}
+
+const ResumeBuilderRouteWithChildren = ResumeBuilderRoute._addFileChildren(
+  ResumeBuilderRouteChildren,
+)
+
 interface TrainingRouteChildren {
   TrainingCourseIdRoute: typeof TrainingCourseIdRoute
   TrainingIndexRoute: typeof TrainingIndexRoute
@@ -927,6 +1018,7 @@ const rootRouteChildren: RootRouteChildren = {
   MobileAppDeveloperRoute: MobileAppDeveloperRoute,
   MobileAppDeveloperJaipurRoute: MobileAppDeveloperJaipurRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
+  ResumeBuilderRoute: ResumeBuilderRouteWithChildren,
   SnugboxRoute: SnugboxRoute,
   SplitMoneyRoute: SplitMoneyRoute,
   TrainingRoute: TrainingRouteWithChildren,

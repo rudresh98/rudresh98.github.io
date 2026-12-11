@@ -1,0 +1,36 @@
+{
+  "id": "/resume-builder/",
+  "name": "Folio — Precision Resume Builder",
+  "short_name": "Folio",
+  "description": "Build a clear, ATS-readable resume with exact margin and spacing controls. Stored locally on your device.",
+  "start_url": "/resume-builder/editor/",
+  "scope": "/resume-builder/",
+  "display": "standalone",
+  "background_color": "#f6f3ea",
+  "theme_color": "#f6f3ea",
+  "categories": ["productivity", "business"],
+  "icons": [
+    {
+      "src": "/resume-builder/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/resume-builder/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/resume-builder/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "Open editor", "url": "/resume-builder/editor/" },
+    { "name": "Browse templates", "url": "/resume-builder/templates/" }
+  ]
+}

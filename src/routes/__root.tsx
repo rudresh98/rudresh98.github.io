@@ -4,6 +4,7 @@ import {
   useRouterState,
   Link,
   createRootRouteWithContext,
+  redirect,
   useRouter,
   useLocation,
   HeadContent,
@@ -30,7 +31,7 @@ import {
   site,
   siteJsonLd,
 } from "@/lib/seo";
-import { isPreviewSearch } from "@/lib/navigation";
+import { isFolioPath, isPreviewSearch } from "@/lib/navigation";
 import { languageRedirectScript, localeFromPath, localePath } from "@/lib/i18n";
 import { messagesFor } from "@/lib/messages";
 import {
@@ -104,45 +105,62 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+// Whether this document was loaded as Folio (the resume builder) or as the portfolio. React keeps every
+// stylesheet it has inserted, so a client-side jump between the two (back/forward, the 404 shell) would
+// leave both designs' base styles on the page; such jumps load the other app's document instead.
+const documentIsFolio =
+  typeof window === "undefined"
+    ? undefined
+    : isFolioPath(window.location.pathname);
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   {
     // The language comes from the URL prefix (/ja/...), so every route's head() can read it from context.
-    beforeLoad: ({ location }) => ({
-      locale: localeFromPath(location.publicHref),
-    }),
-    head: ({ match }) => ({
+    beforeLoad: ({ location, preload }) => {
+      if (
+        !preload &&
+        documentIsFolio !== undefined &&
+        isFolioPath(location.pathname) !== documentIsFolio
+      )
+        throw redirect({ href: location.publicHref, reloadDocument: true });
+      return { locale: localeFromPath(location.publicHref) };
+    },
+    head: ({ match, matches }) => ({
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         ...defaultMeta(match.context.locale),
         { "script:ld+json": siteJsonLd(portrait, match.context.locale) },
       ],
-      links: [
-        {
-          rel: "stylesheet",
-          href: appCss,
-        },
-        { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
-        {
-          rel: "icon",
-          href: "/icon-192.png",
-          type: "image/png",
-          sizes: "192x192",
-        },
-        { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-        { rel: "manifest", href: "/site.webmanifest" },
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        {
-          rel: "preconnect",
-          href: "https://fonts.gstatic.com",
-          crossOrigin: "anonymous",
-        },
-        {
-          rel: "stylesheet",
-          // Atkinson Hyperlegible Next backs the Accessibility page's readable font; its files only download when used.
-          href: "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@200..800&family=Manrope:wght@400;500;600;650;700;800&display=swap",
-        },
-      ],
+      // Folio's layout route supplies its own stylesheet, icons, and manifest.
+      links: matches.some((m) => isFolioPath(m.pathname))
+        ? []
+        : [
+            {
+              rel: "stylesheet",
+              href: appCss,
+            },
+            { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+            {
+              rel: "icon",
+              href: "/icon-192.png",
+              type: "image/png",
+              sizes: "192x192",
+            },
+            { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+            { rel: "manifest", href: "/site.webmanifest" },
+            { rel: "preconnect", href: "https://fonts.googleapis.com" },
+            {
+              rel: "preconnect",
+              href: "https://fonts.gstatic.com",
+              crossOrigin: "anonymous",
+            },
+            {
+              rel: "stylesheet",
+              // Atkinson Hyperlegible Next backs the Accessibility page's readable font; its files only download when used.
+              href: "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@200..800&family=Manrope:wght@400;500;600;650;700;800&display=swap",
+            },
+          ],
     }),
     shellComponent: RootShell,
     component: RootComponent,
@@ -190,6 +208,7 @@ function RootComponent() {
   useEffect(() => {
     document.documentElement.toggleAttribute("data-preview", preview);
   }, [preview]);
+  const folio = isFolioPath(pathname);
   const locale = useRouteLocale();
   const t = messagesFor(locale);
   // The prerendered SPA shell is always English, so keep <html lang> in step with the URL after hydration.
@@ -212,27 +231,34 @@ function RootComponent() {
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <AccessibilityProvider>
           {/* Dock previews never load Firebase: sign-in is off inside them. */}
-          <AuthProvider disabled={preview}>
-            <CommandPaletteProvider disabled={preview}>
-              {/* First tab stop: lets keyboard and screen reader visitors skip the header. */}
-              {!preview && (
-                <a href="#main-content" className="skip-link">
-                  {t.chrome.skipToContent}
-                </a>
-              )}
-              <Header />
-              <div
-                key={pathname}
-                className={animate ? "page-transition" : undefined}
-              >
+          <AuthProvider disabled={preview || folio}>
+            <CommandPaletteProvider disabled={preview || folio}>
+              {folio ? (
+                // Folio brings its own header and footer; the portfolio chrome would sit on top of the editor.
                 <Outlet />
-              </div>
-              <Testimonials />
-              <Footer />
-              {!preview && <Dock />}
-              {!preview && <ShareLauncher pathname={pathname} />}
-              {/* Top center keeps sign-in messages clear of the bottom dock. */}
-              {!preview && <Toaster position="top-center" />}
+              ) : (
+                <>
+                  {/* First tab stop: lets keyboard and screen reader visitors skip the header. */}
+                  {!preview && (
+                    <a href="#main-content" className="skip-link">
+                      {t.chrome.skipToContent}
+                    </a>
+                  )}
+                  <Header />
+                  <div
+                    key={pathname}
+                    className={animate ? "page-transition" : undefined}
+                  >
+                    <Outlet />
+                  </div>
+                  <Testimonials />
+                  <Footer />
+                  {!preview && <Dock />}
+                  {!preview && <ShareLauncher pathname={pathname} />}
+                  {/* Top center keeps sign-in messages clear of the bottom dock. */}
+                  {!preview && <Toaster position="top-center" />}
+                </>
+              )}
             </CommandPaletteProvider>
           </AuthProvider>
         </AccessibilityProvider>

@@ -182,6 +182,42 @@ export const projects: Project[] = [
     nodes: ["Booking SDK", "GraphQL API", "AWS Lambda", "DynamoDB", "SQS"],
   },
   {
+    id: "resume-builder",
+    title: "Folio Resume Builder",
+    category: "Web",
+    links: [
+      {
+        label: "Open Folio",
+        url: "https://rudresh98.github.io/resume-builder/",
+      },
+    ],
+    tags: ["React", "TypeScript", "Tailwind CSS", "PDF.js", "Service Worker"],
+    description:
+      "A free, in-browser resume builder with a live A4 and US Letter preview, millimeter-level layout controls, local PDF and DOCX import, and ATS-readable PDF export.",
+    seoDescription:
+      "A free in-browser resume builder with exact layout controls, local PDF and DOCX import, and ATS-readable PDF export.",
+    context:
+      "A resume builder for detail-minded job seekers who want exact control over layout, spacing, and type, with no account and no server: the resume stays on the visitor's device.",
+    contributions: [
+      "Built the editor with React, TypeScript, and Tailwind CSS, with a live preview at true A4 and US Letter size and page-break indicators.",
+      "Kept resume content and design apart, so switching templates reflows the same text without retyping.",
+      "Added layout controls for margins in millimeters, font size in points, line height, and section, entry, and inline gaps.",
+      "Parsed imported PDF, DOCX, and TXT resumes locally in the browser with PDF.js and Mammoth.",
+      "Exported selectable-text PDFs with semantic section headings through the browser print dialog.",
+      "Made it an installable app that opens offline, with a service worker scoped to the builder and the resume saved only in local storage.",
+    ],
+    outcome:
+      "Shipped a live, installable resume builder on this site that works offline and keeps every resume on the visitor's device.",
+    nodes: [
+      "File import",
+      "Content editor",
+      "Resume store",
+      "Template engine",
+      "Paper preview",
+      "PDF export",
+    ],
+  },
+  {
     id: "izo-sdwan",
     title: "Telecommunication Web Application",
     category: "Data Engineering",

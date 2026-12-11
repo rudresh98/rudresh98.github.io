@@ -1,0 +1,503 @@
+@import "tailwindcss" source(none);
+/* Only Folio's own files: the portfolio's stylesheet never loads on these pages, and vice versa. */
+@source "./";
+
+/* Self-hosted, like next/font in the original app, so the preview and PDF keep their
+   typefaces offline (the service worker caches the basic Latin files). */
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource/dm-mono/400.css";
+@import "@fontsource/dm-mono/500.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource-variable/source-serif-4";
+@import "@fontsource-variable/lora";
+@import "@fontsource/lato/400.css";
+@import "@fontsource/lato/700.css";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource/merriweather/400.css";
+@import "@fontsource/merriweather/700.css";
+@import "@fontsource-variable/eb-garamond";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* `dark:` follows the data-theme attribute the <head> script sets (lib/theme.ts). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  /* Printer's Proof: warm proof stock, a grey proofing table, ink black,
+     and one vermilion correction colour. */
+  --color-paper: #f6f3ea;
+  --color-paper-deep: #ebe8df;
+  --color-surface: #fdfcf8;
+  --color-ink: #1d1b18;
+  --color-ink-muted: #6b655b;
+  --color-line: #cfc9bb;
+  --color-line-strong: #1d1b18;
+  --color-accent: #b4361e;
+  --color-accent-strong: #962d18;
+  --color-accent-soft: #f5e3de;
+
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-source-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --grain: rgb(29 27 24 / 0.05);
+
+  /* Resume and interface typefaces, named as lib/resume/design-options.ts reads them. */
+  --font-dm-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-dm-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-geist-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-inter: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-plex: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-source-serif: "Source Serif 4 Variable", ui-serif, Georgia, serif;
+  --font-lora: "Lora Variable", ui-serif, Georgia, serif;
+  --font-lato: "Lato", ui-sans-serif, system-ui, sans-serif;
+  --font-plus-jakarta:
+    "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-merriweather: "Merriweather", ui-serif, Georgia, serif;
+  --font-eb-garamond: "EB Garamond Variable", ui-serif, Georgia, serif;
+  --font-jetbrains-mono:
+    "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Press room at night: carbon stock, a darker proofing table, cream ink, and
+   the vermilion lifted so it still reads as a correction mark. Resume sheets
+   stay white, like real paper under a lamp. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #14130f;
+  --color-paper-deep: #0d0c0a;
+  --color-surface: #1c1a16;
+  --color-ink: #ede8dc;
+  --color-ink-muted: #a39b8c;
+  --color-line: #36322b;
+  --color-line-strong: #7a7366;
+  --color-accent: #e5694c;
+  --color-accent-strong: #f08466;
+  --color-accent-soft: #3b1f18;
+  --grain: rgb(255 248 235 / 0.04);
+}
+
+@layer base {
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-kerning: normal;
+    font-feature-settings: "kern" 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary,
+  label[for] {
+    cursor: pointer;
+  }
+
+  /* While a list row is being dragged (see components/editor/sortable.tsx). */
+  html[data-sorting],
+  html[data-sorting] * {
+    cursor: grabbing !important;
+    user-select: none;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--color-ink);
+    border: 2px solid var(--color-surface);
+    box-shadow: 0 0 0 1px var(--color-ink);
+    cursor: pointer;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--color-ink);
+    border: 2px solid var(--color-surface);
+    box-shadow: 0 0 0 1px var(--color-ink);
+    cursor: pointer;
+  }
+}
+
+/* Proofing-table backdrop: a fine drafting grid with a heavier rule every
+   fifth line, faded out from the top so it never competes with content. */
+.bg-proof-grid {
+  --grid-minor: color-mix(in oklab, var(--color-line) 30%, transparent);
+  --grid-major: color-mix(in oklab, var(--color-line) 58%, transparent);
+  background-image:
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+  background-position: center top;
+  mask-image: radial-gradient(
+    ellipse 75% 100% at 50% 0%,
+    black 30%,
+    transparent 78%
+  );
+}
+
+/* Uncoated-stock grain, sat behind content so previews stay crisp. The noise
+   is a mask, so the grain colour can follow the theme. */
+.bg-paper-grain {
+  background-color: var(--grain);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-size: 160px 160px;
+}
+
+/* A resume page at true paper size. ResumeDocument sets the variables. */
+.resume-page {
+  --r-ink: #1c1917;
+  --r-muted: #57534e;
+  --accent-soft: color-mix(in oklab, var(--accent) 9%, white);
+
+  display: flex;
+  flex-direction: column;
+  width: var(--r-page-w);
+  min-height: var(--r-page-h);
+  background: white;
+  color: var(--r-ink);
+  font-family: var(--r-font);
+  font-size: var(--r-fs);
+  line-height: var(--r-lh);
+  font-variant-ligatures: common-ligatures;
+  overflow-wrap: break-word;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.resume-page h1,
+.resume-page h2,
+.resume-page h3 {
+  text-wrap: balance;
+}
+
+.resume-page h2 {
+  break-after: avoid;
+}
+
+/* Style options that only change presentation, set by ResumeDocument. */
+.resume-page[data-name-weight="normal"] h1 {
+  font-weight: 400;
+}
+.resume-page[data-name-weight="semibold"] h1 {
+  font-weight: 600;
+}
+.resume-page[data-name-weight="bold"] h1 {
+  font-weight: 700;
+}
+
+.resume-page[data-name-size="small"] h1 {
+  font-size: 1.85em;
+}
+.resume-page[data-name-size="large"] h1 {
+  font-size: 2.65em;
+}
+.resume-page[data-name-size="xlarge"] h1 {
+  font-size: 3.1em;
+}
+
+/* Header alignment overrides */
+.resume-page[data-header-align="left"] header {
+  text-align: left;
+}
+.resume-page[data-header-align="left"] header .resume-contact-inline {
+  justify-content: flex-start;
+}
+
+.resume-page[data-header-align="center"] header {
+  text-align: center;
+}
+.resume-page[data-header-align="center"] header .resume-contact-inline {
+  justify-content: center;
+}
+
+.resume-page[data-header-align="right"] header {
+  text-align: right;
+}
+.resume-page[data-header-align="right"] header .resume-contact-inline {
+  justify-content: flex-end;
+}
+
+/* Job title beside name */
+.resume-page[data-title-position="inline"] header h1,
+.resume-page[data-title-position="inline"] aside h1 {
+  display: inline;
+}
+.resume-page[data-title-position="inline"] header h1 + p,
+.resume-page[data-title-position="inline"] aside h1 + p {
+  display: inline;
+  margin-top: 0;
+  margin-left: 0.45em;
+}
+
+/* Section heading scale */
+.resume-page[data-heading-size="small"] h2 {
+  font-size: 0.78em;
+}
+.resume-page[data-heading-size="large"] h2 {
+  font-size: 1.08em;
+}
+
+/* Section heading style overrides */
+.resume-page:not([data-heading-style="template"]) h2 > span[aria-hidden] {
+  display: none;
+}
+
+.resume-page[data-heading-style="plain"] h2 {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+.resume-page[data-heading-style="underline"] h2 {
+  border: 0;
+  border-bottom: 1.5px solid color-mix(in oklab, var(--accent) 45%, transparent);
+  background: transparent;
+  padding: 0 0 0.22em 0;
+  border-radius: 0;
+}
+
+.resume-page[data-heading-style="line"] h2 {
+  border: 0;
+  border-bottom: 1.5px solid var(--accent);
+  background: transparent;
+  padding: 0 0 0.22em 0;
+  border-radius: 0;
+}
+
+.resume-page[data-heading-style="bar"] h2 {
+  border: 0;
+  border-left: 3px solid var(--accent);
+  background: transparent;
+  padding: 0 0 0 0.55em;
+  border-radius: 0;
+}
+
+.resume-page[data-heading-style="pill"] h2 {
+  border: 0;
+  background: var(--accent-soft);
+  padding: 0.18em 0.6em;
+  border-radius: 0.3em;
+}
+
+/* Only touches templates whose headings aren't already set in capitals. */
+.resume-page[data-heading-case="upper"] h2:not(.uppercase) {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  --r-h2-base: 0.85em;
+}
+
+.resume-page[data-heading-case="as-typed"] h2 {
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.resume-page[data-bullet="square"] ul.list-disc {
+  list-style-type: square;
+}
+
+.resume-page[data-bullet="dash"] ul.list-disc {
+  list-style-type: "–  ";
+}
+
+.resume-page[data-bullet="arrow"] ul.list-disc {
+  list-style-type: "›  ";
+}
+
+.resume-page[data-bullet="none"] ul.list-disc {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.resume-page[data-contact-separator="dot"]
+  .resume-contact-inline
+  > li
+  + li::before,
+.resume-page[data-contact-separator="bar"]
+  .resume-contact-inline
+  > li
+  + li::before,
+.resume-page[data-contact-separator="bullet"]
+  .resume-contact-inline
+  > li
+  + li::before,
+.resume-page[data-contact-separator="slash"]
+  .resume-contact-inline
+  > li
+  + li::before {
+  margin-right: var(--r-inline-gap, 0.85em);
+  opacity: 0.45;
+}
+
+.resume-page[data-contact-separator="dot"]
+  .resume-contact-inline
+  > li
+  + li::before {
+  content: "·";
+}
+
+.resume-page[data-contact-separator="bar"]
+  .resume-contact-inline
+  > li
+  + li::before {
+  content: "|";
+}
+
+.resume-page[data-contact-separator="bullet"]
+  .resume-contact-inline
+  > li
+  + li::before {
+  content: "•";
+}
+
+.resume-page[data-contact-separator="slash"]
+  .resume-contact-inline
+  > li
+  + li::before {
+  content: "/";
+}
+
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: white;
+  }
+
+  /* Let PrintBackdrop columns, which sit behind the page, show through. */
+  .resume-page {
+    background: transparent;
+  }
+
+  /*
+   * Pages print edge to edge so sidebars and banners can bleed. To keep text
+   * off the paper edge where the content breaks onto a new page, each column
+   * carries padding that is cloned onto every fragment, and an equal negative
+   * margin cancels it at the column's real start and end.
+   */
+  .resume-flow {
+    --break-space: var(--r-py, 12mm);
+    margin-block: calc(-1 * var(--break-space));
+    padding-block: var(--break-space);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* Studio View Transitions: sliding tab indicator & crisp inspector panel swap */
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vt-slide-y {
+  from {
+    transform: translateY(6px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pdf-sheet-update {
+  0% {
+    box-shadow:
+      0 0 0 2px color-mix(in oklab, var(--color-accent) 55%, transparent),
+      0 24px 48px -20px rgb(29 27 24 / 0.34);
+  }
+  100% {
+    box-shadow:
+      0 0 0 0px transparent,
+      0 24px 48px -20px rgb(29 27 24 / 0.34);
+  }
+}
+
+/* Theme switch: the new theme is revealed in a circle from the toggle, which
+   animates ::view-transition-new(root) itself (components/theme-toggle.tsx). */
+html[data-theme-switching]::view-transition-old(root),
+html[data-theme-switching]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-group(.tab-pill) {
+  animation-duration: 220ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(.tab-pill),
+::view-transition-new(.tab-pill) {
+  animation: none;
+  height: 100%;
+}
+
+::view-transition-old(.panel-exit) {
+  animation: 120ms ease-in both vt-fade reverse;
+}
+
+::view-transition-new(.panel-enter) {
+  animation:
+    180ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both vt-fade,
+    200ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both vt-slide-y;
+}
+
+.pdf-sheet-updating {
+  animation: pdf-sheet-update 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
