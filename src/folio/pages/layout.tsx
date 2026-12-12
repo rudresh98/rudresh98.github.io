@@ -1,10 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { useLayoutEffect, type ReactNode } from "react";
 import { UpdateNotice } from "@/folio/components/update-notice";
+import { useResumeCloudSync } from "@/folio/lib/resume/cloud-sync";
 import { applyTheme, resolveTheme } from "@/folio/lib/theme";
 
 /** Stands in for the <body> of the original app: a full-height column with the update notice. */
 export function FolioLayout({ children }: { children: ReactNode }) {
+  useResumeCloudSync();
   // Arriving from a portfolio page without a reload skips the <head> script, so apply the theme here too.
   useLayoutEffect(() => {
     if (!document.documentElement.dataset.theme) applyTheme(resolveTheme());

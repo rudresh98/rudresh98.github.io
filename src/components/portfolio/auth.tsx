@@ -22,6 +22,7 @@ import {
   type AuthUser,
 } from "@/lib/auth";
 import { loadFirebaseAuth, loadedFirebaseAuth } from "@/lib/firebase";
+import { loadFirestore } from "@/lib/firestore";
 
 type AuthContextValue = {
   status: AuthStatus;
@@ -67,6 +68,7 @@ export function AuthProvider({
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const unsubscribe = useRef<Unsubscribe | null>(null);
+  const syncedUid = useRef<string | null>(null);
 
   const connect = useCallback(async () => {
     if (!config) throw new Error("Firebase is not configured");
@@ -78,6 +80,18 @@ export function AuthProvider({
     });
     return sdk;
   }, [config]);
+
+  useEffect(() => {
+    if (!config || !user) {
+      if (!user) syncedUid.current = null;
+      return;
+    }
+    if (syncedUid.current === user.uid) return;
+    syncedUid.current = user.uid;
+    loadFirestore(config)
+      .then((db) => db.syncUserProfile(user))
+      .catch(noop);
+  }, [config, user]);
 
   useEffect(() => {
     if (!config) return;
