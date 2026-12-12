@@ -107,6 +107,37 @@ describe("Folio direct PDF export", () => {
     expect(pdf).toContain("/Type /Pages /Count 2");
   });
 
+  it("renders sidebar templates with PrintBackdrop and US Letter dimensions", async () => {
+    vi.stubGlobal("CompressionStream", undefined);
+    const sidebarResume = {
+      ...SAMPLE_RESUME,
+      design: {
+        ...SAMPLE_RESUME.design,
+        template: "atlantic" as const,
+        paper: "letter" as const,
+        style: {
+          ...SAMPLE_RESUME.design.style,
+          contactIcons: true,
+          contactDisplay: "icons-text" as const,
+        },
+      },
+    };
+    const { container } = render(<ResumeDocument resume={sidebarResume} />);
+    const pageEl = container.querySelector<HTMLElement>(".resume-page")!;
+    mockLayout(pageEl, 950);
+    const backdrop = pageEl.querySelector<HTMLElement>(
+      '[data-print-backdrop="true"]',
+    )!;
+    backdrop.getBoundingClientRect = () => makeRect(0, 0, 260, 1056);
+    backdrop.style.backgroundColor = "rgb(31, 58, 95)";
+
+    const bytes = await buildResumePdfBytes(pageEl, sidebarResume);
+    const pdf = new TextDecoder("latin1").decode(bytes);
+
+    expect(pdf).toContain("/MediaBox [0 0 612 792]");
+    expect(pdf).toContain("0.12 0.23 0.37 rg 0 0 195 792 re f");
+  });
+
   it("triggers a direct .pdf file download via an anchor click without window.print", async () => {
     const printSpy = vi.spyOn(window, "print").mockImplementation(() => {});
     const createUrl = vi

@@ -14,7 +14,7 @@ import {
   Outlet,
   RouterProvider,
 } from "@tanstack/react-router";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { AuthProvider } from "@/components/portfolio/auth";
 import { CommandPaletteProvider } from "@/components/portfolio/command-palette";
@@ -49,6 +49,8 @@ async function renderPalette() {
     "projects/$projectId",
     "training/$courseId",
     "contact",
+    "resume-builder",
+    "account",
   ].map((path) =>
     createRoute({ getParentRoute: () => root, path, component: () => null }),
   );
@@ -220,8 +222,8 @@ describe("Command palette", () => {
     ).toBeInTheDocument();
   });
 
-  it("lists Folio Resume Builder as Most Loving Product in search", async () => {
-    await renderPalette();
+  it("lists Folio Resume Builder as Most Loving Product in search and navigates to it", async () => {
+    const router = await renderPalette();
     const dialog = await openWithShortcut();
     expect(
       within(dialog).getByText("Most Loving Product", {
@@ -231,10 +233,44 @@ describe("Command palette", () => {
     fireEvent.change(within(dialog).getByRole("combobox"), {
       target: { value: "most loving product" },
     });
-    expect(
-      await within(dialog).findByRole("option", {
-        name: /Folio Resume Builder/,
-      }),
-    ).toBeInTheDocument();
+    const option = await within(dialog).findByRole("option", {
+      name: /Folio Resume Builder/,
+    });
+    await act(async () => {
+      fireEvent.click(option);
+    });
+    await waitFor(() =>
+      expect(router.state.location.pathname).toBe("/resume-builder"),
+    );
+  });
+
+  it("finds Account page by saved resume keywords and downloads portfolio resume via body anchor", async () => {
+    const clickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(() => {});
+    const router = await renderPalette();
+    const dialog = await openWithShortcut();
+
+    fireEvent.change(within(dialog).getByRole("combobox"), {
+      target: { value: "saved resumes" },
+    });
+    const accountOption = await within(dialog).findByRole("option", {
+      name: /Account/,
+    });
+    await act(async () => {
+      fireEvent.click(accountOption);
+    });
+    await waitFor(() =>
+      expect(router.state.location.pathname).toBe("/account"),
+    );
+
+    const dialog2 = await openWithShortcut();
+    fireEvent.click(
+      within(dialog2).getByRole("option", { name: /Download resume/ }),
+    );
+    expect(clickSpy).toHaveBeenCalledTimes(1);
+    const link = clickSpy.mock.instances[0] as HTMLAnchorElement;
+    expect(link.download).toBe("Rudresh-Oza-Resume.pdf");
+    vi.restoreAllMocks();
   });
 });

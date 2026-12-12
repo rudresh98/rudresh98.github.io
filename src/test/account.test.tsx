@@ -1,5 +1,6 @@
 import {
   act,
+  cleanup,
   fireEvent,
   render,
   screen,
@@ -168,5 +169,85 @@ describe("Account page", () => {
     expect(
       await screen.findByText("No saved resumes on this device yet"),
     ).toBeInTheDocument();
+  });
+
+  it("opens editor, triggers ?download=1, exports JSON, deletes snapshots, and signs out", async () => {
+    enableFirebase();
+    localStorage.setItem(SIGNED_IN_HINT_KEY, "1");
+    firebase.state.current = googleUser;
+
+    const createUrl = vi
+      .spyOn(URL, "createObjectURL")
+      .mockReturnValue("blob:resume-json");
+    const revokeUrl = vi
+      .spyOn(URL, "revokeObjectURL")
+      .mockImplementation(() => {});
+    const clickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(() => {});
+
+    saveResumeSnapshot(
+      {
+        ...SAMPLE_RESUME,
+        basics: { ...SAMPLE_RESUME.basics, name: "Grace Hopper" },
+      },
+      { ownerUid: googleUser.uid, label: "Grace — Compiler Architect" },
+    );
+
+    const router = await renderAccountPage();
+    expect(
+      await screen.findByRole("heading", {
+        level: 3,
+        name: "Grace — Compiler Architect",
+      }),
+    ).toBeInTheDocument();
+
+    // Export JSON triggers download
+    fireEvent.click(screen.getByRole("button", { name: /Export JSON/ }));
+    expect(createUrl).toHaveBeenCalledTimes(1);
+    expect(clickSpy).toHaveBeenCalledTimes(1);
+    const jsonAnchor = clickSpy.mock.instances[0] as HTMLAnchorElement;
+    expect(jsonAnchor.download).toBe(
+      "grace-compiler-architect-folio-resume.json",
+    );
+    expect(revokeUrl).toHaveBeenCalledWith("blob:resume-json");
+
+    // Download PDF activates snapshot and navigates to /resume-builder/editor?download=1
+    fireEvent.click(screen.getByRole("button", { name: /Download PDF/ }));
+    await waitFor(() =>
+      expect(router.state.location.href).toBe(
+        "/resume-builder/editor?download=1",
+      ),
+    );
+    expect(readActiveResume()?.basics.name).toBe("Grace Hopper");
+
+    // Re-render on /account and test Open in Editor & Delete & Sign out
+    cleanup();
+    const router2 = await renderAccountPage();
+    const openButtons = await screen.findAllByRole("button", {
+      name: /Open in Editor/,
+    });
+    fireEvent.click(openButtons[openButtons.length - 1]!);
+    await waitFor(() =>
+      expect(router2.state.location.pathname).toBe("/resume-builder/editor"),
+    );
+
+    cleanup();
+    await renderAccountPage();
+    const deleteButton = await screen.findByRole("button", {
+      name: "Delete saved resume Grace — Compiler Architect",
+    });
+    fireEvent.click(deleteButton);
+    await waitFor(() =>
+      expect(screen.getByRole("status")).toHaveTextContent(/Removed/),
+    );
+    expect(listSavedResumes(googleUser.uid)).toEqual([]);
+
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    expect(
+      await screen.findByRole("button", { name: "Sign in with Google" }),
+    ).toBeInTheDocument();
+
+    vi.restoreAllMocks();
   });
 });
