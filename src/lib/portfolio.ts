@@ -205,7 +205,7 @@ export const projects: Project[] = [
       "Kept resume content and design apart, so switching templates reflows the same text without retyping.",
       "Added layout controls for margins in millimeters, font size in points, line height, and section, entry, and inline gaps.",
       "Parsed imported PDF, DOCX, and TXT resumes locally in the browser with PDF.js and Mammoth.",
-      "Exported selectable-text PDFs with semantic section headings through the browser print dialog, behind a Google sign-in that unlocks the download.",
+      "Exported selectable-text PDFs with clickable links directly in the browser, behind a Google sign-in that unlocks the download.",
       "Made it an installable app that opens offline, with a service worker scoped to the builder and the resume saved only in local storage.",
     ],
     outcome:

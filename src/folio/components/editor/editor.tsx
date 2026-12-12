@@ -28,6 +28,7 @@ import { downloadNeedsSignIn } from "@/folio/lib/download-gate";
 import { useAuth } from "@/components/portfolio/auth";
 import { saveActiveResumeSnapshotForUser } from "@/lib/saved-resumes";
 import { getPaper } from "@/folio/lib/resume/design-options";
+import { downloadResumePdf } from "@/folio/lib/resume/export-pdf";
 import {
   clearResume,
   resetToSample,
@@ -72,32 +73,6 @@ const RAIL_ITEMS = [
   },
 ] as const;
 
-function downloadPdf(name: string): boolean {
-  const previous = document.title;
-  document.title = name.trim() ? `${name.trim()} – Resume` : "Resume";
-  let printed = false;
-  const onBeforePrint = () => {
-    printed = true;
-  };
-  let restored = false;
-  const restoreTitle = () => {
-    if (restored) return;
-    restored = true;
-    document.title = previous;
-    window.removeEventListener("afterprint", restoreTitle);
-  };
-  window.addEventListener("beforeprint", onBeforePrint);
-  window.addEventListener("afterprint", restoreTitle);
-  try {
-    window.print();
-  } finally {
-    window.removeEventListener("beforeprint", onBeforePrint);
-    // Browsers where window.print() is non-blocking (Safari, mobile) read the title asynchronously.
-    window.setTimeout(restoreTitle, 1500);
-  }
-  return printed;
-}
-
 export function Editor() {
   const resume = useResume();
   const [tab, setTab] = useState<RailTab>("content");
@@ -105,6 +80,8 @@ export function Editor() {
   const [tourOpen, setTourOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const [signInOpen, setSignInOpen] = useState(false);
+  const [downloading, setDownloading] = useState(false);
+  const exportContainerRef = useRef<HTMLDivElement>(null);
   const awaitingPostSignInPrint = useRef(false);
   const autoDownloadHandled = useRef(false);
   const auth = useAuth();
@@ -130,24 +107,34 @@ export function Editor() {
     }
   }, [auth.status, auth.user, resume]);
 
-  const resumeName = resume.basics.name;
-  const triggerPrint = useCallback(() => {
+  const triggerDownload = useCallback(async () => {
+    const pageEl =
+      exportContainerRef.current?.querySelector<HTMLElement>(".resume-page");
+    if (!pageEl) return false;
     if (auth.status === "signed-in" && auth.user) {
       saveActiveResumeSnapshotForUser(resume, auth.user.uid);
     }
-    return downloadPdf(resumeName);
-  }, [auth.status, auth.user, resume, resumeName]);
+    setDownloading(true);
+    try {
+      await downloadResumePdf(pageEl, resume);
+      return true;
+    } catch {
+      return false;
+    } finally {
+      setDownloading(false);
+    }
+  }, [auth.status, auth.user, resume]);
 
-  // Asking to download signs the visitor in first; the PDF opens as soon as they are.
+  // Asking to download signs the visitor in first; the PDF downloads directly once they are.
   const requestDownload = useCallback(() => {
     if (downloadNeedsSignIn(auth.status)) {
       auth.warm();
       awaitingPostSignInPrint.current = true;
       setSignInOpen(true);
     } else {
-      triggerPrint();
+      void triggerDownload();
     }
-  }, [auth, triggerPrint]);
+  }, [auth, triggerDownload]);
 
   useEffect(() => {
     if (
@@ -156,16 +143,11 @@ export function Editor() {
       auth.status === "signed-in"
     ) {
       awaitingPostSignInPrint.current = false;
-      const frame = window.requestAnimationFrame(() => {
-        const printed = triggerPrint();
-        // If the browser blocked async window.print() after the OAuth popup, keep the dialog
-        // open in "ready" mode so one direct click opens the print dialog synchronously.
-        if (printed) setSignInOpen(false);
-      });
-      return () => window.cancelAnimationFrame(frame);
+      setSignInOpen(false);
+      void triggerDownload();
     }
     return undefined;
-  }, [signInOpen, auth.status, triggerPrint]);
+  }, [signInOpen, auth.status, triggerDownload]);
 
   useEffect(() => {
     if (autoDownloadHandled.current || auth.status === "unknown") return;
@@ -184,10 +166,9 @@ export function Editor() {
       awaitingPostSignInPrint.current = true;
       setSignInOpen(true);
     } else {
-      const printed = triggerPrint();
-      if (!printed) setSignInOpen(true);
+      void triggerDownload();
     }
-  }, [auth, triggerPrint]);
+  }, [auth, triggerDownload]);
 
   const handleCloseTour = useCallback(() => {
     setTourOpen(false);
@@ -258,7 +239,7 @@ export function Editor() {
         target: '[data-tour="download-pdf"]',
         title: "Export a clean PDF",
         description:
-          "When you’re ready, click Download PDF, sign in with Google, then choose “Save as PDF” for a selectable, ATS-readable file.",
+          "When you’re ready, click Download PDF and sign in with Google to download a selectable, ATS-readable PDF directly to your device.",
         placement: "bottom",
         beforeShow: () => {
           setTab("content");
@@ -356,15 +337,16 @@ export function Editor() {
             <button
               type="button"
               data-tour="download-pdf"
+              disabled={downloading}
               onMouseEnter={auth.warm}
               onFocus={auth.warm}
               onTouchStart={auth.warm}
               onClick={requestDownload}
-              title="Choose “Save as PDF” as the destination in the print dialog"
-              className="ml-1.5 inline-flex h-8 items-center gap-2 rounded-md bg-ink px-3.5 text-xs font-semibold text-paper transition-colors duration-150 hover:bg-accent"
+              title="Download an ATS-readable PDF directly"
+              className="ml-1.5 inline-flex h-8 items-center gap-2 rounded-md bg-ink px-3.5 text-xs font-semibold text-paper transition-colors duration-150 hover:bg-accent disabled:opacity-60"
             >
               <Download className="size-3.5" />
-              Download PDF
+              {downloading ? "Exporting…" : "Download PDF"}
             </button>
           </div>
         </header>
@@ -515,13 +497,23 @@ export function Editor() {
         pending={auth.pending}
         error={auth.error}
         onSignIn={auth.signIn}
-        onDownload={triggerPrint}
+        onDownload={() => void triggerDownload()}
         onWarm={auth.warm}
         onClose={() => {
           awaitingPostSignInPrint.current = false;
           setSignInOpen(false);
         }}
       />
+
+      {/* Off-screen true-scale resume used for direct vector PDF export */}
+      <div
+        ref={exportContainerRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed top-0 -left-[10000px] opacity-0 print:hidden"
+        style={{ width: paper.widthPx }}
+      >
+        <ResumeDocument resume={resume} />
+      </div>
 
       {/* Print-only resume at true paper size */}
       <div className="hidden print:block">

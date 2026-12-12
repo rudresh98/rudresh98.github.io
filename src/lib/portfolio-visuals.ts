@@ -907,7 +907,7 @@ export const projectVisuals: Record<string, ProjectVisual> = {
       { from: "preview", to: "pdf" },
     ],
     architecture:
-      "Resume content and design live apart in one local-storage store, so every template reflows the same text. Imported PDF, DOCX, and TXT files are parsed in the browser with PDF.js and Mammoth, the live preview renders at true A4 or US Letter size, and the browser print dialog exports it as selectable-text PDF. A service worker scoped to the builder lets it open offline.",
+      "Resume content and design live apart in one local-storage store, so every template reflows the same text. Imported PDF, DOCX, and TXT files are parsed in the browser with PDF.js and Mammoth, the live preview renders at true A4 or US Letter size, and a built-in vector PDF exporter downloads selectable-text PDFs directly in the browser. A service worker scoped to the builder lets it open offline.",
   },
   "izo-sdwan": {
     type: "system",

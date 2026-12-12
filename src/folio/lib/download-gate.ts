@@ -19,7 +19,7 @@ export const gateCopy = {
   readyEyebrow: "Signed in",
   readyTitle: "Your PDF is ready to download",
   readyBody:
-    "Your browser paused the automatic print window after sign-in. Click below to open the PDF print dialog and choose “Save as PDF”.",
+    "Your resume stays on this device. Click below to download a selectable, ATS-readable PDF directly.",
   readyButton: "Download PDF",
   close: "Close sign-in dialog",
 } as const;

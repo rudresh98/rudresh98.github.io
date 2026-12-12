@@ -45,6 +45,7 @@ export function Flow({
 export function PrintBackdrop({ className }: { className: string }) {
   return (
     <div
+      data-print-backdrop="true"
       className={`fixed inset-y-0 -z-10 hidden print:block ${className}`}
       aria-hidden
     />

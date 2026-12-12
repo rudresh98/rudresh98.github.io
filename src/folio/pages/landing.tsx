@@ -33,7 +33,7 @@ const STEPS = [
   {
     code: "04",
     title: "Export clean PDF",
-    body: "Print directly to selectable, ATS-readable PDF at true A4 or US Letter dimensions with zero watermarks.",
+    body: "Download a selectable, ATS-readable PDF directly to your device at true A4 or US Letter dimensions with zero watermarks.",
   },
 ];
 
@@ -81,7 +81,7 @@ const FAQ = [
   },
   {
     q: "How do I export a PDF?",
-    a: "Click “Download PDF” in the editor and sign in with Google when asked, then pick “Save as PDF” in the print dialog. Turn off browser headers and footers for edge-to-edge output.",
+    a: "Click “Download PDF” in the editor and sign in with Google when asked—your selectable, ATS-readable PDF file downloads directly to your device.",
   },
   {
     q: "Will applicant tracking systems parse it?",
