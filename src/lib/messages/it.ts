@@ -62,6 +62,10 @@ export const it: Messages = {
       label: "Accessibilità",
       summary: "Preferenze di lettura e dichiarazione",
     },
+    "/account": {
+      label: "Account",
+      summary: "Il tuo profilo e i CV salvati",
+    },
   },
 
   chrome: {
@@ -109,12 +113,14 @@ export const it: Messages = {
     placeholder: "Cerca pagine, progetti, corsi, certificazioni…",
     empty: "Nessun risultato. Provare con “GenAI”, “Databricks” o “contatti”.",
     groups: {
+      MostLoving: "Prodotto più amato",
       Pages: "Pagine",
       Projects: "Progetti",
       Courses: "Corsi",
       Certifications: "Certificazioni",
       Actions: "Azioni",
     },
+    mostLovingProduct: "Most Loving Product",
     hireRole: "Assumere un {role}",
     toggleTheme: "Cambia tema",
     copyEmail: "Copia l'email",

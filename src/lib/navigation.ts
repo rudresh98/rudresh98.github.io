@@ -89,6 +89,20 @@ export const utilityPages = [
       "underline links",
     ],
   },
+  {
+    label: "Account",
+    to: "/account",
+    keywords: [
+      "account",
+      "login",
+      "sign in",
+      "profile",
+      "saved resume",
+      "saved resumes",
+      "my resumes",
+      "google",
+    ],
+  },
 ] as const;
 export type PagePath = NavPath | (typeof utilityPages)[number]["to"];
 // Live counts shown on dock previews, read from the same data the pages render.
@@ -125,7 +139,8 @@ export function isPreviewSearch(search: unknown) {
 // Home matches exactly; every other link stays active on nested routes such as /projects/$projectId.
 export const activeOptions = (to: string) => ({ exact: to === "/" });
 
-export type CommandGroup = "Pages" | "Projects" | "Courses" | "Certifications";
+export type CommandGroup =
+  "MostLoving" | "Pages" | "Projects" | "Courses" | "Certifications";
 export type CommandEntry = {
   id: string;
   group: CommandGroup;
@@ -144,6 +159,26 @@ export function commandIndex(locale: Locale = defaultLocale): CommandEntry[] {
   const go = (path: string) =>
     locale === defaultLocale ? path : localePath(path, locale);
   return [
+    {
+      id: "product:/resume-builder",
+      group: "MostLoving" as const,
+      label: "Folio Resume Builder",
+      meta: t.palette.mostLovingProduct,
+      keywords: [
+        "Folio",
+        "Folio Resume Builder",
+        "Resume Builder",
+        "Most Loving Product",
+        "Most Loved Product",
+        "most loving product",
+        "most loved product",
+        "resume",
+        "cv",
+        "pdf",
+        "templates",
+      ],
+      href: "/resume-builder",
+    },
     ...navigation.map((item) => ({
       id: `page:${item.to}`,
       group: "Pages" as const,
@@ -221,6 +256,7 @@ export function commandIndex(locale: Locale = defaultLocale): CommandEntry[] {
   ];
 }
 export const commandGroups: CommandGroup[] = [
+  "MostLoving",
   "Pages",
   "Projects",
   "Courses",

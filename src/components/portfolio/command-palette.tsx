@@ -17,6 +17,7 @@ import {
   FolderKanban,
   Github,
   GraduationCap,
+  Heart,
   Linkedin,
   LogIn,
   LogOut,
@@ -56,7 +57,12 @@ const RESUME_FILENAME = "Rudresh-Oza-Resume.pdf";
 const groupIcons: Record<
   Exclude<CommandEntry["group"], "Pages">,
   LucideIcon
-> = { Projects: FolderKanban, Courses: GraduationCap, Certifications: Award };
+> = {
+  MostLoving: Heart,
+  Projects: FolderKanban,
+  Courses: GraduationCap,
+  Certifications: Award,
+};
 
 // Text fields keep ⌘K for themselves unless the field is the palette's own search input.
 function typingElsewhere(target: EventTarget | null) {
@@ -129,7 +135,9 @@ export function CommandPalette() {
     const link = document.createElement("a");
     link.href = resume;
     link.download = RESUME_FILENAME;
+    document.body.append(link);
     link.click();
+    link.remove();
   };
   const copyEmail = async () => {
     try {

@@ -57,6 +57,10 @@ export const zh: Messages = {
       label: "无障碍",
       summary: "阅读偏好与说明",
     },
+    "/account": {
+      label: "账户",
+      summary: "您的个人资料和保存的简历",
+    },
   },
 
   chrome: {
@@ -101,12 +105,14 @@ export const zh: Messages = {
     placeholder: "搜索页面、项目、课程、认证…",
     empty: "没有匹配结果。试试“GenAI”、“Databricks”或“联系”。",
     groups: {
+      MostLoving: "最受欢迎产品",
       Pages: "页面",
       Projects: "项目",
       Courses: "课程",
       Certifications: "认证",
       Actions: "操作",
     },
+    mostLovingProduct: "Most Loving Product",
     hireRole: "聘请 {role}",
     toggleTheme: "切换主题",
     copyEmail: "复制邮箱",

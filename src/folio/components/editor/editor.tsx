@@ -3,9 +3,11 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   ViewTransition,
 } from "react";
+import { Link } from "@tanstack/react-router";
 import {
   Download,
   FileText,
@@ -24,6 +26,7 @@ import { Logo } from "@/folio/components/site/logo";
 import { ThemeToggle } from "@/folio/components/theme-toggle";
 import { downloadNeedsSignIn } from "@/folio/lib/download-gate";
 import { useAuth } from "@/components/portfolio/auth";
+import { saveActiveResumeSnapshotForUser } from "@/lib/saved-resumes";
 import { getPaper } from "@/folio/lib/resume/design-options";
 import {
   clearResume,
@@ -69,11 +72,30 @@ const RAIL_ITEMS = [
   },
 ] as const;
 
-function downloadPdf(name: string) {
+function downloadPdf(name: string): boolean {
   const previous = document.title;
   document.title = name.trim() ? `${name.trim()} – Resume` : "Resume";
-  window.print();
-  document.title = previous;
+  let printed = false;
+  const onBeforePrint = () => {
+    printed = true;
+  };
+  let restored = false;
+  const restoreTitle = () => {
+    if (restored) return;
+    restored = true;
+    document.title = previous;
+    window.removeEventListener("afterprint", restoreTitle);
+  };
+  window.addEventListener("beforeprint", onBeforePrint);
+  window.addEventListener("afterprint", restoreTitle);
+  try {
+    window.print();
+  } finally {
+    window.removeEventListener("beforeprint", onBeforePrint);
+    // Browsers where window.print() is non-blocking (Safari, mobile) read the title asynchronously.
+    window.setTimeout(restoreTitle, 1500);
+  }
+  return printed;
 }
 
 export function Editor() {
@@ -83,6 +105,8 @@ export function Editor() {
   const [tourOpen, setTourOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const [signInOpen, setSignInOpen] = useState(false);
+  const awaitingPostSignInPrint = useRef(false);
+  const autoDownloadHandled = useRef(false);
   const auth = useAuth();
   const paper = getPaper(resume.design.paper);
   const activeMeta =
@@ -99,20 +123,71 @@ export function Editor() {
     }
   }, []);
 
+  // Keep the signed-in visitor's latest resume synced to their local saved-resumes list.
+  useEffect(() => {
+    if (auth.status === "signed-in" && auth.user) {
+      saveActiveResumeSnapshotForUser(resume, auth.user.uid);
+    }
+  }, [auth.status, auth.user, resume]);
+
   const resumeName = resume.basics.name;
+  const triggerPrint = useCallback(() => {
+    if (auth.status === "signed-in" && auth.user) {
+      saveActiveResumeSnapshotForUser(resume, auth.user.uid);
+    }
+    return downloadPdf(resumeName);
+  }, [auth.status, auth.user, resume, resumeName]);
+
   // Asking to download signs the visitor in first; the PDF opens as soon as they are.
-  const requestDownload = () => {
+  const requestDownload = useCallback(() => {
     if (downloadNeedsSignIn(auth.status)) {
       auth.warm();
+      awaitingPostSignInPrint.current = true;
       setSignInOpen(true);
-    } else downloadPdf(resumeName);
-  };
-  useEffect(() => {
-    if (signInOpen && auth.status === "signed-in") {
-      setSignInOpen(false);
-      downloadPdf(resumeName);
+    } else {
+      triggerPrint();
     }
-  }, [signInOpen, auth.status, resumeName]);
+  }, [auth, triggerPrint]);
+
+  useEffect(() => {
+    if (
+      signInOpen &&
+      awaitingPostSignInPrint.current &&
+      auth.status === "signed-in"
+    ) {
+      awaitingPostSignInPrint.current = false;
+      const frame = window.requestAnimationFrame(() => {
+        const printed = triggerPrint();
+        // If the browser blocked async window.print() after the OAuth popup, keep the dialog
+        // open in "ready" mode so one direct click opens the print dialog synchronously.
+        if (printed) setSignInOpen(false);
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+    return undefined;
+  }, [signInOpen, auth.status, triggerPrint]);
+
+  useEffect(() => {
+    if (autoDownloadHandled.current || auth.status === "unknown") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("download") !== "1") return;
+    autoDownloadHandled.current = true;
+    params.delete("download");
+    const nextSearch = params.toString();
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ""}${window.location.hash}`,
+    );
+    if (downloadNeedsSignIn(auth.status)) {
+      auth.warm();
+      awaitingPostSignInPrint.current = true;
+      setSignInOpen(true);
+    } else {
+      const printed = triggerPrint();
+      if (!printed) setSignInOpen(true);
+    }
+  }, [auth, triggerPrint]);
 
   const handleCloseTour = useCallback(() => {
     setTourOpen(false);
@@ -240,6 +315,16 @@ export function Editor() {
               </InstallButton>
             </div>
             <ThemeToggle className="size-8 rounded-md text-sm text-ink-muted transition-colors duration-150 hover:bg-paper-deep hover:text-ink" />
+            <Link
+              to="/account"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-ink-muted transition-colors duration-150 hover:bg-paper-deep hover:text-ink"
+            >
+              <span>
+                {auth.status === "signed-in" && auth.user
+                  ? auth.user.name.split(/\s+/)[0] || "Account"
+                  : "Account"}
+              </span>
+            </Link>
             <span
               className="mx-1 hidden h-4 w-px bg-line sm:block"
               aria-hidden
@@ -271,6 +356,9 @@ export function Editor() {
             <button
               type="button"
               data-tour="download-pdf"
+              onMouseEnter={auth.warm}
+              onFocus={auth.warm}
+              onTouchStart={auth.warm}
               onClick={requestDownload}
               title="Choose “Save as PDF” as the destination in the print dialog"
               className="ml-1.5 inline-flex h-8 items-center gap-2 rounded-md bg-ink px-3.5 text-xs font-semibold text-paper transition-colors duration-150 hover:bg-accent"
@@ -427,8 +515,12 @@ export function Editor() {
         pending={auth.pending}
         error={auth.error}
         onSignIn={auth.signIn}
+        onDownload={triggerPrint}
         onWarm={auth.warm}
-        onClose={() => setSignInOpen(false)}
+        onClose={() => {
+          awaitingPostSignInPrint.current = false;
+          setSignInOpen(false);
+        }}
       />
 
       {/* Print-only resume at true paper size */}

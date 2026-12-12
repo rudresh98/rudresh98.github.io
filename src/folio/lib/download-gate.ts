@@ -16,5 +16,10 @@ export const gateCopy = {
   body: "Your resume stays on this device. Signing in only unlocks the download, and nothing you wrote is sent anywhere. Your PDF opens right after you sign in.",
   button: "Continue with Google",
   checking: "Checking your sign-in…",
+  readyEyebrow: "Signed in",
+  readyTitle: "Your PDF is ready to download",
+  readyBody:
+    "Your browser paused the automatic print window after sign-in. Click below to open the PDF print dialog and choose “Save as PDF”.",
+  readyButton: "Download PDF",
   close: "Close sign-in dialog",
 } as const;

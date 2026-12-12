@@ -106,6 +106,9 @@ describe("Account menu", () => {
     expect(trigger).toHaveTextContent("AL");
     fireEvent.keyDown(trigger, { key: "Enter" });
     expect(await screen.findByText("ada@example.com")).toBeInTheDocument();
+    expect(
+      screen.getByRole("menuitem", { name: "Account & saved resumes" }),
+    ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("menuitem", { name: "Sign out" }));
     expect(await signInButton()).toBeInTheDocument();

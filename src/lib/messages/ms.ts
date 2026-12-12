@@ -62,6 +62,10 @@ export const ms: Messages = {
       label: "Kebolehcapaian",
       summary: "Pilihan bacaan dan kenyataan",
     },
+    "/account": {
+      label: "Akaun",
+      summary: "Profil dan resume tersimpan anda",
+    },
   },
 
   chrome: {
@@ -109,12 +113,14 @@ export const ms: Messages = {
     placeholder: "Cari halaman, projek, kursus, pensijilan…",
     empty: "Tiada padanan. Cuba “GenAI”, “Databricks” atau “hubungi”.",
     groups: {
+      MostLoving: "Produk Paling Disukai",
       Pages: "Halaman",
       Projects: "Projek",
       Courses: "Kursus",
       Certifications: "Pensijilan",
       Actions: "Tindakan",
     },
+    mostLovingProduct: "Most Loving Product",
     hireRole: "Upah {role}",
     toggleTheme: "Tukar tema",
     copyEmail: "Salin e-mel",

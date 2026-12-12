@@ -59,6 +59,10 @@ export const hi: Messages = {
       label: "सुगम्यता",
       summary: "पढ़ने की प्राथमिकताएँ और वक्तव्य",
     },
+    "/account": {
+      label: "खाता",
+      summary: "आपकी प्रोफ़ाइल और सहेजे गए रिज़्यूमे",
+    },
   },
 
   chrome: {
@@ -105,12 +109,14 @@ export const hi: Messages = {
     placeholder: "पेज, प्रोजेक्ट, कोर्स, प्रमाणपत्र खोजें…",
     empty: "कोई परिणाम नहीं मिला। “GenAI”, “Databricks” या “संपर्क” आज़माएँ।",
     groups: {
+      MostLoving: "सबसे पसंदीदा प्रोडक्ट",
       Pages: "पेज",
       Projects: "प्रोजेक्ट",
       Courses: "कोर्स",
       Certifications: "प्रमाणपत्र",
       Actions: "क्रियाएँ",
     },
+    mostLovingProduct: "Most Loving Product",
     hireRole: "{role} हायर करें",
     toggleTheme: "थीम बदलें",
     copyEmail: "ईमेल कॉपी करें",

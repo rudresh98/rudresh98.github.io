@@ -62,6 +62,10 @@ export const nl: Messages = {
       label: "Toegankelijkheid",
       summary: "Leesvoorkeuren en verklaring",
     },
+    "/account": {
+      label: "Account",
+      summary: "Uw profiel en opgeslagen cv’s",
+    },
   },
 
   chrome: {
@@ -109,12 +113,14 @@ export const nl: Messages = {
     placeholder: "Zoek pagina’s, projecten, cursussen, certificeringen…",
     empty: "Geen resultaten. Probeer “GenAI”, “Databricks” of “contact”.",
     groups: {
+      MostLoving: "Meest geliefde product",
       Pages: "Pagina’s",
       Projects: "Projecten",
       Courses: "Cursussen",
       Certifications: "Certificeringen",
       Actions: "Acties",
     },
+    mostLovingProduct: "Most Loving Product",
     hireRole: "{role} inhuren",
     toggleTheme: "Thema wisselen",
     copyEmail: "E-mailadres kopiëren",

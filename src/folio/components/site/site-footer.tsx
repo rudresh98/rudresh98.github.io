@@ -43,6 +43,12 @@ export function SiteFooter() {
             >
               FAQ
             </Link>
+            <Link
+              to="/account"
+              className="text-ink-muted transition-colors hover:text-ink"
+            >
+              Account
+            </Link>
           </nav>
         </div>
       </div>

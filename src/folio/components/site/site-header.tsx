@@ -8,6 +8,7 @@ const NAV = [
   { link: { to: "/resume-builder/templates" }, label: "Templates" },
   { link: { to: "/resume-builder", hash: "how-it-works" }, label: "Workflow" },
   { link: { to: "/resume-builder", hash: "faq" }, label: "FAQ" },
+  { link: { to: "/account" }, label: "Account" },
 ] as const;
 
 export function SiteHeader() {

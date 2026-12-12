@@ -51,4 +51,21 @@ describe("Folio download gate", () => {
     render(<SignInDialog {...props} open={false} />);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
+
+  it("offers a direct Download PDF button when already signed in", () => {
+    const onDownload = vi.fn();
+    const onClose = vi.fn();
+    render(
+      <SignInDialog
+        {...props}
+        status="signed-in"
+        onDownload={onDownload}
+        onClose={onClose}
+      />,
+    );
+    const button = screen.getByRole("button", { name: "Download PDF" });
+    fireEvent.click(button);
+    expect(onDownload).toHaveBeenCalledTimes(1);
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
 });

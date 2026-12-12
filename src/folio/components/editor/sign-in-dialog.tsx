@@ -9,6 +9,7 @@ type SignInDialogProps = {
   pending: boolean;
   error: string | null;
   onSignIn: () => void;
+  onDownload?: () => void;
   onWarm: () => void;
   onClose: () => void;
 };
@@ -42,21 +43,24 @@ export function SignInDialog({
   pending,
   error,
   onSignIn,
+  onDownload,
   onWarm,
   onClose,
 }: SignInDialogProps) {
   useEffect(() => {
     if (!open) return;
+    onWarm();
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, onClose]);
+  }, [open, onWarm, onClose]);
 
   if (!open) return null;
 
   const checking = status === "unknown";
+  const ready = status === "signed-in";
 
   return (
     <div
@@ -73,16 +77,16 @@ export function SignInDialog({
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="font-mono text-[0.7rem] font-medium tracking-[0.12em] text-accent uppercase">
-              {gateCopy.eyebrow}
+              {ready ? gateCopy.readyEyebrow : gateCopy.eyebrow}
             </p>
             <h2
               id="sign-in-dialog-title"
               className="mt-1 text-lg font-semibold tracking-tight text-ink"
             >
-              {gateCopy.title}
+              {ready ? gateCopy.readyTitle : gateCopy.title}
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-              {gateCopy.body}
+              {ready ? gateCopy.readyBody : gateCopy.body}
             </p>
           </div>
           <button
@@ -101,26 +105,41 @@ export function SignInDialog({
           </p>
         )}
 
-        <button
-          type="button"
-          autoFocus
-          disabled={checking || pending}
-          onClick={onSignIn}
-          onMouseEnter={onWarm}
-          onFocus={onWarm}
-          className="mt-5 inline-flex h-10 w-full items-center justify-center gap-2.5 rounded-md bg-ink px-4 text-sm font-semibold text-paper transition-colors duration-150 hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {checking ? (
-            gateCopy.checking
-          ) : (
-            <>
-              <span className="inline-flex size-6 items-center justify-center rounded-full bg-white">
-                <GoogleMark />
-              </span>
-              {gateCopy.button}
-            </>
-          )}
-        </button>
+        {ready ? (
+          <button
+            type="button"
+            autoFocus
+            onClick={() => {
+              onDownload?.();
+              onClose();
+            }}
+            className="mt-5 inline-flex h-10 w-full items-center justify-center gap-2.5 rounded-md bg-ink px-4 text-sm font-semibold text-paper transition-colors duration-150 hover:bg-accent"
+          >
+            {gateCopy.readyButton}
+          </button>
+        ) : (
+          <button
+            type="button"
+            autoFocus
+            disabled={checking || pending}
+            onClick={onSignIn}
+            onMouseEnter={onWarm}
+            onFocus={onWarm}
+            onTouchStart={onWarm}
+            className="mt-5 inline-flex h-10 w-full items-center justify-center gap-2.5 rounded-md bg-ink px-4 text-sm font-semibold text-paper transition-colors duration-150 hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {checking ? (
+              gateCopy.checking
+            ) : (
+              <>
+                <span className="inline-flex size-6 items-center justify-center rounded-full bg-white">
+                  <GoogleMark />
+                </span>
+                {gateCopy.button}
+              </>
+            )}
+          </button>
+        )}
       </div>
     </div>
   );

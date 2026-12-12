@@ -219,4 +219,22 @@ describe("Command palette", () => {
       }),
     ).toBeInTheDocument();
   });
+
+  it("lists Folio Resume Builder as Most Loving Product in search", async () => {
+    await renderPalette();
+    const dialog = await openWithShortcut();
+    expect(
+      within(dialog).getByText("Most Loving Product", {
+        selector: "[cmdk-group-heading]",
+      }),
+    ).toBeInTheDocument();
+    fireEvent.change(within(dialog).getByRole("combobox"), {
+      target: { value: "most loving product" },
+    });
+    expect(
+      await within(dialog).findByRole("option", {
+        name: /Folio Resume Builder/,
+      }),
+    ).toBeInTheDocument();
+  });
 });

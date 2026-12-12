@@ -273,6 +273,11 @@ export const pageSeo = {
     description:
       "Adjust text size, contrast, motion, font, and link underlines on Rudresh Oza’s portfolio, and see how the site supports keyboard and screen reader visitors.",
   },
+  "/account": {
+    title: "Account & Saved Resumes | Rudresh Oza",
+    description:
+      "Sign in with Google to view your account details and manage your saved Folio resumes stored in your browser on this device.",
+  },
 } as const;
 export type SeoPath = keyof typeof pageSeo;
 

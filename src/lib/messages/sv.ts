@@ -59,6 +59,10 @@ export const sv: Messages = {
       label: "Tillgänglighet",
       summary: "Läsinställningar och tillgänglighetsredogörelse",
     },
+    "/account": {
+      label: "Konto",
+      summary: "Din profil och sparade CV:n",
+    },
   },
 
   chrome: {
@@ -106,12 +110,14 @@ export const sv: Messages = {
     placeholder: "Sök sidor, projekt, kurser, certifieringar…",
     empty: "Inga träffar. Prova “GenAI”, “Databricks” eller “kontakt”.",
     groups: {
+      MostLoving: "Mest älskade produkt",
       Pages: "Sidor",
       Projects: "Projekt",
       Courses: "Kurser",
       Certifications: "Certifieringar",
       Actions: "Åtgärder",
     },
+    mostLovingProduct: "Most Loving Product",
     hireRole: "Anlita {role}",
     toggleTheme: "Växla tema",
     copyEmail: "Kopiera e-postadress",

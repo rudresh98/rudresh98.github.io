@@ -61,6 +61,10 @@ export const en = {
       label: "Accessibility",
       summary: "Reading preferences and statement",
     },
+    "/account": {
+      label: "Account",
+      summary: "Your profile and saved resumes",
+    },
   },
 
   chrome: {
@@ -111,12 +115,14 @@ export const en = {
     placeholder: "Search pages, projects, courses, certifications…",
     empty: "No matches. Try “GenAI”, “Databricks”, or “contact”.",
     groups: {
+      MostLoving: "Most Loving Product",
       Pages: "Pages",
       Projects: "Projects",
       Courses: "Courses",
       Certifications: "Certifications",
       Actions: "Actions",
     },
+    mostLovingProduct: "Most Loving Product",
     hireRole: "Hire a {role}",
     toggleTheme: "Toggle theme",
     copyEmail: "Copy email",

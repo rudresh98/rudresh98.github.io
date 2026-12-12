@@ -44,6 +44,7 @@ export const navigationIcons: Record<
   "/training": GraduationCap,
   "/contact": Mail,
   "/accessibility": Accessibility,
+  "/account": UserRoundCheck,
   "/forward-deployed-engineer": Rocket,
   "/genai-developer": Bot,
   "/full-stack-developer": CodeXml,

@@ -1,4 +1,5 @@
-import { LogOut, UserRound } from "lucide-react";
+import { FileText, LogOut, UserRound } from "lucide-react";
+import { useRouter } from "@tanstack/react-router";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,10 +17,15 @@ import { useAuth } from "./auth";
 // the same icon-button footprint, so restoring a session doesn't shift the header.
 export function AccountMenu() {
   const { status, user, pending, warm, signIn, signOut } = useAuth();
+  const router = useRouter({ warn: false });
   if (status === "disabled") return null;
 
   if (status === "signed-in" && user) {
     const label = user.name || user.email;
+    const goToAccount = () => {
+      if (router) void router.navigate({ to: "/account" });
+      else window.location.assign("/account");
+    };
     return (
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
@@ -59,6 +65,10 @@ export function AccountMenu() {
             )}
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
+          <DropdownMenuItem onSelect={goToAccount}>
+            <FileText />
+            Account &amp; saved resumes
+          </DropdownMenuItem>
           <DropdownMenuItem onSelect={signOut} disabled={pending}>
             <LogOut />
             {authCopy.signOut}

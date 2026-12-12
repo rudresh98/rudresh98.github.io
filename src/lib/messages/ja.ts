@@ -59,6 +59,10 @@ export const ja: Messages = {
       label: "アクセシビリティ",
       summary: "閲覧設定とアクセシビリティ方針",
     },
+    "/account": {
+      label: "アカウント",
+      summary: "プロフィールと保存した履歴書",
+    },
   },
 
   chrome: {
@@ -105,12 +109,14 @@ export const ja: Messages = {
     empty:
       "該当なし。「GenAI」「Databricks」「お問い合わせ」などをお試しください。",
     groups: {
+      MostLoving: "最も愛されているプロダクト",
       Pages: "ページ",
       Projects: "プロジェクト",
       Courses: "講座",
       Certifications: "資格",
       Actions: "操作",
     },
+    mostLovingProduct: "Most Loving Product",
     hireRole: "{role}として採用する",
     toggleTheme: "テーマを切り替え",
     copyEmail: "メールアドレスをコピー",
