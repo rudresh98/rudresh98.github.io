@@ -22,6 +22,7 @@ import {
 } from "@/folio/components/icons";
 import { InstallButton } from "@/folio/components/install-button";
 import { ResumeDocument } from "@/folio/components/resume/resume-document";
+import { AccountButton } from "@/folio/components/site/account-button";
 import { Logo } from "@/folio/components/site/logo";
 import { ThemeToggle } from "@/folio/components/theme-toggle";
 import { downloadNeedsSignIn } from "@/folio/lib/download-gate";
@@ -296,16 +297,7 @@ export function Editor() {
               </InstallButton>
             </div>
             <ThemeToggle className="size-8 rounded-md text-sm text-ink-muted transition-colors duration-150 hover:bg-paper-deep hover:text-ink" />
-            <Link
-              to="/account"
-              className="inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-ink-muted transition-colors duration-150 hover:bg-paper-deep hover:text-ink"
-            >
-              <span>
-                {auth.status === "signed-in" && auth.user
-                  ? auth.user.name.split(/\s+/)[0] || "Account"
-                  : "Account"}
-              </span>
-            </Link>
+            <AccountButton compact />
             <span
               className="mx-1 hidden h-4 w-px bg-line sm:block"
               aria-hidden

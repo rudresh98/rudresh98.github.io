@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Install } from "@/folio/components/icons";
 import { InstallButton } from "@/folio/components/install-button";
 import { ThemeToggle } from "@/folio/components/theme-toggle";
+import { AccountButton } from "./account-button";
 import { Logo } from "./logo";
 
 const NAV = [
@@ -41,6 +42,7 @@ export function SiteHeader() {
             <span className="hidden sm:inline">Install app</span>
           </InstallButton>
           <ThemeToggle className="size-10 rounded-md border border-line text-base text-ink-muted transition-colors duration-150 hover:border-line-strong hover:text-ink" />
+          <AccountButton />
           <Link
             to="/resume-builder/editor"
             className="inline-flex h-10 items-center gap-2 rounded-md bg-ink px-4 text-sm font-medium text-paper transition-colors duration-150 hover:bg-accent"

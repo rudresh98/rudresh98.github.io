@@ -139,10 +139,9 @@ describe("Folio editor download flows", () => {
     await renderEditor();
 
     await waitFor(() =>
-      expect(screen.getByRole("link", { name: "Ada" })).toHaveAttribute(
-        "href",
-        "/account",
-      ),
+      expect(
+        screen.getByRole("button", { name: "Account: Ada Lovelace" }),
+      ).toBeInTheDocument(),
     );
 
     fireEvent.click(screen.getByRole("button", { name: /Download PDF/ }));
