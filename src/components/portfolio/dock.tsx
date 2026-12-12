@@ -25,6 +25,7 @@ import {
 import resume from "@/assets/rudresh-oza-resume.pdf";
 import {
   activeOptions,
+  isFolioPath,
   navCount,
   navText,
   navigation,
@@ -113,6 +114,7 @@ function DockLink({
     <Link
       ref={ref}
       to={item.to}
+      reloadDocument={isFolioPath(item.to) || undefined}
       activeOptions={activeOptions(item.to)}
       aria-label={label}
       className="dock-link"
@@ -216,6 +218,7 @@ function MoreMenu({
                   >
                     <Link
                       to={item.to}
+                      reloadDocument={isFolioPath(item.to) || undefined}
                       activeOptions={activeOptions(item.to)}
                       onClick={close}
                       className="mobile-menu-link"

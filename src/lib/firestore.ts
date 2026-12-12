@@ -5,6 +5,7 @@ export type FirestoreSdk = {
   syncUserProfile: (user: AuthUser) => Promise<void>;
   fetchResume: (uid: string) => Promise<Resume | null>;
   saveResume: (uid: string, resume: Resume) => Promise<void>;
+  deleteResume: (uid: string) => Promise<void>;
 };
 
 let pending: Promise<FirestoreSdk> | null = null;
@@ -90,6 +91,17 @@ export function loadFirestore(
             },
             { merge: true },
           );
+        },
+
+        async deleteResume(uid: string) {
+          const resumeRef = firestore.doc(
+            db,
+            "users",
+            uid,
+            "resumes",
+            "default",
+          );
+          await firestore.deleteDoc(resumeRef);
         },
       };
     },

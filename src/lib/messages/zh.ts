@@ -47,6 +47,10 @@ export const zh: Messages = {
       label: "Split Money",
       summary: "我的 Android 旅行分账应用",
     },
+    "/resume-builder": {
+      label: "Folio",
+      summary: "简历生成器与模板",
+    },
     "/certifications": {
       label: "认证",
       summary: "可验证的资质",

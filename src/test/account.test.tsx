@@ -20,13 +20,7 @@ import { AuthProvider } from "@/components/portfolio/auth";
 import { LocaleProvider } from "@/components/portfolio/i18n";
 import { Route as AccountRoute } from "@/routes/account";
 import { SIGNED_IN_HINT_KEY } from "@/lib/auth";
-import {
-  ACTIVE_RESUME_STORAGE_KEY,
-  activateSavedResume,
-  listSavedResumes,
-  readActiveResume,
-  saveResumeSnapshot,
-} from "@/lib/saved-resumes";
+import { resumeSummary } from "@/lib/saved-resumes";
 import { SAMPLE_RESUME } from "@/folio/lib/resume/sample";
 import { enableFirebase } from "./firebase-env";
 import { googleUser } from "./firebase-mock";
@@ -34,7 +28,16 @@ import { googleUser } from "./firebase-mock";
 const firebase = await vi.hoisted(async () =>
   (await import("./firebase-mock")).createFirebaseMock(),
 );
+const firestoreMock = vi.hoisted(() => ({
+  syncUserProfile: vi.fn(async () => {}),
+  fetchResume: vi.fn(async () => null as typeof SAMPLE_RESUME | null),
+  saveResume: vi.fn(async () => {}),
+  deleteResume: vi.fn(async () => {}),
+}));
 vi.mock("@/lib/firebase", () => firebase.module);
+vi.mock("@/lib/firestore", () => ({
+  loadFirestore: vi.fn(async () => firestoreMock),
+}));
 vi.mock("sonner", () => ({
   toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn() }),
 }));
@@ -88,27 +91,14 @@ async function renderAccountPage() {
 beforeEach(() => firebase.reset());
 afterEach(() => localStorage.clear());
 
-describe("Saved resumes storage", () => {
-  it("reads the active Folio draft and manages saved snapshots per user", () => {
-    expect(readActiveResume()).toBeNull();
-    localStorage.setItem(
-      ACTIVE_RESUME_STORAGE_KEY,
-      JSON.stringify(SAMPLE_RESUME),
+describe("Resume summary", () => {
+  it("extracts display metadata from a Folio resume", () => {
+    const summary = resumeSummary(SAMPLE_RESUME);
+    expect(summary.name).toBe(SAMPLE_RESUME.basics.name);
+    expect(summary.template).toBe(SAMPLE_RESUME.design.template);
+    expect(summary.paper).toBe(
+      SAMPLE_RESUME.design.paper === "letter" ? "US Letter" : "A4",
     );
-    expect(readActiveResume()?.basics.name).toBe(SAMPLE_RESUME.basics.name);
-
-    const saved = saveResumeSnapshot(
-      { ...SAMPLE_RESUME, basics: { ...SAMPLE_RESUME.basics, name: "Ada" } },
-      { ownerUid: "u-1", label: "Ada — Staff Engineer" },
-    );
-    expect(listSavedResumes("u-1").map((r) => r.label)).toEqual([
-      "Ada — Staff Engineer",
-    ]);
-    expect(listSavedResumes("u-2")).toEqual([]);
-
-    const activated = activateSavedResume(saved.id);
-    expect(activated?.basics.name).toBe("Ada");
-    expect(readActiveResume()?.basics.name).toBe("Ada");
   });
 });
 
@@ -124,21 +114,18 @@ describe("Account page", () => {
     expect(firebase.sdk.signIn).toHaveBeenCalledTimes(1);
   });
 
-  it("shows the signed-in user's profile and saved resumes", async () => {
+  it("shows the signed-in user's profile and cloud resume", async () => {
     enableFirebase();
     localStorage.setItem(SIGNED_IN_HINT_KEY, "1");
     firebase.state.current = googleUser;
-    localStorage.setItem(
-      ACTIVE_RESUME_STORAGE_KEY,
-      JSON.stringify({
-        ...SAMPLE_RESUME,
-        basics: {
-          ...SAMPLE_RESUME.basics,
-          name: "Ada Lovelace",
-          title: "Principal Computing Engineer",
-        },
-      }),
-    );
+    firestoreMock.fetchResume.mockResolvedValueOnce({
+      ...SAMPLE_RESUME,
+      basics: {
+        ...SAMPLE_RESUME.basics,
+        name: "Ada Lovelace",
+        title: "Principal Computing Engineer",
+      },
+    });
 
     await renderAccountPage();
 
@@ -146,32 +133,28 @@ describe("Account page", () => {
       await screen.findByRole("heading", { level: 2, name: "Ada Lovelace" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 3, name: "Ada Lovelace" }),
+      await screen.findByRole("heading", { level: 3, name: "Ada Lovelace" }),
     ).toBeInTheDocument();
     expect(
       screen.getByText("Principal Computing Engineer"),
     ).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: /Save snapshot/ }));
-    await waitFor(() =>
-      expect(screen.getByRole("status")).toHaveTextContent(/Saved snapshot/),
-    );
-    expect(screen.getAllByText("Saved snapshot")).toHaveLength(1);
+    expect(screen.getByText("Cloud resume")).toBeInTheDocument();
   });
 
-  it("shows an empty state when the user has no saved resumes yet", async () => {
+  it("shows an empty state when the user has no saved resume yet", async () => {
     enableFirebase();
     localStorage.setItem(SIGNED_IN_HINT_KEY, "1");
     firebase.state.current = googleUser;
+    firestoreMock.fetchResume.mockResolvedValueOnce(null);
 
     await renderAccountPage();
 
     expect(
-      await screen.findByText("No saved resumes on this device yet"),
+      await screen.findByText("No saved resume in your account yet"),
     ).toBeInTheDocument();
   });
 
-  it("opens editor, triggers ?download=1, exports JSON, deletes snapshots, and signs out", async () => {
+  it("opens editor, triggers ?download=1, exports JSON, deletes cloud resume, and signs out", async () => {
     enableFirebase();
     localStorage.setItem(SIGNED_IN_HINT_KEY, "1");
     firebase.state.current = googleUser;
@@ -186,19 +169,17 @@ describe("Account page", () => {
       .spyOn(HTMLAnchorElement.prototype, "click")
       .mockImplementation(() => {});
 
-    saveResumeSnapshot(
-      {
-        ...SAMPLE_RESUME,
-        basics: { ...SAMPLE_RESUME.basics, name: "Grace Hopper" },
-      },
-      { ownerUid: googleUser.uid, label: "Grace — Compiler Architect" },
-    );
+    const graceResume = {
+      ...SAMPLE_RESUME,
+      basics: { ...SAMPLE_RESUME.basics, name: "Grace Hopper" },
+    };
+    firestoreMock.fetchResume.mockResolvedValue(graceResume);
 
     const router = await renderAccountPage();
     expect(
       await screen.findByRole("heading", {
         level: 3,
-        name: "Grace — Compiler Architect",
+        name: "Grace Hopper",
       }),
     ).toBeInTheDocument();
 
@@ -207,19 +188,16 @@ describe("Account page", () => {
     expect(createUrl).toHaveBeenCalledTimes(1);
     expect(clickSpy).toHaveBeenCalledTimes(1);
     const jsonAnchor = clickSpy.mock.instances[0] as HTMLAnchorElement;
-    expect(jsonAnchor.download).toBe(
-      "grace-compiler-architect-folio-resume.json",
-    );
+    expect(jsonAnchor.download).toBe("grace-hopper-folio-resume.json");
     expect(revokeUrl).toHaveBeenCalledWith("blob:resume-json");
 
-    // Download PDF activates snapshot and navigates to /resume-builder/editor?download=1
+    // Download PDF navigates to /resume-builder/editor?download=1
     fireEvent.click(screen.getByRole("button", { name: /Download PDF/ }));
     await waitFor(() =>
       expect(router.state.location.href).toBe(
         "/resume-builder/editor?download=1",
       ),
     );
-    expect(readActiveResume()?.basics.name).toBe("Grace Hopper");
 
     // Re-render on /account and test Open in Editor & Delete & Sign out
     cleanup();
@@ -235,13 +213,13 @@ describe("Account page", () => {
     cleanup();
     await renderAccountPage();
     const deleteButton = await screen.findByRole("button", {
-      name: "Delete saved resume Grace — Compiler Architect",
+      name: "Delete saved resume Grace Hopper",
     });
     fireEvent.click(deleteButton);
     await waitFor(() =>
       expect(screen.getByRole("status")).toHaveTextContent(/Removed/),
     );
-    expect(listSavedResumes(googleUser.uid)).toEqual([]);
+    expect(firestoreMock.deleteResume).toHaveBeenCalledWith(googleUser.uid);
 
     fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
     expect(

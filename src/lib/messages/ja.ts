@@ -49,6 +49,10 @@ export const ja: Messages = {
       label: "Split Money",
       summary: "旅行の割り勘用の自作Androidアプリ",
     },
+    "/resume-builder": {
+      label: "Folio",
+      summary: "履歴書ビルダー＆テンプレート",
+    },
     "/certifications": {
       label: "資格",
       summary: "検証可能な認定資格",

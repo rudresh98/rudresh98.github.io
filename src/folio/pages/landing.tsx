@@ -101,7 +101,7 @@ const HERO_SPECIMEN = sampleWithDesign({
 
 const HERO_SECONDARY_SPECIMEN = sampleWithDesign({
   template: "atlantic",
-  accent: "#b4361e",
+  accent: "#3b5bdb",
   font: "plex",
 });
 

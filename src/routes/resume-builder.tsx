@@ -14,7 +14,7 @@ export const Route = createFileRoute("/resume-builder")({
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
       { name: "mobile-web-app-capable", content: "yes" },
       // Matches --color-paper, so the installed app's title bar blends in.
-      { name: "theme-color", content: "#f6f3ea" },
+      { name: "theme-color", content: "#fafaf7" },
     ],
     links: [
       { rel: "stylesheet", href: folioCss },

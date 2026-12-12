@@ -49,6 +49,10 @@ export const sv: Messages = {
       label: "Split Money",
       summary: "Min Android-app för att dela resekostnader",
     },
+    "/resume-builder": {
+      label: "Folio",
+      summary: "CV-byggare & mallar",
+    },
     "/certifications": {
       label: "Certifieringar",
       summary: "Verifierade meriter",

@@ -2,7 +2,6 @@ import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
-  BookmarkPlus,
   Download,
   FileJson,
   FileText,
@@ -15,16 +14,11 @@ import { Button } from "@/components/ui/button";
 import { useAuth } from "@/components/portfolio/auth";
 import { Page, PageIntro } from "@/components/portfolio/content";
 import { useI18n } from "@/components/portfolio/i18n";
-import { authCopy, initials } from "@/lib/auth";
-import {
-  activateSavedResume,
-  deleteSavedResume,
-  listSavedResumes,
-  readActiveResume,
-  resumeSummary,
-  saveResumeSnapshot,
-  type SavedResumeRecord,
-} from "@/lib/saved-resumes";
+import { authCopy, firebaseConfig, initials } from "@/lib/auth";
+import { loadFirestore } from "@/lib/firestore";
+import { resumeSummary } from "@/lib/saved-resumes";
+import { SAMPLE_RESUME } from "@/folio/lib/resume/sample";
+import { setResume } from "@/folio/lib/resume/store";
 import type { Resume } from "@/folio/lib/resume/types";
 import { breadcrumbJsonLd, pageHead, pageSeo } from "@/lib/seo";
 
@@ -44,16 +38,6 @@ export const Route = createFileRoute("/account")({
     }),
   component: AccountPage,
 });
-
-function formatSavedDate(iso: string) {
-  const parsed = new Date(iso);
-  if (Number.isNaN(parsed.getTime())) return "Saved on this device";
-  return parsed.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-}
 
 function downloadResumeJson(resume: Resume, label: string) {
   const slug =
@@ -78,22 +62,18 @@ function downloadResumeJson(resume: Resume, label: string) {
 function ResumeCard({
   title,
   badge,
-  savedAt,
   resume,
   onOpenEditor,
   onDownloadPdf,
   onExportJson,
-  onSaveCopy,
   onDelete,
 }: {
   title: string;
   badge: string;
-  savedAt?: string;
   resume: Resume;
   onOpenEditor: () => void;
   onDownloadPdf: () => void;
   onExportJson: () => void;
-  onSaveCopy?: () => void;
   onDelete?: () => void;
 }) {
   const summary = resumeSummary(resume);
@@ -105,7 +85,7 @@ function ResumeCard({
             {badge}
           </span>
           <span className="text-xs text-muted-foreground">
-            {savedAt ? formatSavedDate(savedAt) : "Active browser draft"}
+            Synced with Firestore
           </span>
         </div>
         <h3 className="mt-4 text-lg font-bold tracking-tight">{title}</h3>
@@ -153,17 +133,6 @@ function ResumeCard({
           <Download />
           Download PDF
         </Button>
-        {onSaveCopy && (
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={onSaveCopy}
-            className="shadow-none"
-          >
-            <BookmarkPlus />
-            Save snapshot
-          </Button>
-        )}
         <Button
           size="sm"
           variant="ghost"
@@ -194,19 +163,34 @@ function AccountPage() {
   const auth = useAuth();
   const router = useRouter({ warn: false });
   const { contentLang } = useI18n();
-  const [activeResume, setActiveResume] = useState<Resume | null>(null);
-  const [snapshots, setSnapshots] = useState<SavedResumeRecord[]>([]);
+  const [cloudResume, setCloudResume] = useState<Resume | null>(null);
+  const [loadingCloud, setLoadingCloud] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
 
-  const refreshSaved = () => {
-    setActiveResume(readActiveResume());
-    setSnapshots(listSavedResumes(auth.user?.uid));
-  };
-
   useEffect(() => {
-    refreshSaved();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [auth.user?.uid]);
+    const config = firebaseConfig();
+    if (!config || auth.status !== "signed-in" || !auth.user) {
+      setCloudResume(null);
+      setLoadingCloud(false);
+      return;
+    }
+    let cancelled = false;
+    setLoadingCloud(true);
+    loadFirestore(config)
+      .then((db) => db.fetchResume(auth.user!.uid))
+      .then((loaded) => {
+        if (!cancelled) setCloudResume(loaded);
+      })
+      .catch(() => {
+        if (!cancelled) setCloudResume(null);
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingCloud(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [auth.status, auth.user]);
 
   const goToEditor = (download = false) => {
     const href = download
@@ -224,7 +208,7 @@ function AccountPage() {
       <PageIntro
         eyebrow="Account"
         title="Your Account & Saved Resumes."
-        description="Sign in with Google to view your profile and access your saved Folio resumes stored in this browser."
+        description="Sign in with Google to view your profile and access your Folio resume saved in the cloud."
       />
 
       <div lang={contentLang} className="space-y-12 pb-16 pt-2">
@@ -360,8 +344,8 @@ function AccountPage() {
                     Your saved resumes
                   </h2>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    Saved in this browser on this device. Reopen any draft in
-                    Folio Editor or export a PDF or JSON backup.
+                    Saved to your Google account in Firestore. Reopen your
+                    resume in Folio Editor or export a PDF or JSON backup.
                   </p>
                 </div>
                 {statusMessage && (
@@ -371,14 +355,18 @@ function AccountPage() {
                 )}
               </div>
 
-              {!activeResume && snapshots.length === 0 ? (
+              {loadingCloud ? (
+                <div className="mt-8 rounded-lg border border-border bg-card p-8 text-center text-sm text-muted-foreground">
+                  Loading your saved resume…
+                </div>
+              ) : !cloudResume ? (
                 <div className="mt-8 rounded-lg border border-dashed border-border bg-card p-8 text-center">
                   <h3 className="text-base font-bold">
-                    No saved resumes on this device yet
+                    No saved resume in your account yet
                   </h3>
                   <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted-foreground">
-                    Start drafting or import an existing PDF or DOCX in Folio
-                    Resume Builder. Any edits you make appear right here.
+                    Edit or download a resume in Folio Resume Builder while
+                    signed in to save it to your account.
                   </p>
                   <div className="mt-6 flex flex-wrap justify-center gap-3">
                     <Button asChild className="shadow-none">
@@ -395,54 +383,36 @@ function AccountPage() {
                 </div>
               ) : (
                 <div className="mt-8 grid gap-6 md:grid-cols-2">
-                  {activeResume && (
-                    <ResumeCard
-                      title={resumeSummary(activeResume).name}
-                      badge="Current draft"
-                      resume={activeResume}
-                      onOpenEditor={() => goToEditor(false)}
-                      onDownloadPdf={() => goToEditor(true)}
-                      onExportJson={() =>
-                        downloadResumeJson(
-                          activeResume,
-                          resumeSummary(activeResume).name,
-                        )
+                  <ResumeCard
+                    title={resumeSummary(cloudResume).name}
+                    badge="Cloud resume"
+                    resume={cloudResume}
+                    onOpenEditor={() => {
+                      setResume(cloudResume);
+                      goToEditor(false);
+                    }}
+                    onDownloadPdf={() => {
+                      setResume(cloudResume);
+                      goToEditor(true);
+                    }}
+                    onExportJson={() =>
+                      downloadResumeJson(
+                        cloudResume,
+                        resumeSummary(cloudResume).name,
+                      )
+                    }
+                    onDelete={() => {
+                      const config = firebaseConfig();
+                      if (config && auth.user) {
+                        loadFirestore(config)
+                          .then((db) => db.deleteResume(auth.user!.uid))
+                          .catch(() => {});
                       }
-                      onSaveCopy={() => {
-                        const saved = saveResumeSnapshot(activeResume, {
-                          ownerUid: auth.user?.uid ?? null,
-                        });
-                        refreshSaved();
-                        setStatusMessage(`Saved snapshot “${saved.label}”.`);
-                      }}
-                    />
-                  )}
-
-                  {snapshots.map((record) => (
-                    <ResumeCard
-                      key={record.id}
-                      title={record.label}
-                      badge="Saved snapshot"
-                      savedAt={record.savedAt}
-                      resume={record.resume}
-                      onOpenEditor={() => {
-                        activateSavedResume(record.id);
-                        goToEditor(false);
-                      }}
-                      onDownloadPdf={() => {
-                        activateSavedResume(record.id);
-                        goToEditor(true);
-                      }}
-                      onExportJson={() =>
-                        downloadResumeJson(record.resume, record.label)
-                      }
-                      onDelete={() => {
-                        deleteSavedResume(record.id);
-                        refreshSaved();
-                        setStatusMessage(`Removed “${record.label}”.`);
-                      }}
-                    />
-                  ))}
+                      setCloudResume(null);
+                      setResume(SAMPLE_RESUME);
+                      setStatusMessage("Removed saved resume.");
+                    }}
+                  />
                 </div>
               )}
             </section>

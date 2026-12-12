@@ -25,8 +25,6 @@ import type {
   TemplateId,
 } from "./types";
 
-const STORAGE_KEY = "folio:resume:v1";
-
 const listeners = new Set<() => void>();
 let current: Resume | null = null;
 
@@ -101,21 +99,8 @@ function normalize(r: Resume): Resume {
   };
 }
 
-function read(): Resume {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed: unknown = JSON.parse(raw);
-      if (isResume(parsed)) return normalize(parsed);
-    }
-  } catch {
-    // Corrupt or inaccessible storage falls through to the sample resume.
-  }
-  return SAMPLE_RESUME;
-}
-
 function getSnapshot(): Resume {
-  if (current === null) current = read();
+  if (current === null) current = SAMPLE_RESUME;
   return current;
 }
 
@@ -127,18 +112,10 @@ function emit() {
   for (const listener of listeners) listener();
 }
 
-function onStorage(event: StorageEvent) {
-  if (event.key !== STORAGE_KEY) return;
-  current = read();
-  emit();
-}
-
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  if (listeners.size === 1) window.addEventListener("storage", onStorage);
   return () => {
     listeners.delete(listener);
-    if (listeners.size === 0) window.removeEventListener("storage", onStorage);
   };
 }
 
@@ -148,12 +125,8 @@ export function useResume(): Resume {
 
 export function setResume(next: Resume | ((prev: Resume) => Resume)) {
   const prev = getSnapshot();
-  current = typeof next === "function" ? next(prev) : next;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
-  } catch {
-    // Storage full or blocked: keep the in-memory edit anyway.
-  }
+  const resolved = typeof next === "function" ? next(prev) : next;
+  current = isResume(resolved) ? normalize(resolved) : resolved;
   emit();
 }
 

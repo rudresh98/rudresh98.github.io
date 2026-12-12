@@ -40,6 +40,7 @@ export const navigationIcons: Record<
   "/projects": FolderKanban,
   "/snugbox": Bookmark,
   "/split-money": Wallet,
+  "/resume-builder": FileText,
   "/certifications": Award,
   "/training": GraduationCap,
   "/contact": Mail,

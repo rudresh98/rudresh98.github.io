@@ -53,6 +53,12 @@ export const navigation = [
     summary: "My Android trip-splitting app",
   },
   {
+    label: "Folio",
+    to: "/resume-builder",
+    primary: false,
+    summary: "Resume builder & templates",
+  },
+  {
     label: "Certifications",
     to: "/certifications",
     primary: false,

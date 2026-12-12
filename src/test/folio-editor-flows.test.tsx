@@ -18,13 +18,21 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthProvider } from "@/components/portfolio/auth";
 import { Editor } from "@/folio/components/editor/editor";
 import { SIGNED_IN_HINT_KEY } from "@/lib/auth";
-import { listSavedResumes } from "@/lib/saved-resumes";
 import { enableFirebase } from "./firebase-env";
 import { googleUser } from "./firebase-mock";
 
 const firebase = await vi.hoisted(async () =>
   (await import("./firebase-mock")).createFirebaseMock(),
 );
+const firestoreMock = vi.hoisted(() => ({
+  syncUserProfile: vi.fn(async () => {}),
+  fetchResume: vi.fn(async () => null),
+  saveResume: vi.fn(async () => {}),
+  deleteResume: vi.fn(async () => {}),
+}));
+vi.mock("@/lib/firestore", () => ({
+  loadFirestore: vi.fn(async () => firestoreMock),
+}));
 vi.mock("@/lib/firebase", () => firebase.module);
 vi.mock("sonner", () => ({
   toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn() }),
@@ -127,9 +135,12 @@ describe("Folio editor download flows", () => {
     );
     expect(printSpy).not.toHaveBeenCalled();
 
-    const saved = listSavedResumes(googleUser.uid);
-    expect(saved).toHaveLength(1);
-    expect(saved[0]!.ownerUid).toBe(googleUser.uid);
+    await waitFor(() =>
+      expect(firestoreMock.saveResume).toHaveBeenCalledWith(
+        googleUser.uid,
+        expect.any(Object),
+      ),
+    );
   });
 
   it("downloads PDF directly without dialog when user is already signed in", async () => {

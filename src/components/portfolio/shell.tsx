@@ -227,6 +227,18 @@ export function Footer() {
               </Link>
             ))}
         </nav>
+        <nav
+          aria-label="Tools"
+          lang={locale === "en" ? undefined : "en"}
+          className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs"
+        >
+          <span className="text-muted-foreground">Tools:</span>
+          <Link to="/snugbox">Snugbox</Link>
+          <Link to="/split-money">SplitMoney</Link>
+          <Link to="/resume-builder" reloadDocument>
+            Folio
+          </Link>
+        </nav>
         <LanguageLinks />
         <div className="mt-5 flex flex-wrap justify-between gap-3 border-t border-border pt-5 text-[0.625rem] text-muted-foreground">
           <p>© {new Date().getFullYear()} Rudresh Oza</p>

@@ -51,6 +51,10 @@ export const en = {
       label: "Split Money",
       summary: "My Android trip-splitting app",
     },
+    "/resume-builder": {
+      label: "Folio",
+      summary: "Resume builder & templates",
+    },
     "/certifications": {
       label: "Certifications",
       summary: "Verified credentials",

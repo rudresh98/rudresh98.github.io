@@ -49,6 +49,10 @@ export const hi: Messages = {
       label: "Split Money",
       summary: "यात्रा का खर्च बाँटने वाला मेरा Android ऐप",
     },
+    "/resume-builder": {
+      label: "Folio",
+      summary: "रिज़्यूमे बिल्डर और टेम्पलेट्स",
+    },
     "/certifications": {
       label: "प्रमाणपत्र",
       summary: "सत्यापित प्रमाणपत्र",

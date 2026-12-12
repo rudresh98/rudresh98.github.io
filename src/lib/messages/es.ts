@@ -52,6 +52,10 @@ export const es: Messages = {
       label: "Split Money",
       summary: "Mi app Android para dividir gastos de viaje",
     },
+    "/resume-builder": {
+      label: "Folio",
+      summary: "Creador de currículums y plantillas",
+    },
     "/certifications": {
       label: "Certificaciones",
       summary: "Credenciales verificables",

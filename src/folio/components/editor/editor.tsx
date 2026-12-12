@@ -27,7 +27,8 @@ import { Logo } from "@/folio/components/site/logo";
 import { ThemeToggle } from "@/folio/components/theme-toggle";
 import { downloadNeedsSignIn } from "@/folio/lib/download-gate";
 import { useAuth } from "@/components/portfolio/auth";
-import { saveActiveResumeSnapshotForUser } from "@/lib/saved-resumes";
+import { firebaseConfig } from "@/lib/auth";
+import { loadFirestore } from "@/lib/firestore";
 import { getPaper } from "@/folio/lib/resume/design-options";
 import { downloadResumePdf } from "@/folio/lib/resume/export-pdf";
 import {
@@ -101,19 +102,15 @@ export function Editor() {
     }
   }, []);
 
-  // Keep the signed-in visitor's latest resume synced to their local saved-resumes list.
-  useEffect(() => {
-    if (auth.status === "signed-in" && auth.user) {
-      saveActiveResumeSnapshotForUser(resume, auth.user.uid);
-    }
-  }, [auth.status, auth.user, resume]);
-
   const triggerDownload = useCallback(async () => {
     const pageEl =
       exportContainerRef.current?.querySelector<HTMLElement>(".resume-page");
     if (!pageEl) return false;
-    if (auth.status === "signed-in" && auth.user) {
-      saveActiveResumeSnapshotForUser(resume, auth.user.uid);
+    const config = firebaseConfig();
+    if (config && auth.status === "signed-in" && auth.user) {
+      loadFirestore(config)
+        .then((db) => db.saveResume(auth.user!.uid, resume))
+        .catch(() => {});
     }
     setDownloading(true);
     try {

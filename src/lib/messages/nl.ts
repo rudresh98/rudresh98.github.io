@@ -52,6 +52,10 @@ export const nl: Messages = {
       label: "Split Money",
       summary: "Mijn Android-app voor het verdelen van reiskosten",
     },
+    "/resume-builder": {
+      label: "Folio",
+      summary: "Cv-bouwer & sjablonen",
+    },
     "/certifications": {
       label: "Certificeringen",
       summary: "Gecontroleerde certificaten",

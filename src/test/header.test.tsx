@@ -80,6 +80,7 @@ const labels = [
   "Projects",
   "Snugbox",
   "Split Money",
+  "Folio",
   "Certifications",
   "Training",
   "Contact",
@@ -92,6 +93,7 @@ const hrefs = [
   "/projects",
   "/snugbox",
   "/split-money",
+  "/resume-builder",
   "/certifications",
   "/training",
   "/contact",
@@ -144,6 +146,7 @@ describe("Bottom dock", () => {
       "Expertise",
       "Snugbox",
       "Split Money",
+      "Folio",
       "Certifications",
       "Training",
     ]);

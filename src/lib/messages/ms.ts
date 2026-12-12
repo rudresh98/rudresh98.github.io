@@ -52,6 +52,10 @@ export const ms: Messages = {
       label: "Split Money",
       summary: "Aplikasi Android saya untuk membahagi kos perjalanan",
     },
+    "/resume-builder": {
+      label: "Folio",
+      summary: "Pembina resume & templat",
+    },
     "/certifications": {
       label: "Pensijilan",
       summary: "Kelayakan yang disahkan",

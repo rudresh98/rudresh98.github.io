@@ -24,18 +24,17 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  /* Printer's Proof: warm proof stock, a grey proofing table, ink black,
-     and one vermilion correction colour. */
-  --color-paper: #f6f3ea;
-  --color-paper-deep: #ebe8df;
-  --color-surface: #fdfcf8;
-  --color-ink: #1d1b18;
-  --color-ink-muted: #6b655b;
-  --color-line: #cfc9bb;
-  --color-line-strong: #1d1b18;
-  --color-accent: #b4361e;
-  --color-accent-strong: #962d18;
-  --color-accent-soft: #f5e3de;
+  /* Matched to the portfolio's crisp neutral surface and cobalt-indigo primary. */
+  --color-paper: oklch(0.984 0.003 106);
+  --color-paper-deep: oklch(0.962 0.003 264);
+  --color-surface: oklch(1 0 0);
+  --color-ink: oklch(0.205 0 0);
+  --color-ink-muted: oklch(0.51 0 0);
+  --color-line: oklch(0.921 0.003 106);
+  --color-line-strong: oklch(0.205 0 0);
+  --color-accent: oklch(0.548 0.237 267);
+  --color-accent-strong: oklch(0.48 0.237 267);
+  --color-accent-soft: oklch(0.955 0.019 268);
 
   --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-source-serif), ui-serif, Georgia, serif;
@@ -63,22 +62,21 @@
     "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Press room at night: carbon stock, a darker proofing table, cream ink, and
-   the vermilion lifted so it still reads as a correction mark. Resume sheets
-   stay white, like real paper under a lamp. */
+/* Dark mode matched to the portfolio's deep slate charcoal and periwinkle primary.
+   Resume sheets stay white, like real paper under a lamp. */
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-paper: #14130f;
-  --color-paper-deep: #0d0c0a;
-  --color-surface: #1c1a16;
-  --color-ink: #ede8dc;
-  --color-ink-muted: #a39b8c;
-  --color-line: #36322b;
-  --color-line-strong: #7a7366;
-  --color-accent: #e5694c;
-  --color-accent-strong: #f08466;
-  --color-accent-soft: #3b1f18;
-  --grain: rgb(255 248 235 / 0.04);
+  --color-paper: oklch(0.17 0.004 265);
+  --color-paper-deep: oklch(0.14 0.004 265);
+  --color-surface: oklch(0.215 0.005 265);
+  --color-ink: oklch(0.94 0.003 265);
+  --color-ink-muted: oklch(0.72 0.009 265);
+  --color-line: oklch(0.335 0.008 265);
+  --color-line-strong: oklch(0.55 0.01 265);
+  --color-accent: oklch(0.73 0.145 265);
+  --color-accent-strong: oklch(0.79 0.145 265);
+  --color-accent-soft: oklch(0.275 0.045 265);
+  --grain: rgb(255 255 255 / 0.03);
 }
 
 @layer base {
