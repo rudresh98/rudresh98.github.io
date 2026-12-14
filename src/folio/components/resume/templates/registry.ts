@@ -26,6 +26,7 @@ import { McKinsey } from "./mckinsey";
 import { Mercury } from "./mercury";
 import { Meridian } from "./meridian";
 import { Midnight } from "./midnight";
+import { Milestone } from "./milestone";
 import { Monogram } from "./monogram";
 import { Panel } from "./panel";
 import { Quill } from "./quill";
@@ -358,6 +359,16 @@ export const TEMPLATES: TemplateInfo[] = [
       "Soft tinted rounded header card over a calm single-column body with dot accents.",
     showcase: { accent: "#9d4e6b", font: "lora" },
     Component: Blush,
+  },
+  {
+    id: "milestone",
+    name: "Milestone",
+    category: "modern",
+    layout: "Experience timeline",
+    description:
+      "Vertical timeline dedicated to the Experience section, with clean split rows for other sections.",
+    showcase: { accent: "#1f3a5f", font: "plus-jakarta" },
+    Component: Milestone,
   },
 ];
 

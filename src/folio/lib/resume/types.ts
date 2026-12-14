@@ -28,7 +28,8 @@ export type TemplateId =
   | "steady"
   | "clay"
   | "midnight"
-  | "blush";
+  | "blush"
+  | "milestone";
 
 export type TemplateCategory =
   "simple" | "modern" | "executive" | "creative" | "compact";
