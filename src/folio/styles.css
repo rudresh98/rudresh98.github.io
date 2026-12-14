@@ -143,6 +143,17 @@
   }
 }
 
+/* Lock the outer document while the full-viewport editor is mounted so wheel/focus
+   events never scroll the studio shell off-screen and expose empty body space. */
+@media screen {
+  html:has([data-folio-editor]),
+  html:has([data-folio-editor]) body {
+    overflow: hidden;
+    height: 100%;
+    overscroll-behavior: none;
+  }
+}
+
 /* Proofing-table backdrop: a fine drafting grid with a heavier rule every
    fifth line, faded out from the top so it never competes with content. */
 .bg-proof-grid {

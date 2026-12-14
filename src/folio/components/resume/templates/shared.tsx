@@ -210,8 +210,7 @@ export function ContactList({
   if (items.length === 0) return null;
   const { contactLayout, contactIcons, contactDisplay } = resume.design.style;
   const displayMode = contactDisplay ?? (contactIcons ? "icons-text" : "text");
-  const iconsOnly = displayMode === "icons-only";
-  const showIcons = displayMode === "icons-text" || iconsOnly;
+  const showIcons = displayMode !== "text";
   const resolved = contactLayout === "template" ? layout : contactLayout;
   return (
     <ul
@@ -223,7 +222,12 @@ export function ContactList({
     >
       {items.map(({ key, kind, value }) => {
         const href = contactHref(kind, value);
-        const content = iconsOnly ? (
+        const isLink =
+          kind !== "email" && kind !== "phone" && kind !== "location";
+        const iconOnly =
+          displayMode === "icons-only" ||
+          (displayMode === "links-icons" && isLink);
+        const content = iconOnly ? (
           <span className="inline-flex items-center" title={value}>
             <ContactIcon kind={kind} />
             <span className="sr-only">{value}</span>
@@ -244,8 +248,8 @@ export function ContactList({
             {href ? (
               <a
                 href={href}
-                aria-label={iconsOnly ? `${kind}: ${value}` : undefined}
-                title={iconsOnly ? value : undefined}
+                aria-label={iconOnly ? `${kind}: ${value}` : undefined}
+                title={iconOnly ? value : undefined}
                 className="hover:underline"
               >
                 {content}

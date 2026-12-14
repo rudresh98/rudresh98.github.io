@@ -250,7 +250,10 @@ export function Editor() {
 
   return (
     <>
-      <div className="flex h-dvh flex-col bg-paper print:hidden">
+      <div
+        data-folio-editor=""
+        className="fixed inset-0 flex flex-col overflow-hidden bg-paper print:hidden"
+      >
         {/* Studio utility top bar */}
         <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-line bg-surface px-4">
           <div className="flex items-center gap-3.5">

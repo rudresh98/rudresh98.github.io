@@ -205,8 +205,8 @@ export interface StyleOptions {
   contactSeparator: "space" | "dot" | "bar" | "bullet" | "slash";
   /** Show small icons next to email, phone, location, website, and LinkedIn. */
   contactIcons: boolean;
-  /** How contact details are displayed: text only, icon + text, or icons only. */
-  contactDisplay?: "text" | "icons-text" | "icons-only";
+  /** How contact details are displayed: text only, icon + text, links as icons, or icons only. */
+  contactDisplay?: "text" | "icons-text" | "links-icons" | "icons-only";
   skillsLayout:
     | "template"
     | "single-line"

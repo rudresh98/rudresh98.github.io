@@ -13,85 +13,11 @@ import { SiteFooter } from "@/folio/components/site/site-footer";
 import { SiteHeader } from "@/folio/components/site/site-header";
 import { UseTemplateButton } from "@/folio/components/use-template-button";
 import { sampleWithDesign } from "@/folio/lib/resume/sample";
-
-const STEPS = [
-  {
-    code: "01",
-    title: "Select a structure",
-    body: "Twenty-four layouts across Simple, Modern, Executive, Creative, and Compact styles. Switch anytime without retyping.",
-  },
-  {
-    code: "02",
-    title: "Draft or import",
-    body: "Type directly or import an existing PDF, DOCX, or TXT resume locally in your browser. Prefix any line with a dash for bullets.",
-  },
-  {
-    code: "03",
-    title: "Dial in geometry",
-    body: "Adjust margins in millimeters, font size in points, line height, entry spacing, inline gaps, and skills layouts live.",
-  },
-  {
-    code: "04",
-    title: "Export clean PDF",
-    body: "Download a selectable, ATS-readable PDF directly to your device at true A4 or US Letter dimensions with zero watermarks.",
-  },
-];
-
-const CAPABILITIES = [
-  {
-    label: "Live paper canvas",
-    detail:
-      "Every edit renders immediately at true A4 or US Letter scale with automatic page-break indicators.",
-  },
-  {
-    label: "Exact margin & gap sliders",
-    detail:
-      "Control left/right and top/bottom margins, line height, section gaps, entry spacing, and inline item gaps.",
-  },
-  {
-    label: "ATS-readable typography",
-    detail:
-      "Real selectable text and standard semantic headings — never rasterized images.",
-  },
-  {
-    label: "Flexible skills & headers",
-    detail:
-      "Render skills as single-line, bullets, grouped rows, tags, or 2-column grids. Toggle contact icons and alignment.",
-  },
-  {
-    label: "Section reordering",
-    detail:
-      "Move sections up or down, rename headings, or hide sections per application.",
-  },
-  {
-    label: "Private local storage",
-    detail:
-      "No cloud tracking. Your resume lives exclusively in your browser; a Google sign-in is needed only to download the PDF.",
-  },
-];
-
-const FAQ = [
-  {
-    q: "Is Folio completely free?",
-    a: "Yes. Every template, spacing control, and PDF export is free with no watermark and no export limit. Downloading the PDF needs a free Google sign-in.",
-  },
-  {
-    q: "Where is my resume saved?",
-    a: "In your browser’s local storage on this device. Your resume is never sent to a server; Google sign-in only unlocks the PDF download. Keep a PDF copy of anything important before clearing browser data.",
-  },
-  {
-    q: "How do I export a PDF?",
-    a: "Click “Download PDF” in the editor and sign in with Google when asked—your selectable, ATS-readable PDF file downloads directly to your device.",
-  },
-  {
-    q: "Will applicant tracking systems parse it?",
-    a: "Yes. Folio outputs selectable text with semantic section headings. For strict legacy ATS portals, choose one of the single-column Simple or Executive templates.",
-  },
-  {
-    q: "Can I switch templates after writing my resume?",
-    a: "Yes. Content and design are stored separately, so switching templates immediately reflows your existing text.",
-  },
-];
+import {
+  FOLIO_CAPABILITIES,
+  FOLIO_FAQ,
+  FOLIO_STEPS,
+} from "@/folio/lib/seo-data";
 
 const HERO_SPECIMEN = sampleWithDesign({
   template: "executive",
@@ -128,7 +54,10 @@ export function LandingPage() {
                 </span>
                 .
               </h1>
-              <p className="mt-7 max-w-[54ch] text-lg leading-relaxed text-ink-muted">
+              <p
+                data-speakable=""
+                className="mt-7 max-w-[54ch] text-lg leading-relaxed text-ink-muted"
+              >
                 Write once or import your existing PDF, control margins, line
                 height, and spacing to the millimeter, and export an
                 ATS-readable PDF directly from your browser.
@@ -244,7 +173,7 @@ export function LandingPage() {
             </div>
 
             <ol className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {STEPS.map((step, index) => (
+              {FOLIO_STEPS.map((step, index) => (
                 <li
                   key={step.code}
                   className="relative flex flex-col justify-between rounded-md border border-line bg-paper/55 p-6 transition-colors duration-200 hover:border-line-strong hover:bg-surface"
@@ -254,7 +183,7 @@ export function LandingPage() {
                       <span className="inline-flex h-7 items-center rounded border border-line-strong bg-surface px-2 font-mono text-xs font-medium text-accent">
                         {step.code}
                       </span>
-                      {index < STEPS.length - 1 ? (
+                      {index < FOLIO_STEPS.length - 1 ? (
                         <StepFlowArrow className="hidden h-4 w-10 text-accent lg:block" />
                       ) : null}
                     </div>
@@ -361,7 +290,7 @@ export function LandingPage() {
             </div>
 
             <dl className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
-              {CAPABILITIES.map((item) => (
+              {FOLIO_CAPABILITIES.map((item) => (
                 <div key={item.label} className="border-t border-line pt-4">
                   <dt className="text-base font-semibold text-ink">
                     {item.label}
@@ -391,10 +320,10 @@ export function LandingPage() {
               </p>
             </div>
             <div className="divide-y divide-line border-y border-line">
-              {FAQ.map((item) => (
-                <details key={item.q} className="group py-5">
+              {FOLIO_FAQ.map((item) => (
+                <details key={item.question} className="group py-5">
                   <summary className="flex list-none items-center justify-between gap-6 text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">
-                    {item.q}
+                    {item.question}
                     <span
                       className="inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-line-strong bg-surface text-ink-muted transition-transform duration-150 group-open:rotate-45"
                       aria-hidden
@@ -402,8 +331,11 @@ export function LandingPage() {
                       <Plus className="size-3.5" />
                     </span>
                   </summary>
-                  <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-ink-muted">
-                    {item.a}
+                  <p
+                    data-speakable=""
+                    className="mt-3 max-w-[65ch] text-sm leading-relaxed text-ink-muted"
+                  >
+                    {item.answer}
                   </p>
                 </details>
               ))}

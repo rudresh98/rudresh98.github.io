@@ -35,6 +35,12 @@ import {
   type Locale,
 } from "./i18n";
 import { messagesFor } from "./messages";
+import {
+  FOLIO_CAPABILITIES,
+  FOLIO_FAQ,
+  FOLIO_STEPS,
+  FOLIO_SUMMARY,
+} from "../folio/lib/seo-data";
 
 // A link-preview image served from public/; previews crop to 1.91:1, so cards are 1200×630.
 export type SocialImage = {
@@ -822,6 +828,112 @@ export function softwareApplicationJsonLd(
   };
 }
 
+export function folioWebAppJsonLd() {
+  const url = canonicalUrl("/resume-builder");
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": `${url}#app`,
+    name: "Folio — Precision Resume Builder",
+    description: pageSeo["/resume-builder"].description,
+    url,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Any (Web Browser)",
+    browserRequirements: "Requires JavaScript and HTML5 localStorage",
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    featureList: FOLIO_CAPABILITIES.map((c) => `${c.label}: ${c.detail}`),
+    author: { "@id": personId },
+    creator: { "@id": personId },
+    isPartOf: { "@id": websiteId },
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["[data-speakable]"],
+    },
+  };
+}
+
+export function folioHowToJsonLd() {
+  const url = canonicalUrl("/resume-builder");
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "@id": `${url}#howto`,
+    name: "How to build an ATS-readable resume with Folio",
+    description: FOLIO_SUMMARY,
+    inLanguage: "en",
+    isPartOf: { "@id": websiteId },
+    step: FOLIO_STEPS.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.title,
+      text: step.body,
+      url: `${url}#how-it-works`,
+    })),
+  };
+}
+
+export function folioTemplatesJsonLd(
+  templates: ReadonlyArray<{
+    id: string;
+    name: string;
+    category: string;
+    layout: string;
+  }>,
+) {
+  const url = canonicalUrl("/resume-builder/templates");
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${url}#collection`,
+    url,
+    name: pageSeo["/resume-builder/templates"].title,
+    description: pageSeo["/resume-builder/templates"].description,
+    inLanguage: "en",
+    isPartOf: { "@id": websiteId },
+    author: { "@id": personId },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: templates.length,
+      itemListElement: templates.map((template, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: `${template.name} (${template.category}) — ${template.layout}`,
+        url: `${canonicalUrl("/resume-builder/editor")}?template=${encodeURIComponent(template.id)}`,
+      })),
+    },
+  };
+}
+
+export function folioEditorJsonLd() {
+  const url = canonicalUrl("/resume-builder/editor");
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": `${url}#editor`,
+    name: "Folio Resume Editor",
+    description: pageSeo["/resume-builder/editor"].description,
+    url,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Any (Web Browser)",
+    inLanguage: "en",
+    isAccessibleForFree: true,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+    author: { "@id": personId },
+    creator: { "@id": personId },
+    isPartOf: { "@id": websiteId },
+  };
+}
+
 function credentialJsonLd(cert: (typeof certifications)[number]) {
   return {
     "@type": "EducationalOccupationalCredential",
@@ -1145,6 +1257,20 @@ export function llmsFullTxt() {
         role.intro,
         ...roleFaqs(role).map((faq) => `Q: ${faq.question}\nA: ${faq.answer}`),
       ),
+    ),
+    "## Full text: Folio resume builder",
+    ...section(
+      `Folio — Precision Resume Builder (${canonicalUrl("/resume-builder")})`,
+      FOLIO_SUMMARY,
+      `Templates gallery: ${canonicalUrl("/resume-builder/templates")}`,
+      `Live editor: ${canonicalUrl("/resume-builder/editor")}`,
+      "Workflow:",
+      ...FOLIO_STEPS.map(
+        (step) => `- ${step.code}. ${step.title}: ${step.body}`,
+      ),
+      "Capabilities:",
+      ...FOLIO_CAPABILITIES.map((cap) => `- ${cap.label}: ${cap.detail}`),
+      ...FOLIO_FAQ.map((faq) => `Q: ${faq.question}\nA: ${faq.answer}`),
     ),
     "## Full text: Snugbox privacy, terms, and support",
     ...snugboxLegalPages.flatMap((page) =>

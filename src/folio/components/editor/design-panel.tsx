@@ -220,7 +220,7 @@ function FontPicker({ font }: { font: FontId }) {
         {FONT_OPTIONS.map((option) => (
           <label
             key={option.id}
-            className="flex h-10 items-center justify-between rounded-md border border-line px-3 text-sm transition-colors duration-150 hover:border-line-strong has-checked:border-ink has-checked:bg-paper has-focus-visible:outline-2 has-focus-visible:outline-accent"
+            className="relative flex h-10 items-center justify-between rounded-md border border-line px-3 text-sm transition-colors duration-150 hover:border-line-strong has-checked:border-ink has-checked:bg-paper has-focus-visible:outline-2 has-focus-visible:outline-accent"
             style={{ fontFamily: option.cssVar }}
           >
             <input
@@ -431,9 +431,10 @@ export function StylePanel({ style }: { style: StyleOptions }) {
 
       <PanelCard title="Contact details">
         <div className="space-y-3.5">
-          <Segmented
+          <OptionGrid
             legend="Display"
             name="contact-display"
+            columns={2}
             value={
               style.contactDisplay ??
               (style.contactIcons ? "icons-text" : "text")
@@ -441,6 +442,7 @@ export function StylePanel({ style }: { style: StyleOptions }) {
             options={[
               { id: "text", label: "Text" },
               { id: "icons-text", label: "Icon + text" },
+              { id: "links-icons", label: "Links as icons" },
               { id: "icons-only", label: "Icons only" },
             ]}
             onChange={(value) =>
