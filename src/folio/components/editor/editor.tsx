@@ -390,7 +390,7 @@ export function Editor() {
                     aria-selected={selected}
                     aria-controls={`panel-${id}`}
                     onClick={() => startTransition(() => setTab(id))}
-                    className={`relative flex flex-1 flex-col items-center justify-center gap-1 rounded-md py-2 text-[0.7rem] font-medium transition-colors duration-150 lg:flex-none lg:py-2.5 ${
+                    className={`rail-tab relative flex flex-1 flex-col items-center justify-center gap-1 rounded-md py-2 text-[0.7rem] font-medium transition-colors duration-150 lg:flex-none lg:py-2.5 ${
                       selected
                         ? "text-paper"
                         : "text-ink-muted hover:bg-paper-deep hover:text-ink"

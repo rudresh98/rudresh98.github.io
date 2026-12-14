@@ -147,16 +147,33 @@ export const Lock = (p: IconProps) => (
 
 export const FileText = (p: IconProps) => (
   <Icon {...p}>
-    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
-    <path d="M14 3v5h5M9 13h6M9 17h6" />
+    <path
+      className="rail-doc-sheet"
+      d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"
+    />
+    <path className="rail-doc-fold" d="M14 3v5h5" />
+    <path className="rail-doc-line-1" d="M9 13h6" />
+    <path className="rail-doc-line-2" d="M9 17h6" />
   </Icon>
 );
 
 export const Sliders = (p: IconProps) => (
   <Icon {...p}>
-    <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
-    <circle cx="16" cy="7" r="2" />
-    <circle cx="10" cy="17" r="2" />
+    <path d="M4 7h16M4 17h16" />
+    <circle
+      className="rail-slider-top"
+      cx="16"
+      cy="7"
+      r="2"
+      fill="var(--color-surface)"
+    />
+    <circle
+      className="rail-slider-bottom"
+      cx="10"
+      cy="17"
+      r="2"
+      fill="var(--color-surface)"
+    />
   </Icon>
 );
 
@@ -176,19 +193,63 @@ export const Rotate = (p: IconProps) => (
 
 export const LayoutGrid = (p: IconProps) => (
   <Icon {...p}>
-    <rect x="3.5" y="3.5" width="7" height="7" rx="1" />
-    <rect x="13.5" y="3.5" width="7" height="7" rx="1" />
-    <rect x="3.5" y="13.5" width="7" height="7" rx="1" />
-    <rect x="13.5" y="13.5" width="7" height="7" rx="1" />
+    <rect className="rail-grid-1" x="3.5" y="3.5" width="7" height="7" rx="1" />
+    <rect
+      className="rail-grid-2"
+      x="13.5"
+      y="3.5"
+      width="7"
+      height="7"
+      rx="1"
+    />
+    <rect
+      className="rail-grid-3"
+      x="3.5"
+      y="13.5"
+      width="7"
+      height="7"
+      rx="1"
+    />
+    <rect
+      className="rail-grid-4"
+      x="13.5"
+      y="13.5"
+      width="7"
+      height="7"
+      rx="1"
+    />
   </Icon>
 );
 
 export const Swatch = (p: IconProps) => (
   <Icon {...p}>
-    <circle cx="12" cy="12" r="8.5" />
-    <circle cx="9.5" cy="10" r="1" fill="currentColor" stroke="none" />
-    <circle cx="14.5" cy="10" r="1" fill="currentColor" stroke="none" />
-    <circle cx="12" cy="14.5" r="1" fill="currentColor" stroke="none" />
+    <g className="rail-swatch-ring">
+      <circle cx="12" cy="12" r="8.5" />
+      <circle
+        className="rail-swatch-dot-1"
+        cx="9.5"
+        cy="10"
+        r="1"
+        fill="currentColor"
+        stroke="none"
+      />
+      <circle
+        className="rail-swatch-dot-2"
+        cx="14.5"
+        cy="10"
+        r="1"
+        fill="currentColor"
+        stroke="none"
+      />
+      <circle
+        className="rail-swatch-dot-3"
+        cx="12"
+        cy="14.5"
+        r="1"
+        fill="currentColor"
+        stroke="none"
+      />
+    </g>
   </Icon>
 );
 

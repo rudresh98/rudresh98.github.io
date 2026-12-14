@@ -510,3 +510,91 @@ html[data-theme-switching]::view-transition-new(root) {
 .pdf-sheet-updating {
   animation: pdf-sheet-update 480ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Left navigation rail icon micro-animations (Content, Templates, Layout, Style). */
+.rail-tab svg * {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.rail-tab[aria-selected="true"] .rail-slider-top,
+.rail-tab[aria-selected="true"] .rail-slider-bottom {
+  fill: var(--color-ink);
+}
+
+.rail-tab:hover .rail-doc-sheet,
+.rail-tab:hover .rail-doc-fold {
+  transform: translateY(-1px);
+}
+
+.rail-tab:hover .rail-doc-line-1 {
+  transform: scaleX(1.12);
+}
+
+.rail-tab:hover .rail-doc-line-2 {
+  transform: scaleX(0.78);
+  transition-delay: 40ms;
+}
+
+.rail-tab:hover .rail-grid-1 {
+  transform: translate(-0.8px, -0.8px) scale(0.92);
+}
+
+.rail-tab:hover .rail-grid-2 {
+  transform: translate(0.8px, -0.8px) scale(0.92);
+  transition-delay: 35ms;
+}
+
+.rail-tab:hover .rail-grid-3 {
+  transform: translate(-0.8px, 0.8px) scale(0.92);
+  transition-delay: 70ms;
+}
+
+.rail-tab:hover .rail-grid-4 {
+  transform: translate(0.8px, 0.8px) scale(0.92);
+  transition-delay: 105ms;
+}
+
+.rail-tab:hover .rail-slider-top {
+  transform: translateX(-4px);
+}
+
+.rail-tab:hover .rail-slider-bottom {
+  transform: translateX(4px);
+  transition-delay: 35ms;
+}
+
+.rail-tab:hover .rail-swatch-ring {
+  transform: rotate(-14deg);
+}
+
+.rail-tab:hover .rail-swatch-dot-1 {
+  transform: scale(1.25);
+}
+
+.rail-tab:hover .rail-swatch-dot-2 {
+  transform: scale(1.25);
+  transition-delay: 45ms;
+}
+
+.rail-tab:hover .rail-swatch-dot-3 {
+  transform: scale(1.25);
+  transition-delay: 90ms;
+}
+
+@keyframes rail-icon-pop {
+  0% {
+    transform: scale(0.86);
+  }
+  55% {
+    transform: scale(1.09);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.rail-tab[aria-selected="true"] svg {
+  animation: rail-icon-pop 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
