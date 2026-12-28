@@ -59,7 +59,7 @@ Forward deployed in practice. Rudresh works inside client teams and carries a sy
   - 15,000+ redemption transactions in six months
   - 40% faster transfer and split transactions
   - 5,000+ students trained over five years
-- 13 projects with case studies in `src/lib/portfolio.ts`, some with live links (for example Pollstar and Genie AI on Google Play). Their architecture diagrams are illustrative, not production screenshots.
+- 13 projects with case studies in `src/lib/portfolio.ts`, some with live links (for example Genie AI on Google Play). Their architecture diagrams are illustrative, not production screenshots.
 - Seven real testimonials in `src/lib/testimonials.ts`. They are never invented, reworded, or extended.
 - Certifications from Anthropic, Databricks Academy, and Microsoft, with verification links, in `src/lib/certifications.ts`.
 - Client countries in `src/lib/client-countries.ts`.

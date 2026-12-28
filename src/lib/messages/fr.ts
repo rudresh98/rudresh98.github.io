@@ -629,7 +629,7 @@ export const fr: Messages = {
       "/projects": {
         title: "Projets et études de cas — GenAI, cloud, web | Rudresh Oza",
         description:
-          "Études de cas de Rudresh Oza : agents d'IA pour Pollstar, jumeau numérique supply chain, plateformes de réservation, apps mobiles, sites Next.js.",
+          "Études de cas de Rudresh Oza : agents d'IA pour la musique, jumeau numérique supply chain, plateformes de réservation, apps mobiles, sites Next.js.",
       },
       "/training": {
         title: "Formation GenAI, full-stack et Databricks | Rudresh Oza",

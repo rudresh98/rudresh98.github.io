@@ -588,7 +588,7 @@ export const zh: Messages = {
       "/projects": {
         title: "项目与案例研究：GenAI、云、Web | Rudresh Oza",
         description:
-          "Rudresh Oza 的案例研究：Pollstar 的 AI 智能体、供应链数字孪生、预订平台、搭载端侧机器学习的移动应用，以及 Next.js 网站。",
+          "Rudresh Oza 的案例研究：面向音乐行业的 AI 智能体、供应链数字孪生、预订平台、搭载端侧机器学习的移动应用，以及 Next.js 网站。",
       },
       "/training": {
         title: "GenAI、全栈与 Databricks 培训 | Rudresh Oza",

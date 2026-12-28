@@ -127,7 +127,7 @@ export const pageSeo = {
   "/projects": {
     title: "Projects & Case Studies — GenAI, Cloud, Web | Rudresh Oza",
     description:
-      "Case studies by Rudresh Oza: AI agents for Pollstar, a supply chain digital twin, booking platforms, mobile apps with on-device ML, and Next.js websites.",
+      "Case studies by Rudresh Oza: music-industry AI agents, a supply chain digital twin, booking platforms, mobile apps with on-device ML, and Next.js websites.",
   },
   "/snugbox": {
     title: "Snugbox — Android Link Saving App | Rudresh Oza",
@@ -215,6 +215,37 @@ export const pageSeo = {
     title: "Remote FDE, GenAI & Full-Stack Developer | Rudresh Oza",
     description:
       "Hire Rudresh Oza remotely from India: Forward Deployed Engineer, GenAI and full-stack developer for US, UK, European and Asia-Pacific teams, with time zones.",
+  },
+  // Region pages: one per market where a project was delivered, each about that project.
+  "/hire-remote-developer-uk": {
+    title: "Freelance GenAI Developer for UK Teams | Rudresh Oza",
+    description:
+      "Freelance GenAI and full-stack developer for UK teams: Rudresh Oza built an AI agent platform and worked on Anchor's booking platform, remotely from India.",
+  },
+  "/hire-remote-developer-europe": {
+    title: "Freelance Developer for Germany & Europe | Rudresh Oza",
+    description:
+      "Freelance FDE and full-stack developer for Germany, Switzerland and Sweden: Rudresh Oza built a supply chain digital twin on AWS, working remotely from India.",
+  },
+  "/hire-remote-developer-china": {
+    title: "Freelance Developer for Teams in China | Rudresh Oza",
+    description:
+      "Freelance full-stack and cloud developer for teams in China: Rudresh Oza built a supply chain digital twin with Next.js, FastAPI and AWS, remotely from India.",
+  },
+  "/hire-remote-developer-australia": {
+    title: "Freelance Mobile App Developer for Australia | Rudresh Oza",
+    description:
+      "Freelance React Native developer for Australian teams: Rudresh Oza built Death Portal, an iOS and Android app on a serverless AWS backend, remotely from India.",
+  },
+  "/hire-remote-developer-new-zealand": {
+    title: "Freelance Web Developer for New Zealand | Rudresh Oza",
+    description:
+      "Freelance full-stack developer for New Zealand teams: Rudresh Oza built the MealBoy ordering platform with Next.js, Node.js and MongoDB, remotely from India.",
+  },
+  "/hire-remote-developer-canada": {
+    title: "Freelance Mobile App Developer for Canada | Rudresh Oza",
+    description:
+      "Freelance mobile and web app developer for Canadian teams: Rudresh Oza built the Tareek dating app in React Native, React and Node.js, remotely from India.",
   },
   "/guides": {
     title: "Guides: FDE, Hiring and React Native | Rudresh Oza",

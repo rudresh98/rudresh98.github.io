@@ -26,6 +26,12 @@ import { Route as GenaiDeveloperRouteImport } from './routes/genai-developer'
 import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as HireFreelanceFullStackDeveloperRouteImport } from './routes/hire-freelance-full-stack-developer'
 import { Route as HireRemoteDeveloperRouteImport } from './routes/hire-remote-developer'
+import { Route as HireRemoteDeveloperAustraliaRouteImport } from './routes/hire-remote-developer-australia'
+import { Route as HireRemoteDeveloperCanadaRouteImport } from './routes/hire-remote-developer-canada'
+import { Route as HireRemoteDeveloperChinaRouteImport } from './routes/hire-remote-developer-china'
+import { Route as HireRemoteDeveloperEuropeRouteImport } from './routes/hire-remote-developer-europe'
+import { Route as HireRemoteDeveloperNewZealandRouteImport } from './routes/hire-remote-developer-new-zealand'
+import { Route as HireRemoteDeveloperUkRouteImport } from './routes/hire-remote-developer-uk'
 import { Route as MobileAppDeveloperRouteImport } from './routes/mobile-app-developer'
 import { Route as MobileAppDeveloperJaipurRouteImport } from './routes/mobile-app-developer-jaipur'
 import { Route as ProjectsRouteImport } from './routes/projects'
@@ -132,6 +138,41 @@ const HireFreelanceFullStackDeveloperRoute =
 const HireRemoteDeveloperRoute = HireRemoteDeveloperRouteImport.update({
   id: '/hire-remote-developer',
   path: '/hire-remote-developer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HireRemoteDeveloperAustraliaRoute =
+  HireRemoteDeveloperAustraliaRouteImport.update({
+    id: '/hire-remote-developer-australia',
+    path: '/hire-remote-developer-australia',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const HireRemoteDeveloperCanadaRoute =
+  HireRemoteDeveloperCanadaRouteImport.update({
+    id: '/hire-remote-developer-canada',
+    path: '/hire-remote-developer-canada',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const HireRemoteDeveloperChinaRoute =
+  HireRemoteDeveloperChinaRouteImport.update({
+    id: '/hire-remote-developer-china',
+    path: '/hire-remote-developer-china',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const HireRemoteDeveloperEuropeRoute =
+  HireRemoteDeveloperEuropeRouteImport.update({
+    id: '/hire-remote-developer-europe',
+    path: '/hire-remote-developer-europe',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const HireRemoteDeveloperNewZealandRoute =
+  HireRemoteDeveloperNewZealandRouteImport.update({
+    id: '/hire-remote-developer-new-zealand',
+    path: '/hire-remote-developer-new-zealand',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const HireRemoteDeveloperUkRoute = HireRemoteDeveloperUkRouteImport.update({
+  id: '/hire-remote-developer-uk',
+  path: '/hire-remote-developer-uk',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MobileAppDeveloperRoute = MobileAppDeveloperRouteImport.update({
@@ -249,6 +290,12 @@ export interface FileRoutesByFullPath {
   '/guides': typeof GuidesRouteWithChildren
   '/hire-freelance-full-stack-developer': typeof HireFreelanceFullStackDeveloperRoute
   '/hire-remote-developer': typeof HireRemoteDeveloperRoute
+  '/hire-remote-developer-australia': typeof HireRemoteDeveloperAustraliaRoute
+  '/hire-remote-developer-canada': typeof HireRemoteDeveloperCanadaRoute
+  '/hire-remote-developer-china': typeof HireRemoteDeveloperChinaRoute
+  '/hire-remote-developer-europe': typeof HireRemoteDeveloperEuropeRoute
+  '/hire-remote-developer-new-zealand': typeof HireRemoteDeveloperNewZealandRoute
+  '/hire-remote-developer-uk': typeof HireRemoteDeveloperUkRoute
   '/mobile-app-developer': typeof MobileAppDeveloperRoute
   '/mobile-app-developer-jaipur': typeof MobileAppDeveloperJaipurRoute
   '/projects': typeof ProjectsRouteWithChildren
@@ -286,6 +333,12 @@ export interface FileRoutesByTo {
   '/genai-developer': typeof GenaiDeveloperRoute
   '/hire-freelance-full-stack-developer': typeof HireFreelanceFullStackDeveloperRoute
   '/hire-remote-developer': typeof HireRemoteDeveloperRoute
+  '/hire-remote-developer-australia': typeof HireRemoteDeveloperAustraliaRoute
+  '/hire-remote-developer-canada': typeof HireRemoteDeveloperCanadaRoute
+  '/hire-remote-developer-china': typeof HireRemoteDeveloperChinaRoute
+  '/hire-remote-developer-europe': typeof HireRemoteDeveloperEuropeRoute
+  '/hire-remote-developer-new-zealand': typeof HireRemoteDeveloperNewZealandRoute
+  '/hire-remote-developer-uk': typeof HireRemoteDeveloperUkRoute
   '/mobile-app-developer': typeof MobileAppDeveloperRoute
   '/mobile-app-developer-jaipur': typeof MobileAppDeveloperJaipurRoute
   '/snugbox': typeof SnugboxRoute
@@ -322,6 +375,12 @@ export interface FileRoutesById {
   '/guides': typeof GuidesRouteWithChildren
   '/hire-freelance-full-stack-developer': typeof HireFreelanceFullStackDeveloperRoute
   '/hire-remote-developer': typeof HireRemoteDeveloperRoute
+  '/hire-remote-developer-australia': typeof HireRemoteDeveloperAustraliaRoute
+  '/hire-remote-developer-canada': typeof HireRemoteDeveloperCanadaRoute
+  '/hire-remote-developer-china': typeof HireRemoteDeveloperChinaRoute
+  '/hire-remote-developer-europe': typeof HireRemoteDeveloperEuropeRoute
+  '/hire-remote-developer-new-zealand': typeof HireRemoteDeveloperNewZealandRoute
+  '/hire-remote-developer-uk': typeof HireRemoteDeveloperUkRoute
   '/mobile-app-developer': typeof MobileAppDeveloperRoute
   '/mobile-app-developer-jaipur': typeof MobileAppDeveloperJaipurRoute
   '/projects': typeof ProjectsRouteWithChildren
@@ -362,6 +421,12 @@ export interface FileRouteTypes {
     | '/guides'
     | '/hire-freelance-full-stack-developer'
     | '/hire-remote-developer'
+    | '/hire-remote-developer-australia'
+    | '/hire-remote-developer-canada'
+    | '/hire-remote-developer-china'
+    | '/hire-remote-developer-europe'
+    | '/hire-remote-developer-new-zealand'
+    | '/hire-remote-developer-uk'
     | '/mobile-app-developer'
     | '/mobile-app-developer-jaipur'
     | '/projects'
@@ -399,6 +464,12 @@ export interface FileRouteTypes {
     | '/genai-developer'
     | '/hire-freelance-full-stack-developer'
     | '/hire-remote-developer'
+    | '/hire-remote-developer-australia'
+    | '/hire-remote-developer-canada'
+    | '/hire-remote-developer-china'
+    | '/hire-remote-developer-europe'
+    | '/hire-remote-developer-new-zealand'
+    | '/hire-remote-developer-uk'
     | '/mobile-app-developer'
     | '/mobile-app-developer-jaipur'
     | '/snugbox'
@@ -434,6 +505,12 @@ export interface FileRouteTypes {
     | '/guides'
     | '/hire-freelance-full-stack-developer'
     | '/hire-remote-developer'
+    | '/hire-remote-developer-australia'
+    | '/hire-remote-developer-canada'
+    | '/hire-remote-developer-china'
+    | '/hire-remote-developer-europe'
+    | '/hire-remote-developer-new-zealand'
+    | '/hire-remote-developer-uk'
     | '/mobile-app-developer'
     | '/mobile-app-developer-jaipur'
     | '/projects'
@@ -473,6 +550,12 @@ export interface RootRouteChildren {
   GuidesRoute: typeof GuidesRouteWithChildren
   HireFreelanceFullStackDeveloperRoute: typeof HireFreelanceFullStackDeveloperRoute
   HireRemoteDeveloperRoute: typeof HireRemoteDeveloperRoute
+  HireRemoteDeveloperAustraliaRoute: typeof HireRemoteDeveloperAustraliaRoute
+  HireRemoteDeveloperCanadaRoute: typeof HireRemoteDeveloperCanadaRoute
+  HireRemoteDeveloperChinaRoute: typeof HireRemoteDeveloperChinaRoute
+  HireRemoteDeveloperEuropeRoute: typeof HireRemoteDeveloperEuropeRoute
+  HireRemoteDeveloperNewZealandRoute: typeof HireRemoteDeveloperNewZealandRoute
+  HireRemoteDeveloperUkRoute: typeof HireRemoteDeveloperUkRoute
   MobileAppDeveloperRoute: typeof MobileAppDeveloperRoute
   MobileAppDeveloperJaipurRoute: typeof MobileAppDeveloperJaipurRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
@@ -604,6 +687,48 @@ declare module '@tanstack/react-router' {
       path: '/hire-remote-developer'
       fullPath: '/hire-remote-developer'
       preLoaderRoute: typeof HireRemoteDeveloperRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hire-remote-developer-australia': {
+      id: '/hire-remote-developer-australia'
+      path: '/hire-remote-developer-australia'
+      fullPath: '/hire-remote-developer-australia'
+      preLoaderRoute: typeof HireRemoteDeveloperAustraliaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hire-remote-developer-canada': {
+      id: '/hire-remote-developer-canada'
+      path: '/hire-remote-developer-canada'
+      fullPath: '/hire-remote-developer-canada'
+      preLoaderRoute: typeof HireRemoteDeveloperCanadaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hire-remote-developer-china': {
+      id: '/hire-remote-developer-china'
+      path: '/hire-remote-developer-china'
+      fullPath: '/hire-remote-developer-china'
+      preLoaderRoute: typeof HireRemoteDeveloperChinaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hire-remote-developer-europe': {
+      id: '/hire-remote-developer-europe'
+      path: '/hire-remote-developer-europe'
+      fullPath: '/hire-remote-developer-europe'
+      preLoaderRoute: typeof HireRemoteDeveloperEuropeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hire-remote-developer-new-zealand': {
+      id: '/hire-remote-developer-new-zealand'
+      path: '/hire-remote-developer-new-zealand'
+      fullPath: '/hire-remote-developer-new-zealand'
+      preLoaderRoute: typeof HireRemoteDeveloperNewZealandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hire-remote-developer-uk': {
+      id: '/hire-remote-developer-uk'
+      path: '/hire-remote-developer-uk'
+      fullPath: '/hire-remote-developer-uk'
+      preLoaderRoute: typeof HireRemoteDeveloperUkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mobile-app-developer': {
@@ -817,6 +942,12 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesRoute: GuidesRouteWithChildren,
   HireFreelanceFullStackDeveloperRoute: HireFreelanceFullStackDeveloperRoute,
   HireRemoteDeveloperRoute: HireRemoteDeveloperRoute,
+  HireRemoteDeveloperAustraliaRoute: HireRemoteDeveloperAustraliaRoute,
+  HireRemoteDeveloperCanadaRoute: HireRemoteDeveloperCanadaRoute,
+  HireRemoteDeveloperChinaRoute: HireRemoteDeveloperChinaRoute,
+  HireRemoteDeveloperEuropeRoute: HireRemoteDeveloperEuropeRoute,
+  HireRemoteDeveloperNewZealandRoute: HireRemoteDeveloperNewZealandRoute,
+  HireRemoteDeveloperUkRoute: HireRemoteDeveloperUkRoute,
   MobileAppDeveloperRoute: MobileAppDeveloperRoute,
   MobileAppDeveloperJaipurRoute: MobileAppDeveloperJaipurRoute,
   ProjectsRoute: ProjectsRouteWithChildren,

@@ -625,7 +625,7 @@ export const en = {
       "/projects": {
         title: "Projects & Case Studies — GenAI, Cloud, Web | Rudresh Oza",
         description:
-          "Case studies by Rudresh Oza: AI agents for Pollstar, a supply chain digital twin, booking platforms, mobile apps with on-device ML, and Next.js websites.",
+          "Case studies by Rudresh Oza: music-industry AI agents, a supply chain digital twin, booking platforms, mobile apps with on-device ML, and Next.js websites.",
       },
       "/training": {
         title: "GenAI, Full Stack & Databricks Training | Rudresh Oza",

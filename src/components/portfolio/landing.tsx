@@ -2,7 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
+  isRegionPage,
   landingAreas,
+  landingClientWork,
   landingCoursePath,
   landingPages,
   landingProjects,
@@ -23,6 +25,22 @@ import { useI18n } from "./i18n";
 // the copy is English, so translated chrome around it marks the content lang="en".
 export function LandingPageView({ page }: { page: LandingPage }) {
   const { t, contentLang } = useI18n();
+  const clientWork = landingClientWork(page);
+  // A region page leads with its own delivered projects, so the list further down shows only the others.
+  const otherProjects = landingProjects(page).filter(
+    (project) => !clientWork.some((item) => item.project.id === project.id),
+  );
+  // The footer lists the place and engagement pages; region pages are reached from the remote-hiring page,
+  // and link to it, to each other, and to the freelance page.
+  const related = landingPages.filter(
+    (other) =>
+      other.id !== page.id &&
+      (isRegionPage(page)
+        ? isRegionPage(other) ||
+          other.id === "remote" ||
+          other.id === "freelance"
+        : page.id === "remote" || !isRegionPage(other)),
+  );
   return (
     <Page>
       <div lang={contentLang}>
@@ -65,6 +83,55 @@ export function LandingPageView({ page }: { page: LandingPage }) {
             </p>
           </Reveal>
         </section>
+        {clientWork.length > 0 && (
+          <section
+            className="section"
+            aria-labelledby="landing-client-work-heading"
+          >
+            <Reveal>
+              <h2 id="landing-client-work-heading" className="section-heading">
+                {page.clientWork!.heading}
+              </h2>
+            </Reveal>
+            <div className="mt-8 grid gap-10 lg:grid-cols-2">
+              {clientWork.map(({ project, for: madeFor }) => (
+                <article
+                  key={project.id}
+                  className="border-t border-border pt-5"
+                >
+                  <h3 className="text-lg font-bold">
+                    <Link
+                      to="/projects/$projectId"
+                      params={{ projectId: project.id }}
+                    >
+                      {project.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {project.client ? `${project.client} · ` : ""}
+                    {madeFor}
+                  </p>
+                  <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                    {project.description}
+                  </p>
+                  <ul className="mt-4 grid list-disc gap-2 pl-5 text-sm leading-7 text-muted-foreground">
+                    {project.contributions.slice(0, 4).map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 text-sm leading-7">
+                    <strong>Outcome:</strong> {project.outcome}
+                  </p>
+                  <div className="project-tags mt-4">
+                    {project.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
         <section className="section" aria-labelledby="landing-place-heading">
           <Reveal>
             <h2 id="landing-place-heading" className="section-heading">
@@ -153,7 +220,11 @@ export function LandingPageView({ page }: { page: LandingPage }) {
                             rowSpan={row.zones.length}
                             className="py-3 pr-4 font-bold"
                           >
-                            {row.market}
+                            {row.path ? (
+                              <Link to={row.path}>{row.market}</Link>
+                            ) : (
+                              row.market
+                            )}
                           </th>
                         )}
                         <td className="py-3 pr-4 text-muted-foreground">
@@ -182,11 +253,13 @@ export function LandingPageView({ page }: { page: LandingPage }) {
         <section className="section" aria-labelledby="landing-work-heading">
           <Reveal>
             <h2 id="landing-work-heading" className="section-heading">
-              Work to look at
+              {clientWork.length > 0
+                ? "More work to look at"
+                : "Work to look at"}
             </h2>
           </Reveal>
           <ul className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {landingProjects(page).map((project) => (
+            {otherProjects.map((project) => (
               <li key={project.id} className="border-t border-border pt-5">
                 <h3 className="text-base font-bold">
                   <Link
@@ -299,13 +372,11 @@ export function LandingPageView({ page }: { page: LandingPage }) {
           className="flex flex-wrap gap-x-6 gap-y-2 border-t border-border pb-16 pt-6 text-sm"
         >
           <span className="text-muted-foreground">Also:</span>
-          {landingPages
-            .filter((other) => other.id !== page.id)
-            .map((other) => (
-              <Link key={other.id} to={other.path}>
-                {other.label}
-              </Link>
-            ))}
+          {related.map((other) => (
+            <Link key={other.id} to={other.path}>
+              {other.label}
+            </Link>
+          ))}
           {/* The hire page for this page's occupation, so each place page points at the one page for the role. */}
           {roles
             .filter((role) => role.title === page.occupation)

@@ -69,10 +69,10 @@ describe("Portfolio interactions", () => {
     }
   });
   it("links client work to its confirmed public pages", () => {
-    expect(getProject("music-ai")).toMatchObject({
-      client: "Pollstar",
-      links: [{ url: "https://pollstar.com/" }],
-    });
+    // The AI Agent Platform names no client and links no site, at Rudresh's request.
+    expect(getProject("music-ai")?.client).toBeUndefined();
+    expect(getProject("music-ai")?.links).toBeUndefined();
+    expect(JSON.stringify(getProject("music-ai"))).not.toMatch(/pollstar/i);
     expect(getProject("plant-health")?.links?.[0]?.url).toBe(
       "https://play.google.com/store/apps/details?id=com.hydrofarmtech.Genie_AI",
     );

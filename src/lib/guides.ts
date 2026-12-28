@@ -76,7 +76,7 @@ export const guides: Guide[] = [
       {
         heading: "An example from Rudresh Oza's work",
         paragraphs: [
-          "For Pollstar, a live-entertainment publication, Rudresh built tool-connected AI agents with LangChain and LangGraph on FastAPI, with memory, checkpointing, multi-step execution, and structured outputs. He traced them with LangSmith and monitored prompts and cost with Langfuse. Other case studies cover a supply-chain digital twin and a booking platform used by 200,000+ clients.",
+          "For a live-entertainment publication, Rudresh built tool-connected AI agents with LangChain and LangGraph on FastAPI, with memory, checkpointing, multi-step execution, and structured outputs. He traced them with LangSmith and monitored prompts and cost with Langfuse. Other case studies cover a supply-chain digital twin and a booking platform used by 200,000+ clients.",
         ],
       },
       {

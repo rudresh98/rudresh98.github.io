@@ -614,7 +614,7 @@ export const sv: Messages = {
       "/projects": {
         title: "Projekt och fallstudier — GenAI, moln, webb | Rudresh Oza",
         description:
-          "Fallstudier av Rudresh Oza: AI-agenter för Pollstar, digital tvilling för leveranskedjor, bokningsplattformar, mobilappar med ML på enheten, Next.js-sajter.",
+          "Fallstudier av Rudresh Oza: AI-agenter för musik, digital tvilling för leveranskedjor, bokningsplattformar, mobilappar med ML på enheten, Next.js-sajter.",
       },
       "/training": {
         title: "Utbildning i GenAI, fullstack och Databricks | Rudresh Oza",

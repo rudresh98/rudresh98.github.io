@@ -625,7 +625,7 @@ export const ms: Messages = {
       "/projects": {
         title: "Projek & Kajian Kes — GenAI, Awan, Web | Rudresh Oza",
         description:
-          "Kajian kes Rudresh Oza: ejen AI untuk Pollstar, kembar digital rantaian bekalan, platform tempahan, apl mudah alih dengan ML pada peranti dan laman Next.js.",
+          "Kajian kes Rudresh Oza: ejen AI untuk muzik, kembar digital rantaian bekalan, platform tempahan, apl mudah alih dengan ML pada peranti dan laman Next.js.",
       },
       "/training": {
         title: "Latihan GenAI, Full Stack & Databricks | Rudresh Oza",

@@ -102,8 +102,6 @@ export const projects: Project[] = [
     tier: "flagship",
     title: "AI Agent Platform",
     category: "GenAI",
-    client: "Pollstar",
-    links: [{ label: "Visit pollstar.com", url: "https://pollstar.com/" }],
     tags: [
       "LangGraph",
       "Azure",
@@ -116,7 +114,7 @@ export const projects: Project[] = [
     description:
       "Intelligent, tool-connected agents for the music industry. Built for multi-step execution and production observability.",
     context:
-      "Pollstar, a live-entertainment industry publication, connecting language models with internal and external music APIs through a web app and agent.",
+      "A live-entertainment industry publication, connecting language models with internal and external music APIs through a web app and agent.",
     contributions: [
       "Built the web interface with React, Tailwind CSS, and shadcn.",
       "Developed backend APIs and agent workflows using LangChain and LangGraph.",

@@ -614,7 +614,7 @@ export const hi: Messages = {
       "/projects": {
         title: "प्रोजेक्ट और केस स्टडी — GenAI, क्लाउड, वेब | Rudresh Oza",
         description:
-          "Rudresh Oza की केस स्टडी: Pollstar के AI एजेंट, सप्लाई चेन डिजिटल ट्विन, बुकिंग प्लेटफ़ॉर्म, ऑन-डिवाइस ML वाले मोबाइल ऐप और Next.js वेबसाइट।",
+          "Rudresh Oza की केस स्टडी: म्यूज़िक इंडस्ट्री के AI एजेंट, सप्लाई चेन डिजिटल ट्विन, बुकिंग प्लेटफ़ॉर्म, ऑन-डिवाइस ML वाले मोबाइल ऐप और Next.js वेबसाइट।",
       },
       "/training": {
         title: "GenAI, फुल-स्टैक और Databricks प्रशिक्षण | Rudresh Oza",

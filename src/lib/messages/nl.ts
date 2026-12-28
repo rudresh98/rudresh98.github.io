@@ -619,7 +619,7 @@ export const nl: Messages = {
       "/projects": {
         title: "Projecten en casestudy’s — GenAI, cloud, web | Rudresh Oza",
         description:
-          "Casestudy’s van Rudresh Oza: AI-agents voor Pollstar, een supply chain digital twin, boekingsplatforms, mobiele apps met on-device ML en Next.js-sites.",
+          "Casestudy’s van Rudresh Oza: AI-agents voor de muzieksector, een supply chain digital twin, boekingsplatforms, mobiele apps met on-device ML en Next.js-sites.",
       },
       "/training": {
         title: "GenAI-, full-stack- en Databricks-training | Rudresh Oza",

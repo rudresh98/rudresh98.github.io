@@ -18,7 +18,11 @@ export type LandingId =
   | "freelance"
   | "mobile"
   | "mobile-jaipur"
-  | "remote";
+  | "remote"
+  | RegionId;
+// Markets with a page of their own: each has at least one project delivered for a client there.
+export type RegionId =
+  "uk" | "europe" | "china" | "australia" | "new-zealand" | "canada";
 export type LandingPath =
   | "/freelance-developer-jaipur"
   | "/full-stack-developer-rajasthan"
@@ -26,7 +30,8 @@ export type LandingPath =
   | "/hire-freelance-full-stack-developer"
   | "/mobile-app-developer"
   | "/mobile-app-developer-jaipur"
-  | "/hire-remote-developer";
+  | "/hire-remote-developer"
+  | `/hire-remote-developer-${RegionId}`;
 // A market on the remote-hiring page: where India Standard Time sits against its time zones ("5 hours 30 minutes
 // ahead"), and whether client work has been delivered there.
 export type TimeZoneRow = {
@@ -34,6 +39,8 @@ export type TimeZoneRow = {
   market: string;
   zones: { name: string; standard: string; daylight?: string }[];
   clientWork: string;
+  // The market's own page, when a project was delivered for a client there.
+  path?: LandingPath;
 };
 export type LandingPage = {
   id: LandingId;
@@ -59,6 +66,9 @@ export type LandingPage = {
   placeParagraphs: string[];
   // The remote-hiring page's table of markets, shown under the place paragraphs.
   timeZones?: TimeZoneRow[];
+  // A region page's own substance: the projects delivered for clients in that market, each with the line that
+  // says who it was for. Only region pages have it, and no two region pages show the same set.
+  clientWork?: { heading: string; items: { projectId: string; for: string }[] };
   faqs: Faq[];
   keywords: string[];
   // Languages the site's translated pages are published in that readers in this market use, linked from the page.
@@ -93,13 +103,17 @@ const contactFaq: Faq = {
 // developer UK", "forward deployed engineer Singapore"). Each row states the real time difference from India and
 // claims client work only where the client-geography data holds it; elsewhere it says so plainly.
 type Market = {
-  // Anchor on the remote-hiring page (#uk), which the retired per-country URLs redirect to.
+  // Anchor on the remote-hiring page (#usa), which a retired per-country URL redirects to, and the suffix
+  // of the market's own page when it has one.
   id: string;
   // Name as it reads mid-sentence ("the United Kingdom").
   name: string;
   countries: string[];
   // Client-country codes from the client-geography data; empty when there has been no client work there yet.
   clientCodes: string[];
+  // Case studies delivered for clients in this market, as Rudresh confirmed them. A market with work here
+  // gets its own region page; a market without it stays a row on the remote-hiring page.
+  work?: string[];
   // Time zones as minutes from UTC, with the daylight-saving offset where the zone has one.
   zones: { name: string; standard: number; daylight?: number }[];
   languages?: Locale[];
@@ -137,16 +151,37 @@ const markets: Market[] = [
     keywords: ["USA", "United States", "US", "America", "remote developer USA"],
   },
   {
+    // Not in the client-geography data: the claim rests on the Tareek case study, built for the Canadian market.
+    id: "canada",
+    name: "Canada",
+    countries: ["Canada"],
+    clientCodes: [],
+    work: ["tareek"],
+    zones: [
+      { name: "Eastern Time (Toronto)", standard: -300, daylight: -240 },
+      { name: "Pacific Time (Vancouver)", standard: -480, daylight: -420 },
+    ],
+    keywords: [
+      "Canada",
+      "Toronto",
+      "Vancouver",
+      "freelance developer Canada",
+      "remote developer Canada",
+    ],
+  },
+  {
     id: "uk",
     name: "the United Kingdom",
     countries: ["United Kingdom"],
     clientCodes: ["UK"],
+    work: ["music-ai", "anchor"],
     zones: [{ name: "UK time", standard: 0, daylight: 60 }],
     keywords: [
       "UK",
       "United Kingdom",
       "London",
       "Britain",
+      "freelance developer UK",
       "remote developer UK",
     ],
   },
@@ -163,6 +198,7 @@ const markets: Market[] = [
       "Italy",
     ],
     clientCodes: ["DE", "CH", "SE"],
+    work: ["supply-chain", "mealboy"],
     zones: [{ name: "Central European Time", standard: 60, daylight: 120 }],
     languages: ["de", "fr", "es", "it", "nl", "sv"],
     keywords: [
@@ -172,6 +208,8 @@ const markets: Market[] = [
       "Switzerland",
       "Sweden",
       "Netherlands",
+      "freelance developer Germany",
+      "freelance developer Europe",
       "remote developer Europe",
     ],
   },
@@ -180,9 +218,10 @@ const markets: Market[] = [
     name: "China",
     countries: ["China"],
     clientCodes: ["CN"],
+    work: ["supply-chain"],
     zones: [{ name: "China Standard Time", standard: 480 }],
     languages: ["zh"],
-    keywords: ["China", "remote developer China"],
+    keywords: ["China", "freelance developer China", "remote developer China"],
   },
   {
     id: "singapore",
@@ -216,6 +255,7 @@ const markets: Market[] = [
     name: "Australia",
     countries: ["Australia"],
     clientCodes: ["AU"],
+    work: ["death-portal"],
     zones: [
       {
         name: "Australian Eastern Time (Sydney)",
@@ -227,6 +267,7 @@ const markets: Market[] = [
       "Australia",
       "Sydney",
       "Melbourne",
+      "freelance developer Australia",
       "remote developer Australia",
     ],
   },
@@ -235,20 +276,32 @@ const markets: Market[] = [
     name: "New Zealand",
     countries: ["New Zealand"],
     clientCodes: ["NZ"],
+    work: ["mealboy"],
     zones: [{ name: "New Zealand Time", standard: 720, daylight: 780 }],
     keywords: [
       "New Zealand",
       "NZ",
       "Auckland",
       "Wellington",
+      "freelance developer New Zealand",
       "remote developer New Zealand",
     ],
   },
 ];
 
-// One row per market for the remote-hiring page's table.
-const timeZoneRows: TimeZoneRow[] = markets.map((market) => {
-  const clients = clientNames(market.clientCodes);
+// Countries in a market where client work was delivered: from the client-geography data, or, for a market that
+// data does not hold, the market itself when a case study was delivered there.
+const marketClients = (market: Market) =>
+  market.clientCodes.length
+    ? clientNames(market.clientCodes)
+    : market.work?.length
+      ? market.countries
+      : [];
+const regionPath = (market: Market) =>
+  `/hire-remote-developer-${market.id}` as LandingPath;
+// One row for a market in the time-zone table; on the remote-hiring page a market with its own page links to it.
+const timeZoneRow = (market: Market, linked: boolean): TimeZoneRow => {
+  const clients = marketClients(market);
   return {
     id: market.id,
     market: market.name.replace(/^the /, ""),
@@ -260,12 +313,14 @@ const timeZoneRows: TimeZoneRow[] = markets.map((market) => {
         : { daylight: gapFrom(zone.daylight) }),
     })),
     clientWork: clients.length ? `Yes: ${list(clients)}` : "Not yet",
+    ...(linked && market.work?.length ? { path: regionPath(market) } : {}),
   };
-});
-const marketsWithClients = markets.filter((m) => m.clientCodes.length);
-const marketsWithoutClients = markets.filter((m) => !m.clientCodes.length);
+};
+const timeZoneRows = markets.map((market) => timeZoneRow(market, true));
+const marketsWithClients = markets.filter((m) => marketClients(m).length);
+const marketsWithoutClients = markets.filter((m) => !marketClients(m).length);
 const clientCountryNames = marketsWithClients
-  .flatMap((market) => clientNames(market.clientCodes))
+  .flatMap(marketClients)
   .map(withArticle);
 // "10 hours 30 minutes ahead of US Eastern Time": the standard-time gap for one zone.
 const gapSentence = (zone: Market["zones"][number]) =>
@@ -280,6 +335,311 @@ const zoneGaps = (ids: string[]) =>
 const stateCities = ["Ahmedabad", "Bangalore", "Indore"].filter((city) =>
   indianCities.includes(city),
 );
+
+// "14:30", or "03:30 the next day": a clock time given as minutes from midnight, which may run past it.
+const clock = (minutes: number) => {
+  const day = Math.floor(minutes / 1440);
+  const inDay = ((minutes % 1440) + 1440) % 1440;
+  const time = `${String(Math.floor(inDay / 60)).padStart(2, "0")}:${String(inDay % 60).padStart(2, "0")}`;
+  return `${time}${day > 0 ? " the next day" : day < 0 ? " the previous day" : ""}`;
+};
+// A 09:00 to 17:00 day at a UTC offset, read on an Indian clock. Arithmetic only: it says nothing about hours kept.
+const indianHours = (offset: number) =>
+  `${clock(540 + istOffset - offset)} to ${clock(1020 + istOffset - offset)}`;
+const workingDay = (zone: Market["zones"][number]) =>
+  `A 09:00 to 17:00 day on ${zone.name} is ${indianHours(zone.standard)} in India${
+    zone.daylight === undefined
+      ? ""
+      : `, or ${indianHours(zone.daylight)} during daylight saving time`
+  }.`;
+
+// Who each region project was for, as Rudresh confirmed it. The line sits beside the project on a region page.
+const projectFor: Record<string, string> = {
+  "music-ai": "For a client in the United Kingdom",
+  anchor: "For a client in the United Kingdom",
+  "supply-chain": "For clients in Europe and China",
+  mealboy: "For a client based in Switzerland and New Zealand",
+  "death-portal": "For a client in Australia",
+  tareek: "For the Canadian market",
+};
+
+// The hand-written part of a region page. Each page is about the work delivered for that market, so its
+// title, answer, and questions differ in substance, not only in the place name; the builder below adds the
+// market's time difference, languages, and contact question.
+type RegionCopy = {
+  id: RegionId;
+  // "UK teams": who the page is for, as it reads after "for" and "with".
+  teams: string;
+  label: string;
+  eyebrow: string;
+  title: string;
+  answerHeading: string;
+  // Sentences before the time difference, which the builder appends.
+  answer: string;
+  intro: string;
+  occupation: string;
+  workHeading: string;
+  // Related case studies shown after the region's own.
+  moreProjectIds: string[];
+  areaIds: string[];
+  skillIds?: string[];
+  faqs: Faq[];
+};
+const regionPage = (copy: RegionCopy): LandingPage => {
+  const market = markets.find((entry) => entry.id === copy.id)!;
+  const work = market.work!;
+  const gaps = market.zones.map(
+    (zone) => `India Standard Time is ${gapSentence(zone)}`,
+  );
+  return {
+    id: copy.id,
+    path: regionPath(market),
+    label: copy.label,
+    eyebrow: copy.eyebrow,
+    title: copy.title,
+    answerHeading: copy.answerHeading,
+    answer: `${copy.answer} ${gaps[0]}.`,
+    intro: copy.intro,
+    occupation: copy.occupation,
+    places: market.countries.map((name) => ({ type: "Country", name })),
+    projectIds: [...work, ...copy.moreProjectIds],
+    areaIds: copy.areaIds,
+    ...(copy.skillIds ? { skillIds: copy.skillIds } : {}),
+    clientWork: {
+      heading: copy.workHeading,
+      items: work.map((projectId) => ({
+        projectId,
+        for: projectFor[projectId]!,
+      })),
+    },
+    placeHeading: `Working with ${copy.teams} from India`,
+    placeParagraphs: [
+      `Rudresh works from ${profile.location} on ${profile.timezone}. ${gaps.join(". ")}.`,
+      `${market.zones.map(workingDay).join(" ")} Meeting times and working-hour overlap are agreed per project.`,
+      "The work runs remotely, from the first conversation to production.",
+    ],
+    timeZones: [timeZoneRow(market, false)],
+    faqs: [
+      ...copy.faqs,
+      {
+        question: `What is the time difference between India and ${market.name}?`,
+        answer: `${gaps.join(". ")}. ${market.zones.map(workingDay).join(" ")}`,
+      },
+      contactFaq,
+    ],
+    keywords: market.keywords,
+    ...(market.languages ? { languages: market.languages } : {}),
+  };
+};
+const regionPages: LandingPage[] = (
+  [
+    {
+      id: "uk",
+      teams: "UK teams",
+      label: "Freelance developer for UK teams",
+      eyebrow: "Freelance developer for the United Kingdom",
+      title: "Freelance GenAI & Full-Stack Developer for UK Teams",
+      answerHeading: "Can a UK team hire Rudresh Oza as a freelance developer?",
+      answer: `Yes. Rudresh Oza is a freelance GenAI and full-stack developer with ${years} years of experience who works remotely from ${profile.location} with UK teams. For UK clients he built the AI Agent Platform for a live-entertainment industry publication and worked on Anchor's booking and redemption platform.`,
+      intro:
+        "Two of the case studies on this site were delivered for clients in the United Kingdom: LangGraph agents for a live-entertainment industry publication, and booking and gift card redemption for a reservations platform. Both are summarised below, and contact details are at the bottom of this page.",
+      occupation: "GenAI Developer",
+      workHeading: "Delivered for clients in the United Kingdom",
+      moreProjectIds: ["supply-chain", "fundflick"],
+      areaIds: ["genai", "full-stack"],
+      faqs: [
+        {
+          question: "Which projects has Rudresh delivered for UK clients?",
+          answer:
+            "Two. The AI Agent Platform for a live-entertainment industry publication, with tool-connected LangGraph agents on Azure. And Anchor's booking and redemption platform, where he built gift card and passes redemption, Manage My Booking, and transfer and split.",
+        },
+        {
+          question:
+            "Can a UK company hire a GenAI developer in India for agent work?",
+          answer:
+            "Yes. On the AI Agent Platform he developed backend APIs and agent workflows with LangChain and LangGraph, integrated Azure AI Foundry models and Azure Cosmos DB, and used LangSmith and Langfuse for tracing, evaluation, prompt monitoring, and cost tracking.",
+        },
+        {
+          question: "Does he also build the product around the agent?",
+          answer:
+            "Yes. The AI Agent Platform's web interface is built with React, Tailwind CSS, and shadcn. On Anchor he worked on the customer booking journeys in React and the Node.js services behind them, including Algolia city search, AWS SQS messaging, and DynamoDB queries.",
+        },
+      ],
+    },
+    {
+      id: "europe",
+      teams: "European teams",
+      label: "Freelance developer for Germany & Europe",
+      eyebrow: "Freelance developer for Europe",
+      title:
+        "Freelance FDE & Full-Stack Developer for Teams in Germany and Europe",
+      answerHeading:
+        "Can a team in Germany or elsewhere in Europe hire Rudresh Oza as a freelance developer?",
+      answer: `Yes. Rudresh Oza is a freelance Forward Deployed Engineer and full-stack developer with ${years} years of experience who works remotely from ${profile.location} with European teams. Client work has included Germany, Switzerland and Sweden: the Supply Chain Digital Twin and the MealBoy ordering platform were both delivered for clients in Europe.`,
+      intro:
+        "The European work on this site is a supply chain digital twin with an AI route-recommendation agent on AWS, and an online ordering platform for delivery, pickup, and catering. Both are summarised below, and the site's main pages are linked in German, French, Spanish, Italian, Dutch, and Swedish further down.",
+      occupation: "Forward Deployed Engineer",
+      workHeading: "Delivered for clients in Europe",
+      moreProjectIds: ["music-ai", "anchor"],
+      areaIds: ["full-stack", "cloud", "genai"],
+      faqs: [
+        {
+          question:
+            "Which projects has Rudresh delivered for European clients?",
+          answer:
+            "The Supply Chain Digital Twin: a Next.js front end, a FastAPI backend on Amazon ECS, an AI route-recommendation agent, and an asynchronous simulation engine on AWS Lambda. And the MealBoy ordering platform, for a client based in Switzerland: a Next.js web app with a Node.js and MongoDB backend.",
+        },
+        {
+          question: "Can a company in Germany hire Rudresh Oza remotely?",
+          answer: `Yes. Germany is one of the countries where he has delivered client work, along with Switzerland and Sweden. He works from ${profile.location} on ${profile.timezone}, and the home, about, contact, projects, and hire pages of this site are published in German, translated with AI assistance.`,
+        },
+        {
+          question:
+            "What does the Supply Chain Digital Twin run on in the cloud?",
+          answer:
+            "AWS. The FastAPI service and the Next.js frontend run on Amazon ECS, simulations run on AWS Lambda workers fed by Amazon SQS, data sits in Supabase PostgreSQL and Amazon S3, and access uses RBAC, JWT authentication, and Azure AD SSO.",
+        },
+      ],
+    },
+    {
+      id: "china",
+      teams: "teams in China",
+      label: "Freelance developer for teams in China",
+      eyebrow: "Freelance developer for China",
+      title: "Freelance Full-Stack & Cloud Developer for Teams in China",
+      answerHeading:
+        "Can a team in China hire Rudresh Oza as a freelance developer?",
+      answer: `Yes. Rudresh Oza is a freelance full-stack and cloud developer with ${years} years of experience who works remotely from ${profile.location} with teams in China. The Supply Chain Digital Twin, with AI-assisted route recommendations and what-if simulations on AWS, was delivered for clients in China and Europe.`,
+      intro:
+        "The work delivered for China on this site is a supply chain digital twin: route recommendations and asynchronous what-if simulations, built as a Next.js front end and a FastAPI backend on AWS. It is summarised below, and the site's main pages are also published in Chinese.",
+      occupation: "Full-Stack Developer",
+      workHeading: "Delivered for a client in China",
+      moreProjectIds: ["fundflick", "izo-sdwan"],
+      areaIds: ["cloud", "full-stack"],
+      faqs: [
+        {
+          question: "What has Rudresh built for a client in China?",
+          answer:
+            "The Supply Chain Digital Twin, delivered for clients in China and Europe. It evaluates supply chain routes, network scenarios, and operational KPIs, with cost models for freight, expedite penalties, SLA violations, and capacity utilization.",
+        },
+        {
+          question: "Which cloud does the supply chain platform run on?",
+          answer:
+            "AWS. The FastAPI backend and the Next.js frontend are deployed on Amazon ECS, simulations run on AWS Lambda workers fed by Amazon SQS, documents are stored in Amazon S3, and CloudWatch logs and metrics monitor the service.",
+        },
+        {
+          question: "Is this site available in Chinese?",
+          answer:
+            "Yes. The home, about, contact, projects, and hire pages are published in Chinese, translated with AI assistance. Case studies stay in English.",
+        },
+      ],
+    },
+    {
+      id: "australia",
+      teams: "Australian teams",
+      label: "Freelance developer for Australian teams",
+      eyebrow: "Freelance developer for Australia",
+      title: "Freelance React Native App Developer for Australian Teams",
+      answerHeading:
+        "Can an Australian team hire Rudresh Oza as a freelance developer?",
+      answer: `Yes. Rudresh Oza is a freelance mobile app and full-stack developer with ${years} years of experience who works remotely from ${profile.location} with Australian teams. For a client in Australia he built Death Portal, an iOS and Android app in React Native on a serverless AWS backend.`,
+      intro:
+        "The Australian work on this site is Death Portal, a mobile app that helps families manage after-death administration, built from one React Native codebase with Node.js GraphQL APIs on AWS Lambda. It is summarised below, and contact details are at the bottom of this page.",
+      occupation: "Mobile App Developer",
+      workHeading: "Delivered for a client in Australia",
+      moreProjectIds: ["plant-health", "tareek", "fundflick"],
+      areaIds: [],
+      skillIds: ["react-native", "node", "graphql", "lambda", "mongodb", "s3"],
+      faqs: [
+        {
+          question: "What has Rudresh built for an Australian client?",
+          answer:
+            "Death Portal, a cross-platform mobile app that guides families through the administration that follows a death. He built the iOS and Android app from a single React Native codebase and the Node.js GraphQL APIs behind it.",
+        },
+        {
+          question: "What does the Death Portal backend run on?",
+          answer:
+            "AWS. The GraphQL APIs run on AWS Lambda with MongoDB persistence, family documents are stored in Amazon S3, the infrastructure is defined with AWS CloudFormation, and the platform is monitored with Amazon CloudWatch and Datadog.",
+        },
+        {
+          question: "Can he build one app for both iOS and Android?",
+          answer:
+            "Yes. Death Portal runs on iOS and Android from one React Native codebase, and so does the Tareek dating app.",
+        },
+      ],
+    },
+    {
+      id: "new-zealand",
+      teams: "New Zealand teams",
+      label: "Freelance developer for New Zealand teams",
+      eyebrow: "Freelance developer for New Zealand",
+      title: "Freelance Full-Stack Web Developer for New Zealand Teams",
+      answerHeading:
+        "Can a New Zealand team hire Rudresh Oza as a freelance developer?",
+      answer: `Yes. Rudresh Oza is a freelance full-stack developer with ${years} years of experience who works remotely from ${profile.location} with New Zealand teams. For a client based in New Zealand and Switzerland he built the MealBoy ordering platform with Next.js, Node.js, and MongoDB.`,
+      intro:
+        "The New Zealand work on this site is the MealBoy ordering platform: online ordering for delivery, pickup, and catering, with customer accounts and saved addresses. It is summarised below, and contact details are at the bottom of this page.",
+      occupation: "Full-Stack Developer",
+      workHeading: "Delivered for a client in New Zealand",
+      moreProjectIds: ["anchor", "fundflick", "izo-sdwan"],
+      areaIds: ["full-stack"],
+      skillIds: ["nextjs", "tailwind", "node", "mongodb"],
+      faqs: [
+        {
+          question: "What has Rudresh built for a New Zealand client?",
+          answer:
+            "The MealBoy ordering platform, for a client based in New Zealand and Switzerland. Customers order and pay online for delivery or pickup and request catering, with accounts and saved addresses.",
+        },
+        {
+          question: "Which stack did the ordering platform use?",
+          answer:
+            "Next.js with Tailwind CSS and shadcn for the web app, and a Node.js backend with MongoDB. Authentication covers customer accounts and saved addresses.",
+        },
+        {
+          question:
+            "Can a New Zealand company hire him for more than a web platform?",
+          answer:
+            "Yes. He also builds GenAI agents with LangChain and LangGraph, iOS and Android apps in React Native, and Azure and AWS cloud platforms.",
+        },
+      ],
+    },
+    {
+      id: "canada",
+      teams: "Canadian teams",
+      label: "Freelance developer for Canadian teams",
+      eyebrow: "Freelance developer for Canada",
+      title: "Freelance Mobile & Web App Developer for Canadian Teams",
+      answerHeading:
+        "Can a Canadian team hire Rudresh Oza as a freelance developer?",
+      answer: `Yes. Rudresh Oza is a freelance mobile and web app developer with ${years} years of experience who works remotely from ${profile.location} with Canadian teams. For the Canadian market he built the Tareek dating app: an iOS and Android app in React Native, a React web app, and a Node.js and MongoDB backend.`,
+      intro:
+        "The Canadian work on this site is Tareek, a dating app with profiles, matching, chat, and push notifications, delivered on iOS, Android, and the web. It is summarised below, and contact details are at the bottom of this page.",
+      occupation: "Mobile App Developer",
+      workHeading: "Delivered for the Canadian market",
+      moreProjectIds: ["death-portal", "plant-health", "fundflick"],
+      areaIds: [],
+      skillIds: ["react-native", "react", "node", "mongodb"],
+      faqs: [
+        {
+          question: "What has Rudresh built for the Canadian market?",
+          answer:
+            "Tareek, a dating app. He built the iOS and Android app from one React Native codebase, the web app in React, and the Node.js API they share, with MongoDB as the database.",
+        },
+        {
+          question: "Which features does the Tareek app include?",
+          answer:
+            "Member profiles with photos, likes and matching where a mutual like becomes a match, in-app chat between matched members, and push notifications for new matches and messages.",
+        },
+        {
+          question:
+            "Can one developer cover the mobile app, the web app, and the backend?",
+          answer:
+            "Yes. On Tareek he developed the whole product: the two clients and the backend they share.",
+        },
+      ],
+    },
+  ] satisfies RegionCopy[]
+).map(regionPage);
 
 export const landingPages: LandingPage[] = [
   {
@@ -316,7 +676,7 @@ export const landingPages: LandingPage[] = [
       {
         question: "Can I hire a GenAI developer in Jaipur?",
         answer:
-          "Yes. Rudresh builds LangChain and LangGraph agents with memory, checkpointing, structured outputs, and RAG, traced in LangSmith and Langfuse. The AI Agent Platform for Pollstar is one case study.",
+          "Yes. Rudresh builds LangChain and LangGraph agents with memory, checkpointing, structured outputs, and RAG, traced in LangSmith and Langfuse. The AI Agent Platform is one case study.",
       },
       {
         question: "Is there a freelance full-stack developer in Jaipur?",
@@ -631,7 +991,8 @@ export const landingPages: LandingPage[] = [
     ],
   },
   {
-    // One page for companies hiring from outside India; the table replaces the earlier per-country pages.
+    // One page for companies hiring from outside India: every market is a row in its table, and a market
+    // with a delivered project links on to its own region page.
     id: "remote",
     path: "/hire-remote-developer",
     label: "Hire a remote developer (worldwide)",
@@ -693,6 +1054,8 @@ export const landingPages: LandingPage[] = [
       ...new Set(markets.flatMap((market) => market.languages ?? [])),
     ],
   },
+  // One page per market with its own delivered project; every other market is a row on the page above.
+  ...regionPages,
 ];
 
 // Retired landing URLs and where each one moved. GitHub Pages cannot send a 301, so the build writes a
@@ -702,16 +1065,8 @@ export const landingRedirects: {
   to: LandingPath;
   hash?: string;
 }[] = [
-  ...[
-    "usa",
-    "uk",
-    "europe",
-    "australia",
-    "new-zealand",
-    "japan",
-    "singapore",
-    "malaysia",
-  ].map((id) => ({
+  // Markets without a delivered project of their own; the rest have their page back.
+  ...["usa", "japan", "singapore", "malaysia"].map((id) => ({
     from: `/hire-remote-developer-${id}`,
     to: "/hire-remote-developer" as const,
     hash: id,
@@ -726,6 +1081,13 @@ export const getLanding = (id: LandingId) =>
   landingPages.find((page) => page.id === id)!;
 export const landingProjects = (page: LandingPage) =>
   page.projectIds.map((id) => projects.find((project) => project.id === id)!);
+// A region page's delivered projects, each with the line that says who it was for.
+export const landingClientWork = (page: LandingPage) =>
+  (page.clientWork?.items ?? []).map((item) => ({
+    project: projects.find((project) => project.id === item.projectId)!,
+    for: item.for,
+  }));
+export const isRegionPage = (page: LandingPage) => Boolean(page.clientWork);
 export const landingSkills = (page: LandingPage) =>
   (page.skillIds ?? []).map((id) => skills.find((skill) => skill.id === id)!);
 export const landingAreas = (page: LandingPage) =>

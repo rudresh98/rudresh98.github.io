@@ -15,6 +15,9 @@ const requiredFiles = [
   "resume-builder/templates/index.html",
   "resume-builder/sw.js",
   "hire-remote-developer/index.html",
+  // Region pages, one per market with its own delivered project.
+  "hire-remote-developer-uk/index.html",
+  "hire-remote-developer-canada/index.html",
   // Redirect pages for retired landing URLs.
   "hire-remote-developer-usa/index.html",
   "full-stack-developer-gujarat/index.html",

@@ -618,7 +618,7 @@ export const ja: Messages = {
       "/projects": {
         title: "プロジェクトと事例 — GenAI・クラウド・Web | Rudresh Oza",
         description:
-          "Rudresh Ozaの事例紹介。Pollstar向けAIエージェント、サプライチェーンのデジタルツイン、予約プラットフォーム、オンデバイスMLのモバイルアプリ、Next.jsのWebサイト。",
+          "Rudresh Ozaの事例紹介。音楽業界向けAIエージェント、サプライチェーンのデジタルツイン、予約プラットフォーム、オンデバイスMLのモバイルアプリ、Next.jsのWebサイト。",
       },
       "/training": {
         title: "GenAI・フルスタック・Databricks研修 | Rudresh Oza",

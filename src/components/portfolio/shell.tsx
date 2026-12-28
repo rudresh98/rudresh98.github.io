@@ -16,7 +16,7 @@ import { profile } from "@/lib/portfolio";
 import { prefersReducedMotion } from "@/lib/accessibility";
 import { utilityPages } from "@/lib/navigation";
 import { roleText, roles } from "@/lib/roles";
-import { landingPages } from "@/lib/landing-pages";
+import { isRegionPage, landingPages } from "@/lib/landing-pages";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./theme-toggle";
 import { AccountMenu } from "./account-menu";
@@ -198,15 +198,18 @@ export function Footer() {
               {roleText(role, locale).title}
             </Link>
           ))}
-          {landingPages.map((page) => (
-            <Link
-              key={page.id}
-              to={page.path}
-              lang={locale === "en" ? undefined : "en"}
-            >
-              {page.label}
-            </Link>
-          ))}
+          {/* Region pages are linked from the remote-hiring page, so the footer stays one short row. */}
+          {landingPages
+            .filter((page) => !isRegionPage(page))
+            .map((page) => (
+              <Link
+                key={page.id}
+                to={page.path}
+                lang={locale === "en" ? undefined : "en"}
+              >
+                {page.label}
+              </Link>
+            ))}
           <Link to="/guides" lang={locale === "en" ? undefined : "en"}>
             Guides
           </Link>

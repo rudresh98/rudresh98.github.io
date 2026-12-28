@@ -11,7 +11,7 @@ import {
   sitePages,
   sitemapXml,
 } from "@/lib/seo";
-import { landingPages, landingSkills } from "@/lib/landing-pages";
+import { isRegionPage, landingPages, landingSkills } from "@/lib/landing-pages";
 import { pageSeo } from "@/lib/seo";
 
 describe("Guides", () => {
@@ -94,8 +94,9 @@ describe("Guides", () => {
 });
 
 describe("Mobile app developer pages", () => {
+  // The two mobile pages; region pages for mobile work (Australia, Canada) are covered with the regions.
   const mobile = landingPages.filter(
-    (p) => p.occupation === "Mobile App Developer",
+    (p) => p.occupation === "Mobile App Developer" && !isRegionPage(p),
   );
   it("target mobile developer searches, with the Jaipur page for local intent", () => {
     expect(mobile.map((p) => p.path)).toEqual([

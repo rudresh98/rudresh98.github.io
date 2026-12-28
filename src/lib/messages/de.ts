@@ -625,7 +625,7 @@ export const de: Messages = {
       "/projects": {
         title: "Projekte & Fallstudien — GenAI, Cloud, Web | Rudresh Oza",
         description:
-          "Fallstudien von Rudresh Oza: KI-Agenten für Pollstar, ein Digital Twin der Lieferkette, Buchungsplattformen, Mobile-Apps mit On-Device-ML und Next.js-Websites.",
+          "Fallstudien von Rudresh Oza: KI-Agenten für Musik, ein Digital Twin der Lieferkette, Buchungsplattformen, Mobile-Apps mit On-Device-ML und Next.js-Websites.",
       },
       "/training": {
         title: "GenAI-, Full-Stack- & Databricks-Schulung | Rudresh Oza",

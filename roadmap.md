@@ -56,7 +56,8 @@
 - [ ] Rudresh reviews the drafted course outlines, audiences, and format descriptions (closest look: Infrastructure and Databricks).
 
 ## Client projects and live links
-- [x] Link Pollstar to the AI Agent Platform and Genie AI (Google Play) to Plant Health Advisor.
+- [x] Link Genie AI (Google Play) to Plant Health Advisor.
+- [x] Remove the Pollstar name and link from the AI Agent Platform (Rudresh, 28 Dec 2026).
 - [x] Add MealBoy, Tareek, and the Maitrii Infotech, Fundflick, AI2Go Solutions, and Qualitech Group websites with illustrative diagrams and live links.
 - [x] Merge the Fund Flick Android app into the Fund Flick case study and add the Fund Flick HRMS with a full AWS + LangGraph system map.
 - [x] Rudresh confirms Tareek's stack (React Native, React, Node.js, MongoDB).
