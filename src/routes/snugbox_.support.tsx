@@ -5,13 +5,14 @@ import { getSnugboxLegalPage } from "@/lib/snugbox-legal";
 import { SnugboxLegalPageView } from "@/components/portfolio/snugbox-legal";
 
 export const Route = createFileRoute("/snugbox_/support")({
-  head: () =>
+  head: ({ match }) =>
     pageHead(
       pageSeo["/snugbox/support"].title,
       pageSeo["/snugbox/support"].description,
       "/snugbox/support",
       {
         fullTitle: true,
+        locale: match.context.locale,
         jsonLd: [
           breadcrumbJsonLd([
             { name: "Home", path: "/" },

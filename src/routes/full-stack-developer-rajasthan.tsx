@@ -10,10 +10,12 @@ import { getLanding } from "@/lib/landing-pages";
 import { Collaboration } from "@/components/portfolio/work";
 import { LandingPageView } from "@/components/portfolio/landing";
 
-const page = getLanding("rajasthan");
+// Looked up inside head and the component, not once at module scope: a shared module-level value would be
+// split into its own tiny chunk that every page then has to fetch.
 export const Route = createFileRoute("/full-stack-developer-rajasthan")({
-  head: ({ match }) =>
-    pageHead(
+  head: ({ match }) => {
+    const page = getLanding("rajasthan");
+    return pageHead(
       pageSeo[page.path].title,
       pageSeo[page.path].description,
       page.path,
@@ -32,13 +34,14 @@ export const Route = createFileRoute("/full-stack-developer-rajasthan")({
           faqJsonLd(page.path, page.faqs, match.context.locale),
         ],
       },
-    ),
+    );
+  },
   component: LandingPage,
 });
 function LandingPage() {
   return (
     <>
-      <LandingPageView page={page} />
+      <LandingPageView page={getLanding("rajasthan")} />
       <Collaboration />
     </>
   );

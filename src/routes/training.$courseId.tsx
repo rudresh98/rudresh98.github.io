@@ -19,7 +19,7 @@ export const Route = createFileRoute("/training/$courseId")({
     if (!course) throw notFound();
     return course;
   },
-  head: ({ loaderData, params }) =>
+  head: ({ loaderData, params, match }) =>
     loaderData
       ? pageHead(
           courseSeo(loaderData).title,
@@ -27,6 +27,7 @@ export const Route = createFileRoute("/training/$courseId")({
           `/training/${loaderData.id}`,
           {
             fullTitle: true,
+            locale: match.context.locale,
             jsonLd: [
               courseJsonLd(loaderData),
               breadcrumbJsonLd([
@@ -42,7 +43,7 @@ export const Route = createFileRoute("/training/$courseId")({
           "Course unavailable",
           "The requested training course is unavailable.",
           `/training/${params.courseId}`,
-          { noindex: true },
+          { noindex: true, locale: match.context.locale },
         ),
   component: CoursePage,
   notFoundComponent: () => <CourseUnavailable missing />,

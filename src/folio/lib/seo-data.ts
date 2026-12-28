@@ -18,14 +18,19 @@ export interface FolioFaq {
   answer: string;
 }
 
-export const FOLIO_SUMMARY =
-  "Folio is a free, browser-based resume builder created by Rudresh Oza. It offers 24 structural templates, exact millimeter margin and point typography controls, local-first storage in your browser, PDF/DOCX/TXT import, and selectable ATS-readable PDF export at A4 or US Letter dimensions with zero watermarks.";
+// How many templates the registry holds, as a number and as the word that opens a sentence. Copy, search
+// descriptions, and schema all state it, so it lives here as plain data (the registry imports every template
+// component and cannot be read from the SEO module); src/test/folio-thumbnail.test.tsx keeps it equal to the registry.
+export const FOLIO_TEMPLATE_COUNT = 31;
+export const FOLIO_TEMPLATE_COUNT_WORDS = "Thirty-one";
+
+export const FOLIO_SUMMARY = `Folio is a free, browser-based resume builder created by Rudresh Oza. It offers ${FOLIO_TEMPLATE_COUNT} structural templates, exact millimeter margin and point typography controls, local-first storage in your browser, PDF/DOCX/TXT import, and selectable ATS-readable PDF export at A4 or US Letter dimensions with zero watermarks.`;
 
 export const FOLIO_STEPS: FolioStep[] = [
   {
     code: "01",
     title: "Select a structure",
-    body: "Twenty-four layouts across Simple, Modern, Executive, Creative, and Compact styles. Switch anytime without retyping.",
+    body: `${FOLIO_TEMPLATE_COUNT_WORDS} layouts across Simple, Modern, Executive, Creative, and Compact styles. Switch anytime without retyping.`,
   },
   {
     code: "02",
@@ -71,9 +76,9 @@ export const FOLIO_CAPABILITIES: FolioCapability[] = [
       "Move sections up or down, rename headings, or hide sections per application.",
   },
   {
-    label: "Private local storage",
+    label: "Saved in your browser",
     detail:
-      "No cloud tracking. Your resume lives exclusively in your browser; a Google sign-in is needed only to download the PDF.",
+      "Your resume is saved in your browser with no account. If you sign in with Google, a copy is also saved to your account so you can reopen it on another device.",
   },
 ];
 
@@ -86,7 +91,7 @@ export const FOLIO_FAQ: FolioFaq[] = [
   {
     question: "Where is my resume saved?",
     answer:
-      "In your browser’s local storage on this device. Your resume is never sent to a server; Google sign-in only unlocks the PDF download. Keep a PDF copy of anything important before clearing browser data.",
+      "In your browser’s local storage on this device. If you sign in with Google, a copy is also saved to your account so you can reopen it on another device, and you can delete that copy from the Account page. Until you sign in, your resume stays in your browser. Keep a PDF copy of anything important before clearing browser data.",
   },
   {
     question: "How do I export a PDF?",

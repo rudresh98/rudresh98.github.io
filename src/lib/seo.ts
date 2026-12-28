@@ -13,7 +13,11 @@ import { courses, coursePath, trainingFormats, type Course } from "./training";
 import { apps, type AppShowcase } from "./apps";
 import { aboutFaqs, contactFaqs, trainingFaqs, type Faq } from "./faq";
 import { deliveryRegions, roleFaqs, roles, type Role } from "./roles";
-import { landingPages, type LandingPage } from "./landing-pages";
+import {
+  landingPages,
+  landingRedirects,
+  type LandingPage,
+} from "./landing-pages";
 import { guideMarkdown, guides, type Guide } from "./guides";
 import {
   getSnugboxLegalPage,
@@ -27,6 +31,7 @@ import {
   defaultLocale,
   fmt,
   isTranslatedPath,
+  isUntranslatedCopy,
   localeCodes,
   localePath,
   locales,
@@ -40,6 +45,8 @@ import {
   FOLIO_FAQ,
   FOLIO_STEPS,
   FOLIO_SUMMARY,
+  FOLIO_TEMPLATE_COUNT,
+  FOLIO_TEMPLATE_COUNT_WORDS,
 } from "../folio/lib/seo-data";
 
 // A link-preview image served from public/; previews crop to 1.91:1, so cards are 1200×630.
@@ -138,18 +145,16 @@ export const pageSeo = {
   // Folio, the resume builder, keeps the titles it shipped with as a standalone app.
   "/resume-builder": {
     title: "Folio — Precision Resume Builder",
-    description:
-      "Build a clear, ATS-readable resume with 24 templates, exact margin and spacing controls, and instant PDF export. Stored locally in your browser.",
+    description: `Build a clear, ATS-readable resume with ${FOLIO_TEMPLATE_COUNT} templates, exact margin and spacing controls, and instant PDF export. Saved in your browser, with optional sync.`,
   },
   "/resume-builder/templates": {
     title: "Templates · Folio",
-    description:
-      "Twenty-four resume templates across Simple, Modern, Executive, Creative, and Compact styles with live preview and ATS-readable PDF export.",
+    description: `${FOLIO_TEMPLATE_COUNT_WORDS} resume templates across Simple, Modern, Executive, Creative, and Compact styles with live preview and ATS-readable PDF export.`,
   },
   "/resume-builder/editor": {
     title: "Editor · Folio",
     description:
-      "Write and fine-tune your resume in Folio: live A4 or US Letter preview, margins in millimeters, type in points, and PDF export. Saved only in your browser.",
+      "Write and fine-tune your resume in Folio: live A4 or US Letter preview, margins in millimeters, type in points, and PDF export. Saved in your browser.",
   },
   "/certifications": {
     title: "Certifications — Claude, Databricks, Azure | Rudresh Oza",
@@ -184,7 +189,9 @@ export const pageSeo = {
   },
   // Place and engagement landing pages: the searches people type with a location or "freelance" in them.
   "/freelance-developer-jaipur": {
-    title: "Freelance FDE, GenAI & Full-Stack Developer in Jaipur",
+    // The page's own heading keeps all four terms. The search title drops "Full-Stack" to make room for
+    // the name: the Rajasthan page's title already answers "full-stack developer in Jaipur".
+    title: "Freelance Developer in Jaipur: FDE & GenAI | Rudresh Oza",
     description:
       "Hire Rudresh Oza, freelance Forward Deployed Engineer (FDE), GenAI and full-stack developer in Jaipur: LangGraph agents, React, Node.js, AWS, on-site or remote.",
   },
@@ -203,61 +210,11 @@ export const pageSeo = {
     description:
       "Hire freelance full-stack developer Rudresh Oza in Jaipur, India: React, Node.js, FastAPI and cloud delivery. Email and contact form details on the page.",
   },
-  "/full-stack-developer-gujarat": {
-    title: "Full-Stack, Mobile & FDE Developer in Gujarat | Rudresh Oza",
+  // One page for companies hiring from outside India, with the time difference per market.
+  "/hire-remote-developer": {
+    title: "Remote FDE, GenAI & Full-Stack Developer | Rudresh Oza",
     description:
-      "Hire Rudresh Oza, a freelance full-stack developer, React Native mobile developer and Forward Deployed Engineer for businesses in Gujarat and Ahmedabad.",
-  },
-  "/full-stack-developer-karnataka": {
-    title: "Full-Stack, Mobile & FDE Developer, Karnataka | Rudresh Oza",
-    description:
-      "Hire Rudresh Oza, a freelance full-stack developer, React Native mobile developer and Forward Deployed Engineer for teams in Karnataka and Bangalore.",
-  },
-  "/full-stack-developer-indore": {
-    title: "Full-Stack, Mobile & FDE Developer in Indore | Rudresh Oza",
-    description:
-      "Hire Rudresh Oza, a freelance full-stack developer, React Native mobile developer and Forward Deployed Engineer for businesses in Indore, Madhya Pradesh.",
-  },
-  // International market pages: English searches by companies in the US, UK, Europe, Asia-Pacific, and Japan.
-  "/hire-remote-developer-usa": {
-    title: "Remote FDE, GenAI & Full-Stack Developer for US Teams",
-    description:
-      "Hire Rudresh Oza remotely: Forward Deployed Engineer, GenAI and full-stack developer for US teams. LangGraph agents, React, Node.js, AWS. US client work.",
-  },
-  "/hire-remote-developer-uk": {
-    title: "Remote FDE, GenAI & Full-Stack Developer for UK Teams",
-    description:
-      "Hire Rudresh Oza remotely: Forward Deployed Engineer, GenAI and full-stack developer for UK teams. LangGraph agents, React, Node.js, Azure, AWS. UK client work.",
-  },
-  "/hire-remote-developer-europe": {
-    title: "Remote FDE, GenAI & Full-Stack Developer for European Teams",
-    description:
-      "Hire Rudresh Oza remotely: Forward Deployed Engineer, GenAI and full-stack developer for teams in Germany, Switzerland, Sweden and across Europe.",
-  },
-  "/hire-remote-developer-australia": {
-    title: "Remote FDE, GenAI & Full-Stack Developer, Australia",
-    description:
-      "Hire Rudresh Oza remotely: Forward Deployed Engineer, GenAI and full-stack developer for Australian teams. LangGraph agents, React, Node.js, AWS and Azure.",
-  },
-  "/hire-remote-developer-new-zealand": {
-    title: "Remote FDE, GenAI & Full-Stack Developer, New Zealand",
-    description:
-      "Hire Rudresh Oza remotely: Forward Deployed Engineer, GenAI and full-stack developer for New Zealand teams, with NZ client work. LangGraph, React, Node.js.",
-  },
-  "/hire-remote-developer-japan": {
-    title: "Remote FDE, GenAI & Full-Stack Developer for Teams in Japan",
-    description:
-      "Hire Rudresh Oza remotely from India: Forward Deployed Engineer, GenAI and full-stack developer for teams in Japan, 3.5 hours behind JST. Site in Japanese.",
-  },
-  "/hire-remote-developer-singapore": {
-    title: "Remote FDE, GenAI & Full-Stack Developer for Singapore Teams",
-    description:
-      "Hire Rudresh Oza remotely: Forward Deployed Engineer, GenAI and full-stack developer for Singapore teams, with Singapore client work, 2.5 hours behind SGT.",
-  },
-  "/hire-remote-developer-malaysia": {
-    title: "Remote FDE, GenAI & Full-Stack Developer for Malaysian Teams",
-    description:
-      "Hire Rudresh Oza remotely from India: Forward Deployed Engineer, GenAI and full-stack developer for Malaysian teams, 2.5 hours behind MYT. Site in Malay.",
+      "Hire Rudresh Oza remotely from India: Forward Deployed Engineer, GenAI and full-stack developer for US, UK, European and Asia-Pacific teams, with time zones.",
   },
   "/guides": {
     title: "Guides: FDE, Hiring and React Native | Rudresh Oza",
@@ -282,7 +239,7 @@ export const pageSeo = {
   "/account": {
     title: "Account & Saved Resumes | Rudresh Oza",
     description:
-      "Sign in with Google to view your account details and manage your saved Folio resumes stored in your browser on this device.",
+      "Sign in with Google to view your account details and manage the Folio resume saved to your account: reopen it in the editor, export it, or delete it.",
   },
 } as const;
 export type SeoPath = keyof typeof pageSeo;
@@ -337,6 +294,14 @@ const fitDescription = (...candidates: string[]) =>
       .map((text) => text.replace(/\s+/g, " ").trim())
       .find((text) => text.length <= 160) ?? candidates[candidates.length - 1]!,
   );
+// A description that fits, or was trimmed back to a whole clause, can end up well under the 120 characters a
+// search result has room for. The first closing sentence that still fits 160 is added; each restates the
+// page's own data, never new claims.
+const fillDescription = (text: string, ...closers: string[]) => {
+  if (text.length >= 120) return text;
+  const closer = closers.find((extra) => `${text} ${extra}`.length <= 160);
+  return closer ? `${text} ${closer}` : text;
+};
 export function projectSeo(project: Project) {
   const stack = project.tags.slice(0, 2);
   // Tags that already contain "&" (e.g. "iOS & Android") would read awkwardly when joined.
@@ -358,10 +323,16 @@ export function projectSeo(project: Project) {
     ),
     // The name leads so it survives trimming; a long client name is shortened before the
     // description itself is cut.
-    description: fitDescription(
-      `Rudresh Oza case study${project.client ? ` for ${project.client}` : ""}: ${about}`,
-      `Rudresh Oza case study${project.client ? ` for ${project.client.split(" · ")[0]}` : ""}: ${about}`,
-      `Rudresh Oza case study: ${about}`,
+    description: fillDescription(
+      fitDescription(
+        `Rudresh Oza case study${project.client ? ` for ${project.client}` : ""}: ${about}`,
+        `Rudresh Oza case study${project.client ? ` for ${project.client.split(" · ")[0]}` : ""}: ${about}`,
+        `Rudresh Oza case study: ${about}`,
+      ),
+      // The stack, longest list first.
+      ...project.tags
+        .map((_, index) => project.tags.slice(0, project.tags.length - index))
+        .map((tags) => `Built with ${tags.join(", ")}.`),
     ),
   };
 }
@@ -374,16 +345,20 @@ export function courseSeo(course: Course) {
     ),
     // The name leads so it survives trimming; the module and delivery detail is dropped before the
     // summary itself is cut.
-    description: fitDescription(
-      `${course.hours}-hour, ${course.modules.length}-module course by Rudresh Oza, online or on-site: ${course.summary}`,
-      `${course.hours}-hour course by Rudresh Oza: ${course.summary}`,
-      `Rudresh Oza: ${course.summary}`,
+    description: fillDescription(
+      fitDescription(
+        `${course.hours}-hour, ${course.modules.length}-module course by Rudresh Oza, online or on-site: ${course.summary}`,
+        `${course.hours}-hour course by Rudresh Oza: ${course.summary}`,
+        `Rudresh Oza: ${course.summary}`,
+      ),
+      `A ${course.hours}-hour, ${course.modules.length}-module course, online or on-site.`,
+      `A ${course.hours}-hour course, online or on-site.`,
     ),
   };
 }
 
 // The date the landing pages were last revised; they carry their own date so the sitemap stays truthful.
-export const landingUpdated = "2026-12-10";
+export const landingUpdated = "2026-12-28";
 // The same date as visible copy; fixed locale and UTC so prerender and hydration always match.
 export const landingUpdatedLabel = new Date(
   `${landingUpdated}T00:00:00Z`,
@@ -393,6 +368,11 @@ export const landingUpdatedLabel = new Date(
   year: "numeric",
   timeZone: "UTC",
 });
+// Briefs (company websites) say what was built in a few lines, so their pages stay reachable from the gallery
+// but are kept out of search results and the sitemap; every other case study is indexed.
+export function isIndexedProject(project: Project) {
+  return project.tier !== "brief";
+}
 export const guideSeo = (guide: Guide) => ({
   title: guide.seoTitle,
   description: guide.description,
@@ -411,7 +391,7 @@ export const sitePages: {
   { path: "/expertise", priority: 0.8, changefreq: "monthly" },
   { path: "/experience", priority: 0.8, changefreq: "monthly" },
   { path: "/projects", priority: 0.9, changefreq: "monthly" },
-  ...projects.map((project) => ({
+  ...projects.filter(isIndexedProject).map((project) => ({
     path: `/projects/${project.id}`,
     priority: 0.7,
     changefreq: "yearly" as const,
@@ -426,7 +406,7 @@ export const sitePages: {
   { path: "/split-money", priority: 0.7, changefreq: "monthly" },
   { path: "/resume-builder", priority: 0.7, changefreq: "monthly" },
   { path: "/resume-builder/templates", priority: 0.6, changefreq: "monthly" },
-  { path: "/resume-builder/editor", priority: 0.5, changefreq: "monthly" },
+  // The editor is the app's working screen: it has no content of its own to rank, so it is noindex and not listed.
   { path: "/certifications", priority: 0.7, changefreq: "monthly" },
   // Training is the primary selling page.
   { path: "/training", priority: 0.9, changefreq: "monthly" },
@@ -444,10 +424,7 @@ export const sitePages: {
   // Place and engagement landing pages for "full stack developer in Rajasthan / India" and "hire freelance".
   ...landingPages.map((page) => ({
     path: page.path,
-    priority:
-      page.id === "gujarat" || page.id === "karnataka" || page.id === "indore"
-        ? 0.7
-        : 0.9,
+    priority: 0.9,
     changefreq: "monthly" as const,
     updated: landingUpdated,
   })),
@@ -469,7 +446,7 @@ export const sitePages: {
 
 // The date site content last changed. Bump it whenever pages, projects, courses, or credentials
 // change, so sitemap lastmod stays truthful instead of moving with every deploy.
-export const contentUpdated = "2026-12-11";
+export const contentUpdated = "2026-12-28";
 // The same date as visible copy; fixed locale and UTC so prerender and hydration always match.
 export const contentUpdatedLabel = new Date(
   `${contentUpdated}T00:00:00Z`,
@@ -506,6 +483,38 @@ export function sitemapXml() {
       : [entry(page.path, page, false)],
   );
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`;
+}
+
+// GitHub Pages cannot send a 301, so each retired URL keeps a small static page that forwards to its
+// replacement: an instant meta refresh, which search engines treat as a redirect, plus the canonical link.
+export function redirectPageHtml(target: string, canonical: string) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Redirecting…</title>
+<link rel="canonical" href="${canonical}">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url=${target}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<p>This page has moved to <a href="${target}">${canonical}</a>.</p>
+</body>
+</html>
+`;
+}
+// One redirect page per retired URL and language prefix, as files for the build to write.
+export function redirectPages() {
+  return landingRedirects.flatMap((redirect) =>
+    localeCodes.map((code) => ({
+      fileName: `${localePath(redirect.from, code).slice(1)}index.html`,
+      source: redirectPageHtml(
+        `${canonicalPath(localePath(redirect.to, code))}${redirect.hash ? `#${redirect.hash}` : ""}`,
+        canonicalUrl(redirect.to),
+      ),
+    })),
+  );
 }
 
 type Meta = Record<string, unknown>;
@@ -553,6 +562,10 @@ export function pageHead(
     : `${title} | ${messagesFor(translated ? locale : defaultLocale).seo.titleSuffix}`;
   const url = canonicalUrl(localizedCanonicalPath(base, locale));
   const pageLocale = translated ? locale : defaultLocale;
+  // A language-prefixed copy of an English-only page (/de/experience/) is the English page inside translated
+  // chrome. It stays reachable so a visitor keeps their language, but it is not a second page to index.
+  const noindex =
+    options.noindex || isUntranslatedCopy(localePath(base, locale));
   const meta: Meta[] = [
     { title: full },
     { name: "description", content: description },
@@ -569,12 +582,11 @@ export function pageHead(
       { property: "profile:first_name", content: "Rudresh" },
       { property: "profile:last_name", content: "Oza" },
     );
-  if (options.noindex)
-    meta.push({ name: "robots", content: "noindex, follow" });
+  if (noindex) meta.push({ name: "robots", content: "noindex, follow" });
   if (options.image) meta.push(...imageMeta(options.image));
   for (const data of options.jsonLd ?? [])
     meta.push({ "script:ld+json": data });
-  const alternates = options.noindex
+  const alternates = noindex
     ? []
     : alternatesFor(base).map((alt) => ({
         rel: "alternate",
@@ -583,7 +595,7 @@ export function pageHead(
       }));
   return {
     meta,
-    links: options.noindex
+    links: noindex
       ? []
       : [
           { rel: "canonical", href: url },
@@ -651,37 +663,15 @@ export function siteJsonLd(
         description: text.siteDescription,
         ...(portraitUrl ? { image: absoluteUrl(portraitUrl) } : {}),
         email: `mailto:${profile.email}`,
-        // Client work was delivered in the countries listed on the site, and the market pages offer remote work
-        // to a few more (Japan, Singapore, Malaysia); remote work is open worldwide.
-        areaServed: [
-          ...[
-            ...new Set([
-              ...deliveryRegions.flatMap((entry) => entry.places),
-              ...landingPages.flatMap((page) =>
-                page.places
-                  .filter((place) => place.type === "Country")
-                  .map((place) => place.name),
-              ),
-            ]),
-          ].map((name) => ({ "@type": "Country", name })),
-          { "@type": "AdministrativeArea", name: "Rajasthan" },
-          { "@type": "City", name: "Jaipur" },
-          { "@type": "Place", name: "Worldwide (remote)" },
-        ],
         address: {
           "@type": "PostalAddress",
           addressLocality: "Jaipur",
           addressRegion: "Rajasthan",
           addressCountry: "IN",
         },
-        // Profiles plus the issuers' public credential pages the Certifications page already links.
-        sameAs: [
-          profile.linkedin,
-          profile.github,
-          ...new Set(
-            certifications.flatMap((c) => (c.verifyUrl ? [c.verifyUrl] : [])),
-          ),
-        ],
+        // Profiles of the person only. A credential's public page is the credential's own `url` under
+        // hasCredential; it is not another profile of the person.
+        sameAs: [profile.linkedin, profile.github],
         hasOccupation: {
           "@type": "Occupation",
           name: profile.role,
@@ -709,6 +699,24 @@ export function siteJsonLd(
           "@type": "Demand",
           description:
             "Remote Forward Deployed Engineer, GenAI, and full-stack engineering roles with international teams.",
+          // `areaServed` is a property of a Demand, not of a Person, so it sits here. Client work was
+          // delivered in the countries listed on the site, and the remote-hiring page offers remote work
+          // to a few more (Japan, Malaysia); remote work is open worldwide.
+          areaServed: [
+            ...[
+              ...new Set([
+                ...deliveryRegions.flatMap((entry) => entry.places),
+                ...landingPages.flatMap((page) =>
+                  page.places
+                    .filter((place) => place.type === "Country")
+                    .map((place) => place.name),
+                ),
+              ]),
+            ].map((name) => ({ "@type": "Country", name })),
+            { "@type": "AdministrativeArea", name: "Rajasthan" },
+            { "@type": "City", name: "Jaipur" },
+            { "@type": "Place", name: "Worldwide (remote)" },
+          ],
         },
       },
     ],
@@ -1079,6 +1087,8 @@ export function guideJsonLd(guide: Guide) {
     headline: guide.title,
     description: guide.description,
     inLanguage: "en",
+    // Guides have no artwork of their own, so the article shows the site's preview card.
+    image: absoluteUrl(site.image.path),
     datePublished: guide.published,
     dateModified: guide.updated,
     author: { "@id": personId },

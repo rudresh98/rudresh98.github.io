@@ -7,6 +7,7 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const RIGHT: SectionKey[] = [
   "education",
@@ -16,9 +17,9 @@ const RIGHT: SectionKey[] = [
 ];
 
 const Heading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.5em] border-b border-(--accent)/30 pb-[0.22em] text-[0.84em] font-semibold tracking-[0.12em] text-(--accent) uppercase">
+  <H2 className="mb-[0.5em] border-b border-(--accent)/30 pb-[0.22em] text-[0.84em] font-semibold tracking-[0.12em] text-(--accent) uppercase">
     {children}
-  </h2>
+  </H2>
 );
 
 // Mercury Flow archetype: soft tinted full-width header wash over a balanced two-column body.
@@ -31,9 +32,9 @@ export function Mercury({ resume }: TemplateProps) {
   return (
     <div className="flex flex-1 flex-col">
       <header className="bg-(--accent-soft) px-(--r-px) pt-(--r-py) pb-[calc(var(--r-py)*0.7)]">
-        <h1 className="text-[2.35em] leading-[1.08] font-semibold tracking-tight text-(--r-ink)">
+        <H1 className="text-[2.35em] leading-[1.08] font-semibold tracking-tight text-(--r-ink)">
           {basics.name}
-        </h1>
+        </H1>
         {basics.title && (
           <p className="mt-[0.18em] text-[1.12em] font-medium text-(--accent)">
             {basics.title}

@@ -2,11 +2,11 @@ import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { createMemoryHistory, RouterProvider } from "@tanstack/react-router";
 import { afterEach, describe, expect, it } from "vitest";
 import { getRouter } from "@/router";
-import { messages } from "@/lib/messages";
+import { messages } from "@/lib/messages/all";
 
 // The real route tree and router (including the language-prefix rewrite) at a given public URL.
 async function renderAt(url: string) {
-  const router = getRouter({
+  const router = await getRouter({
     history: createMemoryHistory({ initialEntries: [url] }),
   });
   await router.load();

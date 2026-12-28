@@ -6,15 +6,16 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const Heading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.55em] flex items-center gap-[0.5em] border-b border-black/10 pb-[0.25em] text-[0.88em] font-bold tracking-[0.11em] text-(--accent) uppercase">
+  <H2 className="mb-[0.55em] flex items-center gap-[0.5em] border-b border-black/10 pb-[0.25em] text-[0.88em] font-bold tracking-[0.11em] text-(--accent) uppercase">
     <span
       className="inline-block size-[0.45em] rounded-full bg-(--accent)"
       aria-hidden
     />
     {children}
-  </h2>
+  </H2>
 );
 
 // Clean single-column layout with a dedicated vertical timeline in the Experience section.
@@ -24,9 +25,9 @@ export function Milestone({ resume }: TemplateProps) {
     <div className="px-(--r-px) py-(--r-py)">
       <Flow>
         <header className="mb-(--r-gap) border-b-[1.5px] border-(--accent) pb-[0.85em]">
-          <h1 className="text-[2.25em] leading-[1.08] font-bold tracking-tight text-(--r-ink)">
+          <H1 className="text-[2.25em] leading-[1.08] font-bold tracking-tight text-(--r-ink)">
             {basics.name}
-          </h1>
+          </H1>
           {basics.title && (
             <p className="mt-[0.2em] text-[1.05em] font-medium text-(--accent)">
               {basics.title}

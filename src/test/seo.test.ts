@@ -3,6 +3,7 @@ import { getProject, projects, profile } from "@/lib/portfolio";
 import {
   canonicalUrl,
   defaultMeta,
+  isIndexedProject,
   pageHead,
   sitemapXml,
   sitePages,
@@ -86,9 +87,14 @@ describe("Sitemap", () => {
       "/training/genai/",
       "/training/fde/",
       "/contact/",
-      ...projects.map((p) => `/projects/${p.id}/`),
+      ...projects.filter(isIndexedProject).map((p) => `/projects/${p.id}/`),
     ])
       expect(xml).toContain(`<loc>https://rudresh98.github.io${path}</loc>`);
+    // Briefs stay reachable from the gallery but out of the sitemap and search results.
+    const briefs = projects.filter((p) => p.tier === "brief");
+    expect(briefs.length).toBeGreaterThan(0);
+    for (const brief of briefs)
+      expect(xml).not.toContain(`/projects/${brief.id}/`);
     expect(new Set(sitePages.map((p) => p.path)).size).toBe(sitePages.length);
   });
   it("does not list the SPA shell or not-found page", () => {
@@ -108,9 +114,11 @@ describe("Structured data", () => {
     });
   });
   it("points linked case studies at their live pages", () => {
-    expect(projectJsonLd(getProject("mealboy")!)).toMatchObject({
-      sameAs: ["https://mealboy.nl/"],
+    expect(projectJsonLd(getProject("maitrii-infotech")!)).toMatchObject({
+      sameAs: ["https://www.maitriiinfotech.com/"],
     });
+    // The site now at mealboy.nl is a later rebuild by another team, so the case study does not link it.
+    expect(projectJsonLd(getProject("mealboy")!)).not.toHaveProperty("sameAs");
     expect(projectJsonLd(getProject("anchor")!)).not.toHaveProperty("sameAs");
   });
   it("describes the person with verified profile links", () => {
@@ -121,8 +129,16 @@ describe("Structured data", () => {
       name: profile.name,
       jobTitle: profile.role,
       image: "https://rudresh98.github.io/assets/portrait.png",
-      sameAs: expect.arrayContaining([profile.linkedin, profile.github]),
+      // Profiles only: credential pages belong to hasCredential, not sameAs.
+      sameAs: [profile.linkedin, profile.github],
     });
+    // areaServed is not a Person property; it describes the work the person seeks.
+    expect(person).not.toHaveProperty("areaServed");
+    expect(
+      (
+        person as { seeks: { areaServed: { name: string }[] } }
+      ).seeks.areaServed.map((area) => area.name),
+    ).toEqual(expect.arrayContaining(["India", "Jaipur"]));
   });
   it("attributes each case study to the site author", () => {
     for (const project of projects)

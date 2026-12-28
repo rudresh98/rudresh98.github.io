@@ -16,6 +16,7 @@ import {
 } from "@/lib/roles";
 import { fmt } from "@/lib/i18n";
 import { landingPages } from "@/lib/landing-pages";
+import { guidesFor } from "@/lib/guides";
 import { Page, PageIntro } from "./content";
 import { FaqSection } from "./faq";
 import { Reveal } from "./motion";
@@ -199,21 +200,23 @@ export function RoleLanding({ role }: { role: Role }) {
               {roleText(other, locale).title}
             </Link>
           ))}
-        {role.id === "forward-deployed-engineer" && (
+        {/* The guides written for this role's search, in English. */}
+        {guidesFor(role.path).map((guide) => (
           <Link
+            key={guide.slug}
             to="/guides/$slug"
-            params={{ slug: "forward-deployed-engineer-guide" }}
+            params={{ slug: guide.slug }}
             lang={contentLang}
           >
-            What is a Forward Deployed Engineer? (guide)
+            {guide.title} (guide)
           </Link>
-        )}
-        {/* Every role links the Jaipur and international market pages; the full-stack role also the place pages. */}
+        ))}
+        {/* Every role links the Jaipur and remote-hiring pages; the full-stack role also the place pages. */}
         {landingPages
           .filter(
             (page) =>
               page.id === "jaipur" ||
-              page.path.startsWith("/hire-remote-developer-") ||
+              page.id === "remote" ||
               (role.id === "full-stack-developer" &&
                 page.occupation === "Full-Stack Developer"),
           )

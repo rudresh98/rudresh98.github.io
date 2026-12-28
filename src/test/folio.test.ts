@@ -35,8 +35,13 @@ describe("Folio resume builder", () => {
 
   it("lists the app in the sitemap, llms.txt, and Projects", () => {
     const xml = sitemapXml();
-    for (const path of Object.keys(pageSeo).filter(isFolioPath))
-      expect(xml).toContain(`<loc>https://rudresh98.github.io${path}/</loc>`);
+    // The editor is the app's working screen, so it is noindex and stays out of the sitemap.
+    const editor = "/resume-builder/editor";
+    for (const path of Object.keys(pageSeo).filter(isFolioPath)) {
+      const loc = `<loc>https://rudresh98.github.io${path}/</loc>`;
+      if (path === editor) expect(xml).not.toContain(loc);
+      else expect(xml).toContain(loc);
+    }
     expect(llmsTxt()).toContain("https://rudresh98.github.io/resume-builder/");
     expect(getProject("resume-builder")?.links?.[0]?.url).toBe(
       "https://rudresh98.github.io/resume-builder/",

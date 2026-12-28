@@ -8,6 +8,7 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const SIDEBAR: SectionKey[] = [
   "skills",
@@ -17,15 +18,15 @@ const SIDEBAR: SectionKey[] = [
 ];
 
 const MainHeading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.5em] border-b-[2px] border-(--accent)/35 pb-[0.22em] text-[0.85em] font-bold tracking-[0.11em] text-(--accent) uppercase">
+  <H2 className="mb-[0.5em] border-b-[2px] border-(--accent)/35 pb-[0.22em] text-[0.85em] font-bold tracking-[0.11em] text-(--accent) uppercase">
     {children}
-  </h2>
+  </H2>
 );
 
 const SideHeading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.5em] text-[0.8em] font-bold tracking-[0.14em] text-(--accent) uppercase">
+  <H2 className="mb-[0.5em] text-[0.8em] font-bold tracking-[0.14em] text-(--accent) uppercase">
     {children}
-  </h2>
+  </H2>
 );
 
 // FlowCV Clay Right archetype: main experience column on the left, warm accent-tinted sidebar on the right.
@@ -41,9 +42,9 @@ export function Clay({ resume }: TemplateProps) {
       <div className="flex-1 px-[calc(var(--r-px)*0.78)] py-(--r-py)">
         <Flow className="space-y-(--r-gap)">
           <header>
-            <h1 className="text-[2.3em] leading-[1.08] font-bold tracking-tight">
+            <H1 className="text-[2.3em] leading-[1.08] font-bold tracking-tight">
               {basics.name}
-            </h1>
+            </H1>
             {basics.title && (
               <p className="mt-[0.2em] text-[1.12em] font-medium text-(--accent)">
                 {basics.title}

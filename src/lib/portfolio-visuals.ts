@@ -872,7 +872,7 @@ export const projectVisuals: Record<string, ProjectVisual> = {
       {
         id: "store",
         label: "Resume store",
-        detail: "Local storage only",
+        detail: "Local storage, synced on sign-in",
         x: 210,
         y: 115,
         kind: "primary",
@@ -1145,14 +1145,14 @@ export const projectVisuals: Record<string, ProjectVisual> = {
       {
         id: "ui",
         label: "Angular 12",
-        detail: "Reporting interface",
+        detail: "Charts & dashboards",
         x: 30,
         y: 100,
       },
       {
         id: "report",
-        label: "Reports",
-        detail: "Automated generation",
+        label: "Node.js service",
+        detail: "Scheduled reports",
         x: 210,
         y: 100,
         kind: "primary",
@@ -1160,7 +1160,7 @@ export const projectVisuals: Record<string, ProjectVisual> = {
       {
         id: "cloud",
         label: "Amazon S3",
-        detail: "Cloud uploads",
+        detail: "Report files",
         x: 390,
         y: 100,
       },
@@ -1178,7 +1178,7 @@ export const projectVisuals: Record<string, ProjectVisual> = {
       { from: "quality", to: "report" },
     ],
     architecture:
-      "The modernized Angular 12 interface supports automated report generation and Amazon S3 uploads. Targeted debugging and architectural improvements address application stability.",
+      "The modernized Angular 12 interface presents report data as charts and dashboards. A Node.js service generates the reports on a schedule, makes each one available as a downloadable file, and uploads it to Amazon S3. Targeted debugging and architectural improvements address application stability.",
     impact: [{ value: "15", label: "Issues resolved / one month" }],
   },
   "death-portal": {
@@ -1653,29 +1653,43 @@ export const projectVisuals: Record<string, ProjectVisual> = {
     nodes: [
       {
         id: "mobile",
-        label: "Mobile app",
-        detail: "iOS & Android",
+        label: "React Native",
+        detail: "iOS & Android app",
         x: 30,
         y: 40,
       },
-      { id: "web", label: "Web app", detail: "Browser access", x: 30, y: 190 },
+      { id: "web", label: "React", detail: "Web app", x: 30, y: 190 },
       {
         id: "api",
-        label: "Backend API",
-        detail: "Shared services",
+        label: "Node.js API",
+        detail: "Profiles · matching · chat",
         x: 210,
         y: 115,
         kind: "primary",
       },
-      { id: "profiles", label: "Profiles", detail: "Matching", x: 390, y: 115 },
+      {
+        id: "db",
+        label: "MongoDB",
+        detail: "Database",
+        x: 390,
+        y: 40,
+      },
+      {
+        id: "push",
+        label: "Push",
+        detail: "Matches · messages",
+        x: 390,
+        y: 190,
+      },
     ],
     edges: [
       { from: "mobile", to: "api" },
       { from: "web", to: "api" },
-      { from: "api", to: "profiles" },
+      { from: "api", to: "db" },
+      { from: "api", to: "push" },
     ],
     architecture:
-      "Illustrative view: mobile and web clients share one backend API that serves member profiles and matching for the Canadian dating app.",
+      "Illustrative view: a React Native app for iOS and Android and a React web app share one Node.js API backed by MongoDB. The API serves member profiles with photos, likes and matching, and chat between matched members, and sends push notifications for new matches and messages.",
   },
   "maitrii-infotech": {
     type: "graph",

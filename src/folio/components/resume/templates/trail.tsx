@@ -6,11 +6,12 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const Heading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.4em] text-[1.05em] font-semibold text-(--accent)">
+  <H2 className="mb-[0.4em] text-[1.05em] font-semibold text-(--accent)">
     {children}
-  </h2>
+  </H2>
 );
 
 // Entries hang off a vertical timeline; contact details sit in a tinted strip.
@@ -20,9 +21,9 @@ export function Trail({ resume }: TemplateProps) {
     <div className="px-(--r-px) py-(--r-py)">
       <Flow>
         <header className="mb-(--r-gap)">
-          <h1 className="text-[2.3em] leading-[1.1] font-semibold tracking-tight">
+          <H1 className="text-[2.3em] leading-[1.1] font-semibold tracking-tight">
             {basics.name}
-          </h1>
+          </H1>
           {basics.title && (
             <p className="mt-[0.15em] text-[1.1em] text-(--r-muted)">
               {basics.title}

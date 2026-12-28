@@ -7,15 +7,16 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const Heading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.4em] text-[1em] font-semibold text-(--accent)">
+  <H2 className="mb-[0.4em] text-[1em] font-semibold text-(--accent)">
     {children}
     <span
       className="mt-[0.15em] block h-[2px] w-[1.8em] bg-(--accent)"
       aria-hidden
     />
-  </h2>
+  </H2>
 );
 
 // Initials in a solid accent tile beside the name, short underline headings.
@@ -35,9 +36,9 @@ export function Monogram({ resume }: TemplateProps) {
             </div>
           )}
           <div className="min-w-0">
-            <h1 className="text-[2.1em] leading-[1.1] font-semibold tracking-tight">
+            <H1 className="text-[2.1em] leading-[1.1] font-semibold tracking-tight">
               {basics.name}
-            </h1>
+            </H1>
             {basics.title && (
               <p className="mt-[0.1em] text-[1.1em] text-(--r-muted)">
                 {basics.title}

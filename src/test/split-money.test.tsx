@@ -128,7 +128,10 @@ describe("Split Money navigation and search", () => {
   });
 
   it("keeps the site preview card and its own canonical URL", async () => {
-    const head = await Route.options.head!({} as never);
+    // The head reads the URL's language from the route context.
+    const head = await Route.options.head!({
+      match: { context: { locale: "en" } },
+    } as never);
     expect(head?.meta).not.toContainEqual(
       expect.objectContaining({ property: "og:image" }),
     );

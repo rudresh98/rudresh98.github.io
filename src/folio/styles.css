@@ -97,6 +97,13 @@
     text-wrap: balance;
   }
 
+  /* Headings inside a decorative resume thumbnail: no heading meaning, same box as <h1>-<h3>. */
+  resume-h1,
+  resume-h2,
+  resume-h3 {
+    display: block;
+  }
+
   p {
     text-wrap: pretty;
   }
@@ -206,34 +213,34 @@
   print-color-adjust: exact;
 }
 
-.resume-page h1,
-.resume-page h2,
-.resume-page h3 {
+.resume-page :is(h1, resume-h1),
+.resume-page :is(h2, resume-h2),
+.resume-page :is(h3, resume-h3) {
   text-wrap: balance;
 }
 
-.resume-page h2 {
+.resume-page :is(h2, resume-h2) {
   break-after: avoid;
 }
 
 /* Style options that only change presentation, set by ResumeDocument. */
-.resume-page[data-name-weight="normal"] h1 {
+.resume-page[data-name-weight="normal"] :is(h1, resume-h1) {
   font-weight: 400;
 }
-.resume-page[data-name-weight="semibold"] h1 {
+.resume-page[data-name-weight="semibold"] :is(h1, resume-h1) {
   font-weight: 600;
 }
-.resume-page[data-name-weight="bold"] h1 {
+.resume-page[data-name-weight="bold"] :is(h1, resume-h1) {
   font-weight: 700;
 }
 
-.resume-page[data-name-size="small"] h1 {
+.resume-page[data-name-size="small"] :is(h1, resume-h1) {
   font-size: 1.85em;
 }
-.resume-page[data-name-size="large"] h1 {
+.resume-page[data-name-size="large"] :is(h1, resume-h1) {
   font-size: 2.65em;
 }
-.resume-page[data-name-size="xlarge"] h1 {
+.resume-page[data-name-size="xlarge"] :is(h1, resume-h1) {
   font-size: 3.1em;
 }
 
@@ -260,38 +267,40 @@
 }
 
 /* Job title beside name */
-.resume-page[data-title-position="inline"] header h1,
-.resume-page[data-title-position="inline"] aside h1 {
+.resume-page[data-title-position="inline"] header :is(h1, resume-h1),
+.resume-page[data-title-position="inline"] aside :is(h1, resume-h1) {
   display: inline;
 }
-.resume-page[data-title-position="inline"] header h1 + p,
-.resume-page[data-title-position="inline"] aside h1 + p {
+.resume-page[data-title-position="inline"] header :is(h1, resume-h1) + p,
+.resume-page[data-title-position="inline"] aside :is(h1, resume-h1) + p {
   display: inline;
   margin-top: 0;
   margin-left: 0.45em;
 }
 
 /* Section heading scale */
-.resume-page[data-heading-size="small"] h2 {
+.resume-page[data-heading-size="small"] :is(h2, resume-h2) {
   font-size: 0.78em;
 }
-.resume-page[data-heading-size="large"] h2 {
+.resume-page[data-heading-size="large"] :is(h2, resume-h2) {
   font-size: 1.08em;
 }
 
 /* Section heading style overrides */
-.resume-page:not([data-heading-style="template"]) h2 > span[aria-hidden] {
+.resume-page:not([data-heading-style="template"])
+  :is(h2, resume-h2)
+  > span[aria-hidden] {
   display: none;
 }
 
-.resume-page[data-heading-style="plain"] h2 {
+.resume-page[data-heading-style="plain"] :is(h2, resume-h2) {
   border: 0;
   background: transparent;
   padding: 0;
   border-radius: 0;
 }
 
-.resume-page[data-heading-style="underline"] h2 {
+.resume-page[data-heading-style="underline"] :is(h2, resume-h2) {
   border: 0;
   border-bottom: 1.5px solid color-mix(in oklab, var(--accent) 45%, transparent);
   background: transparent;
@@ -299,7 +308,7 @@
   border-radius: 0;
 }
 
-.resume-page[data-heading-style="line"] h2 {
+.resume-page[data-heading-style="line"] :is(h2, resume-h2) {
   border: 0;
   border-bottom: 1.5px solid var(--accent);
   background: transparent;
@@ -307,7 +316,7 @@
   border-radius: 0;
 }
 
-.resume-page[data-heading-style="bar"] h2 {
+.resume-page[data-heading-style="bar"] :is(h2, resume-h2) {
   border: 0;
   border-left: 3px solid var(--accent);
   background: transparent;
@@ -315,7 +324,7 @@
   border-radius: 0;
 }
 
-.resume-page[data-heading-style="pill"] h2 {
+.resume-page[data-heading-style="pill"] :is(h2, resume-h2) {
   border: 0;
   background: var(--accent-soft);
   padding: 0.18em 0.6em;
@@ -323,13 +332,13 @@
 }
 
 /* Only touches templates whose headings aren't already set in capitals. */
-.resume-page[data-heading-case="upper"] h2:not(.uppercase) {
+.resume-page[data-heading-case="upper"] :is(h2, resume-h2):not(.uppercase) {
   text-transform: uppercase;
   letter-spacing: 0.12em;
   --r-h2-base: 0.85em;
 }
 
-.resume-page[data-heading-case="as-typed"] h2 {
+.resume-page[data-heading-case="as-typed"] :is(h2, resume-h2) {
   text-transform: none;
   letter-spacing: 0.01em;
 }

@@ -8,6 +8,7 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const RIGHT: SectionKey[] = [
   "education",
@@ -17,9 +18,9 @@ const RIGHT: SectionKey[] = [
 ];
 
 const Heading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.45em] border-b border-(--accent)/35 pb-[0.2em] text-[0.84em] font-bold tracking-[0.12em] text-(--accent) uppercase">
+  <H2 className="mb-[0.45em] border-b border-(--accent)/35 pb-[0.2em] text-[0.84em] font-bold tracking-[0.12em] text-(--accent) uppercase">
     {children}
-  </h2>
+  </H2>
 );
 
 // Corporate Panel / Graphite Summary archetype: summary highlighted in a tinted panel above a two-column body.
@@ -35,9 +36,9 @@ export function Panel({ resume }: TemplateProps) {
     <div className="px-(--r-px) py-(--r-py)">
       <Flow>
         <header className="mb-[0.9em]">
-          <h1 className="text-[2.3em] leading-[1.08] font-bold tracking-tight">
+          <H1 className="text-[2.3em] leading-[1.08] font-bold tracking-tight">
             {basics.name}
-          </h1>
+          </H1>
           {basics.title && (
             <p className="mt-[0.15em] text-[1.1em] font-medium text-(--accent)">
               {basics.title}
@@ -51,9 +52,9 @@ export function Panel({ resume }: TemplateProps) {
         </header>
         {showSummary && (
           <section className="mb-(--r-gap) rounded-[0.4em] border-l-[3px] border-(--accent) bg-(--accent-soft) px-[1em] py-[0.75em]">
-            <h2 className="mb-[0.25em] text-[0.78em] font-bold tracking-[0.14em] text-(--accent) uppercase">
+            <H2 className="mb-[0.25em] text-[0.78em] font-bold tracking-[0.14em] text-(--accent) uppercase">
               {resume.sectionMeta.summary.title}
-            </h2>
+            </H2>
             <RichText text={basics.summary} className="mt-0" />
           </section>
         )}

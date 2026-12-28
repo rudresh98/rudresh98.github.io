@@ -8,19 +8,20 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const SIDEBAR: SectionKey[] = ["skills", "languages", "certifications"];
 
 const SideHeading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.5em] border-b border-white/25 pb-[0.25em] text-[0.8em] font-semibold tracking-[0.14em] uppercase">
+  <H2 className="mb-[0.5em] border-b border-white/25 pb-[0.25em] text-[0.8em] font-semibold tracking-[0.14em] uppercase">
     {children}
-  </h2>
+  </H2>
 );
 
 const MainHeading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.5em] border-b-[2px] border-(--accent) pb-[0.2em] text-[0.88em] font-bold tracking-[0.1em] text-(--accent) uppercase">
+  <H2 className="mb-[0.5em] border-b-[2px] border-(--accent) pb-[0.2em] text-[0.88em] font-bold tracking-[0.1em] text-(--accent) uppercase">
     {children}
-  </h2>
+  </H2>
 );
 
 // Atlantic Blue archetype: deep accent sidebar with structured dividers and high-contrast main column.
@@ -36,9 +37,9 @@ export function Atlantic({ resume }: TemplateProps) {
       <aside className="w-[32%] shrink-0 bg-(--accent) px-[calc(var(--r-px)*0.55)] py-(--r-py) text-white [--accent-soft:rgb(255_255_255/0.16)] [--r-muted:rgb(255_255_255/0.8)]">
         <Flow className="space-y-(--r-gap)">
           <header>
-            <h1 className="text-[2em] leading-[1.08] font-bold tracking-tight">
+            <H1 className="text-[2em] leading-[1.08] font-bold tracking-tight">
               {basics.name}
-            </h1>
+            </H1>
             {basics.title && (
               <p className="mt-[0.3em] text-[1.02em] font-medium opacity-90">
                 {basics.title}

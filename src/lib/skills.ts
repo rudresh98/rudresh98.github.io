@@ -30,8 +30,8 @@ export const skills: Skill[] = [
     name: "React",
     group: "frontend",
     usage:
-      "Customer booking, redemption, and Manage My Booking journeys for Anchor.",
-    projects: ["anchor", "music-ai", "resume-builder"],
+      "Customer booking, redemption, and Manage My Booking journeys for Anchor, and the Tareek web app.",
+    projects: ["anchor", "music-ai", "resume-builder", "tareek"],
   },
   {
     id: "nextjs",
@@ -68,8 +68,8 @@ export const skills: Skill[] = [
     name: "React Native",
     group: "frontend",
     usage:
-      "iOS and Android apps for Death Portal from a single codebase, and the Plant Health Advisor Android app.",
-    projects: ["death-portal", "plant-health", "fundflick"],
+      "iOS and Android apps for Death Portal and Tareek, each from a single codebase, and the Plant Health Advisor Android app.",
+    projects: ["death-portal", "plant-health", "fundflick", "tareek"],
   },
   {
     id: "state",
@@ -109,7 +109,15 @@ export const skills: Skill[] = [
     group: "backend",
     usage:
       "Booking and redemption services for Anchor, upgraded from Node.js v14 to v20, live telecom APIs for IZO-SDWAN, and GraphQL resolvers for Death Portal.",
-    projects: ["anchor", "izo-sdwan", "death-portal", "mealboy", "fundflick"],
+    projects: [
+      "anchor",
+      "izo-sdwan",
+      "reporting",
+      "death-portal",
+      "mealboy",
+      "tareek",
+      "fundflick",
+    ],
   },
   {
     id: "express",
@@ -332,7 +340,7 @@ export const skills: Skill[] = [
     group: "data",
     usage:
       "MongoDB persistence for the Death Portal backend and ArangoDB network state for IZO-SDWAN.",
-    projects: ["izo-sdwan", "death-portal", "mealboy", "fundflick"],
+    projects: ["izo-sdwan", "death-portal", "mealboy", "tareek", "fundflick"],
   },
   {
     id: "redshift",

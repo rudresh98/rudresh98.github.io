@@ -134,7 +134,12 @@ export function AppScreens<ScreenId extends string>({
   app,
   images,
   sizes,
-}: { app: AppShowcase<string, ScreenId> } & ScreenMedia<ScreenId>) {
+  avif,
+}: {
+  app: AppShowcase<string, ScreenId>;
+  // A smaller AVIF of the same capture, offered first; `images` stays the fallback.
+  avif?: Partial<Record<ScreenId, string>>;
+} & ScreenMedia<ScreenId>) {
   return (
     <section className="app-section" aria-labelledby="app-screens-heading">
       <Reveal>
@@ -155,13 +160,18 @@ export function AppScreens<ScreenId extends string>({
             <li key={screen.id} className={cn(wide && "app-screen-wide")}>
               <figure>
                 <span className={wide ? "app-frame" : "app-phone"}>
-                  <img
-                    src={images[screen.id]}
-                    alt={screen.alt}
-                    {...size}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <picture>
+                    {avif?.[screen.id] && (
+                      <source srcSet={avif[screen.id]} type="image/avif" />
+                    )}
+                    <img
+                      src={images[screen.id]}
+                      alt={screen.alt}
+                      {...size}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
                 </span>
                 <figcaption>
                   <strong>{screen.title}</strong>

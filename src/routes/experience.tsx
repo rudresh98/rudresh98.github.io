@@ -10,13 +10,14 @@ import {
   ExperienceContent,
 } from "@/components/portfolio/content";
 export const Route = createFileRoute("/experience")({
-  head: () =>
+  head: ({ match }) =>
     pageHead(
       pageSeo["/experience"].title,
       pageSeo["/experience"].description,
       "/experience",
       {
         fullTitle: true,
+        locale: match.context.locale,
         jsonLd: [
           breadcrumbJsonLd([
             { name: "Home", path: "/" },

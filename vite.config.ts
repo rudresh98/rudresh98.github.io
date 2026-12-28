@@ -6,8 +6,10 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import type { Plugin } from "vite";
-import { llmsFullTxt, llmsTxt, sitemapXml } from "./src/lib/seo";
+import { llmsFullTxt, llmsTxt, redirectPages, sitemapXml } from "./src/lib/seo";
 import { guideMarkdown, guides } from "./src/lib/guides";
+// The sitemap and llms.txt name pages in every language, so the build keeps all dictionaries in memory.
+import "./src/lib/messages/all";
 import { localeCodes, localePath } from "./src/lib/i18n";
 import { serviceWorkerSource } from "./src/folio/lib/service-worker";
 
@@ -17,7 +19,8 @@ import { serviceWorkerSource } from "./src/folio/lib/service-worker";
 const folioBuildId = (process.env["VITE_FOLIO_BUILD_ID"] ||=
   process.env["GITHUB_SHA"]?.slice(0, 12) || Date.now().toString(36));
 
-// Emits sitemap.xml, llms.txt, and llms-full.txt from portfolio data so every page is listed with its canonical URL.
+// Emits sitemap.xml, llms.txt, llms-full.txt, and the redirect pages for retired URLs from portfolio data, so
+// every page is listed with its canonical URL.
 const sitemap: Plugin = {
   name: "portfolio-sitemap",
   apply: "build",
@@ -41,6 +44,9 @@ const sitemap: Plugin = {
       fileName: "llms-full.txt",
       source: llmsFullTxt(),
     });
+    // Retired landing URLs forward to the pages that replaced them.
+    for (const page of redirectPages())
+      this.emitFile({ type: "asset", ...page });
   },
 };
 

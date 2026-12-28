@@ -18,10 +18,7 @@ export type LandingId =
   | "freelance"
   | "mobile"
   | "mobile-jaipur"
-  | "gujarat"
-  | "karnataka"
-  | "indore"
-  | MarketId;
+  | "remote";
 export type LandingPath =
   | "/freelance-developer-jaipur"
   | "/full-stack-developer-rajasthan"
@@ -29,19 +26,15 @@ export type LandingPath =
   | "/hire-freelance-full-stack-developer"
   | "/mobile-app-developer"
   | "/mobile-app-developer-jaipur"
-  | "/full-stack-developer-gujarat"
-  | "/full-stack-developer-karnataka"
-  | "/full-stack-developer-indore"
-  | `/hire-remote-developer-${MarketId}`;
-export type MarketId =
-  | "usa"
-  | "uk"
-  | "europe"
-  | "australia"
-  | "new-zealand"
-  | "japan"
-  | "singapore"
-  | "malaysia";
+  | "/hire-remote-developer";
+// A market on the remote-hiring page: where India Standard Time sits against its time zones ("5 hours 30 minutes
+// ahead"), and whether client work has been delivered there.
+export type TimeZoneRow = {
+  id: string;
+  market: string;
+  zones: { name: string; standard: string; daylight?: string }[];
+  clientWork: string;
+};
 export type LandingPage = {
   id: LandingId;
   path: LandingPath;
@@ -54,8 +47,6 @@ export type LandingPage = {
   answerHeading: string;
   answer: string;
   intro: string;
-  // A state or region page; these are grouped in the footer and kept out of the other pages' related links.
-  region?: boolean;
   // The occupation named in structured data, and where it is practised.
   occupation: string;
   places: { type: "AdministrativeArea" | "City" | "Country"; name: string }[];
@@ -66,6 +57,8 @@ export type LandingPage = {
   // Where the work happens: a heading and short paragraphs (all restating profile data).
   placeHeading: string;
   placeParagraphs: string[];
+  // The remote-hiring page's table of markets, shown under the place paragraphs.
+  timeZones?: TimeZoneRow[];
   faqs: Faq[];
   keywords: string[];
   // Languages the site's translated pages are published in that readers in this market use, linked from the page.
@@ -96,81 +89,14 @@ const contactFaq: Faq = {
   answer: `Use the contact page or email ${email}. Describe the product, the stack you use, and the timeline. LinkedIn (${profile.linkedin}) also works for a first message.`,
 };
 
-const regionPage = (region: {
-  id: "gujarat" | "karnataka" | "indore";
-  path: LandingPath;
-  state: string;
-  city: string;
-}): LandingPage => {
-  const { state, city } = region;
-  const inState = city === "Indore" ? "Indore, Madhya Pradesh" : `${state}`;
-  return {
-    id: region.id,
-    region: true,
-    path: region.path,
-    label: `Developer in ${city === "Indore" ? "Indore" : state}`,
-    eyebrow: `Full-stack, mobile and FDE developer in ${inState}`,
-    title: `Full-Stack, Mobile & FDE Developer in ${city === "Indore" ? "Indore" : state}`,
-    answerHeading: `Who can I hire for full-stack, mobile or FDE work in ${inState}?`,
-    answer: `Rudresh Oza is a freelance full-stack developer, React Native mobile app developer, and Forward Deployed Engineer based in Jaipur, India, with ${years} years of experience. He works remotely with businesses in ${inState} on the same time zone, and client work has included ${city}.`,
-    intro: `One developer for web apps, iOS and Android apps, and GenAI or cloud platforms, working with teams in ${inState}. Contact details are at the bottom of this page.`,
-    occupation: "Full-Stack Developer",
-    places: [
-      {
-        type: "AdministrativeArea",
-        name: city === "Indore" ? "Madhya Pradesh" : state,
-      },
-      { type: "City", name: city },
-    ],
-    projectIds: ["anchor", "death-portal", "music-ai", "fundflick"],
-    areaIds: ["full-stack", "genai", "cloud"],
-    placeHeading: `Working with teams in ${inState}`,
-    placeParagraphs: [
-      `Client work has included ${city}. Rudresh works from ${profile.location} on ${profile.timezone}, the same time zone as ${inState}, so calls and reviews happen during your working day.`,
-      "The work runs remotely, from the first conversation to production: web front ends and back ends, React Native apps for iOS and Android, and GenAI agents and cloud platforms. He is available on-site in Jaipur.",
-    ],
-    faqs: [
-      {
-        question: `Is there a freelance full-stack developer for businesses in ${inState}?`,
-        answer: `Yes. Rudresh Oza is a freelance full-stack developer in ${profile.location} with ${years} years of experience, working remotely with teams in ${inState} and elsewhere in India.`,
-      },
-      {
-        question: `Can Rudresh work as a mobile developer or Forward Deployed Engineer for a company in ${inState}?`,
-        answer:
-          "Yes. He builds iOS and Android apps in React Native, and works as a Forward Deployed Engineer building GenAI agents and cloud platforms inside client teams.",
-      },
-      {
-        question: `Has Rudresh worked with clients in ${city}?`,
-        answer: `Yes. Client work has included ${city}, alongside ${list(indianCities.filter((name) => name !== city).slice(0, 4))} and clients abroad.`,
-      },
-      {
-        question: "Which time zone does Rudresh work in?",
-        answer: `${profile.timezone}, the same as the rest of India, so overlap with teams in ${inState} covers the whole working day.`,
-      },
-      contactFaq,
-    ],
-    keywords: [
-      state,
-      city,
-      `developer in ${city}`,
-      `full stack developer ${city}`,
-      `mobile app developer ${city}`,
-      `FDE ${city}`,
-    ],
-  };
-};
-
-// International market pages: the English searches companies abroad type ("hire remote GenAI developer UK",
-// "forward deployed engineer Singapore"). Each states the real time difference from India and claims client work
-// only where the client-geography data holds it; elsewhere it says so plainly.
+// International markets for the remote-hiring page: the places companies abroad search from ("hire remote GenAI
+// developer UK", "forward deployed engineer Singapore"). Each row states the real time difference from India and
+// claims client work only where the client-geography data holds it; elsewhere it says so plainly.
 type Market = {
-  id: MarketId;
-  // Name as it reads mid-sentence ("the United Kingdom") and the short form for titles ("UK").
+  // Anchor on the remote-hiring page (#uk), which the retired per-country URLs redirect to.
+  id: string;
+  // Name as it reads mid-sentence ("the United Kingdom").
   name: string;
-  short: string;
-  // "UK teams", "teams in Japan": how the title addresses the reader.
-  teams: string;
-  heading: string;
   countries: string[];
   // Client-country codes from the client-geography data; empty when there has been no client work there yet.
   clientCodes: string[];
@@ -190,87 +116,18 @@ const duration = (minutes: number) => {
     .filter(Boolean)
     .join(" ");
 };
-// "India Standard Time is 5 hours 30 minutes ahead of UK time (4 hours 30 minutes in summer)".
-const zoneGap = (zone: Market["zones"][number]) => {
-  const gap = istOffset - zone.standard;
-  const side = gap > 0 ? "ahead of" : "behind";
-  const summer =
-    zone.daylight === undefined
-      ? ""
-      : ` (${duration(istOffset - zone.daylight)} while ${zone.name} is on daylight saving time)`;
-  return `${duration(gap)} ${side} ${zone.name}${summer}`;
-};
+// "5 hours 30 minutes ahead": where India Standard Time sits against a UTC offset.
+const gapFrom = (offset: number) =>
+  `${duration(istOffset - offset)} ${istOffset > offset ? "ahead" : "behind"}`;
 const clientNames = (codes: string[]) =>
   codes.map((code) => clientCountries.find((c) => c.code === code)!.name);
-const allClientCountries = clientCountries
-  .filter((country) => !country.code.startsWith("IN-"))
-  .map((country): string => country.name)
-  .concat("India");
+const withArticle = (name: string) =>
+  name.startsWith("United") ? `the ${name}` : name;
 
-const marketPage = (market: Market): LandingPage => {
-  const clients = clientNames(market.clientCodes);
-  const clientLine = clients.length
-    ? `Client work has included ${list(clients.map((name) => (name.startsWith("United") ? `the ${name}` : name)))}.`
-    : `There has been no client work in ${market.name} yet; client work so far has spanned ${list(allClientCountries.map((name) => (name.startsWith("United") ? `the ${name}` : name)))}.`;
-  const gaps = market.zones.map(
-    (zone) => `India Standard Time is ${zoneGap(zone)}`,
-  );
-  return {
-    id: market.id,
-    region: true,
-    path: `/hire-remote-developer-${market.id}`,
-    label: `Remote developer for ${market.short}`,
-    eyebrow: `Hire a remote developer for ${market.teams}`,
-    title: `Remote FDE, GenAI & Full-Stack Developer for ${market.heading}`,
-    answerHeading: `Can ${market.teams} hire Rudresh Oza remotely?`,
-    answer: `Yes. Rudresh Oza is a Forward Deployed Engineer (FDE), GenAI developer, and full-stack developer with ${years} years of experience, open to international remote work from ${profile.location}. He builds LangGraph agents, React and Next.js apps, Node.js and FastAPI services, and Azure and AWS platforms for teams in ${market.name}.`,
-    intro: `One remote engineer for the AI agent, the web or mobile app around it, and the cloud it runs on, working inside your team from Jaipur, India. Contact details are at the bottom of this page.`,
-    occupation: "Forward Deployed Engineer",
-    places: market.countries.map((name) => ({ type: "Country", name })),
-    projectIds: ["music-ai", "supply-chain", "anchor", "death-portal"],
-    areaIds: ["genai", "full-stack", "cloud"],
-    placeHeading: `Working with ${market.teams} from India`,
-    placeParagraphs: [
-      `${gaps.join(". ")}. Meeting times and working-hour overlap are agreed per project.`,
-      clientLine,
-      "The work runs remotely, from the first conversation to production: GenAI agents and LLM workflows, web front ends and back ends, React Native apps for iOS and Android, and Azure or AWS cloud platforms.",
-    ],
-    faqs: [
-      {
-        question: `Can a company in ${market.name} hire Rudresh Oza remotely?`,
-        answer: `Yes. Rudresh is open to international remote opportunities and works from ${profile.location} on ${profile.timezone}. ${clientLine}`,
-      },
-      {
-        question: `What is the time difference between India and ${market.name}?`,
-        answer: `${gaps.join(". ")}.`,
-      },
-      {
-        question: `Can Rudresh work as a Forward Deployed Engineer or GenAI developer for a team in ${market.name}?`,
-        answer:
-          "Yes. As a Forward Deployed Engineer he joins the client's team and builds GenAI agents with LangChain and LangGraph, the full-stack app around them, and the cloud platform they run on. He also builds iOS and Android apps in React Native.",
-      },
-      ...(market.languages?.length
-        ? [
-            {
-              question: "Is this site available in a local language?",
-              answer:
-                "Yes. The home, about, contact, projects, and hire pages are also published in the languages linked on this page, translated with AI assistance. Case studies stay in English.",
-            },
-          ]
-        : []),
-      contactFaq,
-    ],
-    keywords: market.keywords,
-    ...(market.languages ? { languages: market.languages } : {}),
-  };
-};
 const markets: Market[] = [
   {
     id: "usa",
     name: "the United States",
-    short: "the US",
-    teams: "US teams",
-    heading: "US Teams",
     countries: ["United States"],
     clientCodes: ["US"],
     zones: [
@@ -282,9 +139,6 @@ const markets: Market[] = [
   {
     id: "uk",
     name: "the United Kingdom",
-    short: "the UK",
-    teams: "UK teams",
-    heading: "UK Teams",
     countries: ["United Kingdom"],
     clientCodes: ["UK"],
     zones: [{ name: "UK time", standard: 0, daylight: 60 }],
@@ -299,9 +153,6 @@ const markets: Market[] = [
   {
     id: "europe",
     name: "Europe",
-    short: "Europe",
-    teams: "European teams",
-    heading: "European Teams",
     countries: [
       "Germany",
       "Switzerland",
@@ -325,11 +176,44 @@ const markets: Market[] = [
     ],
   },
   {
+    id: "china",
+    name: "China",
+    countries: ["China"],
+    clientCodes: ["CN"],
+    zones: [{ name: "China Standard Time", standard: 480 }],
+    languages: ["zh"],
+    keywords: ["China", "remote developer China"],
+  },
+  {
+    id: "singapore",
+    name: "Singapore",
+    countries: ["Singapore"],
+    clientCodes: ["SG"],
+    zones: [{ name: "Singapore Time", standard: 480 }],
+    languages: ["zh", "ms"],
+    keywords: ["Singapore", "SG", "remote developer Singapore"],
+  },
+  {
+    id: "malaysia",
+    name: "Malaysia",
+    countries: ["Malaysia"],
+    clientCodes: [],
+    zones: [{ name: "Malaysia Time", standard: 480 }],
+    languages: ["ms", "zh"],
+    keywords: ["Malaysia", "Kuala Lumpur", "MY", "remote developer Malaysia"],
+  },
+  {
+    id: "japan",
+    name: "Japan",
+    countries: ["Japan"],
+    clientCodes: [],
+    zones: [{ name: "Japan Standard Time", standard: 540 }],
+    languages: ["ja"],
+    keywords: ["Japan", "Tokyo", "日本", "remote developer Japan"],
+  },
+  {
     id: "australia",
     name: "Australia",
-    short: "Australia",
-    teams: "Australian teams",
-    heading: "Australian Teams",
     countries: ["Australia"],
     clientCodes: ["AU"],
     zones: [
@@ -349,9 +233,6 @@ const markets: Market[] = [
   {
     id: "new-zealand",
     name: "New Zealand",
-    short: "New Zealand",
-    teams: "New Zealand teams",
-    heading: "New Zealand Teams",
     countries: ["New Zealand"],
     clientCodes: ["NZ"],
     zones: [{ name: "New Zealand Time", standard: 720, daylight: 780 }],
@@ -363,43 +244,42 @@ const markets: Market[] = [
       "remote developer New Zealand",
     ],
   },
-  {
-    id: "japan",
-    name: "Japan",
-    short: "Japan",
-    teams: "teams in Japan",
-    heading: "Teams in Japan",
-    countries: ["Japan"],
-    clientCodes: [],
-    zones: [{ name: "Japan Standard Time", standard: 540 }],
-    languages: ["ja"],
-    keywords: ["Japan", "Tokyo", "日本", "remote developer Japan"],
-  },
-  {
-    id: "singapore",
-    name: "Singapore",
-    short: "Singapore",
-    teams: "Singapore teams",
-    heading: "Singapore Teams",
-    countries: ["Singapore"],
-    clientCodes: ["SG"],
-    zones: [{ name: "Singapore Time", standard: 480 }],
-    languages: ["zh", "ms"],
-    keywords: ["Singapore", "SG", "remote developer Singapore"],
-  },
-  {
-    id: "malaysia",
-    name: "Malaysia",
-    short: "Malaysia",
-    teams: "Malaysian teams",
-    heading: "Malaysian Teams",
-    countries: ["Malaysia"],
-    clientCodes: [],
-    zones: [{ name: "Malaysia Time", standard: 480 }],
-    languages: ["ms", "zh"],
-    keywords: ["Malaysia", "Kuala Lumpur", "MY", "remote developer Malaysia"],
-  },
 ];
+
+// One row per market for the remote-hiring page's table.
+const timeZoneRows: TimeZoneRow[] = markets.map((market) => {
+  const clients = clientNames(market.clientCodes);
+  return {
+    id: market.id,
+    market: market.name.replace(/^the /, ""),
+    zones: market.zones.map((zone) => ({
+      name: zone.name,
+      standard: gapFrom(zone.standard),
+      ...(zone.daylight === undefined
+        ? {}
+        : { daylight: gapFrom(zone.daylight) }),
+    })),
+    clientWork: clients.length ? `Yes: ${list(clients)}` : "Not yet",
+  };
+});
+const marketsWithClients = markets.filter((m) => m.clientCodes.length);
+const marketsWithoutClients = markets.filter((m) => !m.clientCodes.length);
+const clientCountryNames = marketsWithClients
+  .flatMap((market) => clientNames(market.clientCodes))
+  .map(withArticle);
+// "10 hours 30 minutes ahead of US Eastern Time": the standard-time gap for one zone.
+const gapSentence = (zone: Market["zones"][number]) =>
+  `${gapFrom(zone.standard)}${istOffset > zone.standard ? " of" : ""} ${zone.name}`;
+const zoneGaps = (ids: string[]) =>
+  list(
+    markets
+      .filter((market) => ids.includes(market.id))
+      .flatMap((market) => market.zones.map(gapSentence)),
+  );
+// Client cities the retired state pages named; the India page now answers for them.
+const stateCities = ["Ahmedabad", "Bangalore", "Indore"].filter((city) =>
+  indianCities.includes(city),
+);
 
 export const landingPages: LandingPage[] = [
   {
@@ -468,7 +348,6 @@ export const landingPages: LandingPage[] = [
   },
   {
     id: "rajasthan",
-    region: true,
     path: "/full-stack-developer-rajasthan",
     label: "Full-Stack Developer in Rajasthan",
     eyebrow: "Full-stack developer in Rajasthan",
@@ -533,7 +412,7 @@ export const landingPages: LandingPage[] = [
     path: "/full-stack-developer-india",
     label: "Freelance Full-Stack Developer in India",
     eyebrow: "Freelance full-stack developer in India",
-    title: "Hire a Freelance Full-Stack Developer in India",
+    title: "Freelance Full-Stack Developer in India",
     answerHeading: "Where can I hire a full-stack developer in India?",
     answer: `Rudresh Oza is a full-stack developer in Jaipur, India, available as a freelancer with ${years} years of experience. He builds React and Next.js interfaces, Node.js and FastAPI services, and Azure and AWS platforms, and has delivered for clients in ${list(indianCities.slice(0, 4))} and abroad.`,
     intro:
@@ -558,6 +437,11 @@ export const landingPages: LandingPage[] = [
         answer: `Client work has included ${list(indianCities)}.`,
       },
       {
+        question:
+          "Does Rudresh work with businesses in Gujarat, Karnataka, or Madhya Pradesh?",
+        answer: `Yes. Client work has included ${list(stateCities)}. He works remotely on ${profile.timezone}, the same time zone as the rest of India, and is available on-site in Jaipur.`,
+      },
+      {
         question: "What does a full-stack developer from Rudresh cover?",
         answer: `${stack.description} The stack includes ${list(stackNames)}.`,
       },
@@ -573,6 +457,12 @@ export const landingPages: LandingPage[] = [
       "full stack developer India",
       "hire developer India",
       "freelance developer India",
+      "Gujarat",
+      "Ahmedabad",
+      "Karnataka",
+      "Bangalore",
+      "Indore",
+      "Madhya Pradesh",
     ],
   },
   {
@@ -658,7 +548,7 @@ export const landingPages: LandingPage[] = [
       {
         question: "Can Rudresh build one app for both iOS and Android?",
         answer:
-          "Yes. Death Portal is an iOS and Android app built from a single React Native codebase, and the Tareek dating app was delivered for iOS, Android, and the web.",
+          "Yes. Death Portal is an iOS and Android app built from a single React Native codebase, and the Tareek dating app runs on iOS and Android from one React Native codebase, alongside a React web app.",
       },
       {
         question: "Has Rudresh shipped apps to Google Play?",
@@ -729,7 +619,7 @@ export const landingPages: LandingPage[] = [
       {
         question: "Which mobile apps has he built?",
         answer:
-          "Death Portal (iOS and Android, React Native), Genie AI plant health advisor (Android, on-device TensorFlow Lite), the Fund Flick field app for lending teams (Android), and the Tareek dating app (iOS, Android, and web).",
+          "Death Portal (iOS and Android, React Native), Genie AI plant health advisor (Android, on-device TensorFlow Lite), the Fund Flick field app for lending teams (Android), and the Tareek dating app (iOS and Android in React Native, plus a React web app).",
       },
       contactFaq,
     ],
@@ -740,25 +630,96 @@ export const landingPages: LandingPage[] = [
       "Android developer Jaipur",
     ],
   },
-  regionPage({
-    id: "gujarat",
-    path: "/full-stack-developer-gujarat",
-    state: "Gujarat",
-    city: "Ahmedabad",
-  }),
-  regionPage({
-    id: "karnataka",
-    path: "/full-stack-developer-karnataka",
-    state: "Karnataka",
-    city: "Bangalore",
-  }),
-  regionPage({
-    id: "indore",
-    path: "/full-stack-developer-indore",
-    state: "Madhya Pradesh",
-    city: "Indore",
-  }),
-  ...markets.map(marketPage),
+  {
+    // One page for companies hiring from outside India; the table replaces the earlier per-country pages.
+    id: "remote",
+    path: "/hire-remote-developer",
+    label: "Hire a remote developer (worldwide)",
+    eyebrow: "Hire a remote developer from India",
+    title: "Remote FDE, GenAI & Full-Stack Developer for International Teams",
+    answerHeading: "Can a team outside India hire Rudresh Oza remotely?",
+    answer: `Yes. Rudresh Oza is a Forward Deployed Engineer (FDE), GenAI developer, and full-stack developer with ${years} years of experience, open to international remote work from ${profile.location}. He builds LangGraph agents, React and Next.js apps, Node.js and FastAPI services, and Azure and AWS platforms for teams in the United States, the United Kingdom, Europe, and Asia-Pacific.`,
+    intro:
+      "One remote engineer for the AI agent, the web or mobile app around it, and the cloud it runs on, working inside your team from Jaipur, India. Contact details are at the bottom of this page.",
+    occupation: "Forward Deployed Engineer",
+    places: markets.flatMap((market) =>
+      market.countries.map((name) => ({ type: "Country" as const, name })),
+    ),
+    projectIds: ["music-ai", "supply-chain", "anchor", "death-portal"],
+    areaIds: ["genai", "full-stack", "cloud"],
+    placeHeading: "Time zones and client work by market",
+    placeParagraphs: [
+      `Rudresh works from ${profile.location} on ${profile.timezone}. The table shows where India Standard Time sits against each market's working day, and whether client work has been delivered there. Meeting times and working-hour overlap are agreed per project.`,
+      `Client work has included ${list([...clientCountryNames, "India"])}. There has been no client work in ${list(marketsWithoutClients.map((m) => m.name))} yet.`,
+      "The work runs remotely, from the first conversation to production: GenAI agents and LLM workflows, web front ends and back ends, React Native apps for iOS and Android, and Azure or AWS cloud platforms.",
+    ],
+    timeZones: timeZoneRows,
+    faqs: [
+      {
+        question: "Can a company outside India hire Rudresh Oza remotely?",
+        answer: `Yes. Rudresh is open to international remote opportunities and works from ${profile.location} on ${profile.timezone}. Client work has included ${list(clientCountryNames)}.`,
+      },
+      {
+        question: "What is the time difference between India and my team?",
+        answer: `India Standard Time is ${zoneGaps(["usa", "uk", "europe"])}. It is ${zoneGaps(["singapore", "japan", "australia"])}. Daylight saving time shifts the US, UK, European, Australian, and New Zealand figures by an hour; the table on this page lists both.`,
+      },
+      {
+        question:
+          "Has Rudresh delivered client work in Japan, Malaysia, or my country?",
+        answer: `Client work has included ${list([...clientCountryNames, "India"])}. There has been no client work in ${list(marketsWithoutClients.map((m) => m.name))} yet; remote work is open to teams there and elsewhere.`,
+      },
+      {
+        question:
+          "Can Rudresh work as a Forward Deployed Engineer or GenAI developer for a team abroad?",
+        answer:
+          "Yes. As a Forward Deployed Engineer he joins the client's team and builds GenAI agents with LangChain and LangGraph, the full-stack app around them, and the cloud platform they run on. He also builds iOS and Android apps in React Native.",
+      },
+      {
+        question: "Is this site available in a local language?",
+        answer:
+          "Yes. The home, about, contact, projects, and hire pages are also published in the languages linked on this page, translated with AI assistance. Case studies stay in English.",
+      },
+      contactFaq,
+    ],
+    keywords: [
+      "remote developer",
+      "hire remote developer",
+      "international",
+      "worldwide",
+      "time zone",
+      ...new Set(markets.flatMap((market) => market.keywords)),
+    ],
+    languages: [
+      ...new Set(markets.flatMap((market) => market.languages ?? [])),
+    ],
+  },
+];
+
+// Retired landing URLs and where each one moved. GitHub Pages cannot send a 301, so the build writes a
+// redirect page at each old URL (see redirectPageHtml in the SEO module).
+export const landingRedirects: {
+  from: string;
+  to: LandingPath;
+  hash?: string;
+}[] = [
+  ...[
+    "usa",
+    "uk",
+    "europe",
+    "australia",
+    "new-zealand",
+    "japan",
+    "singapore",
+    "malaysia",
+  ].map((id) => ({
+    from: `/hire-remote-developer-${id}`,
+    to: "/hire-remote-developer" as const,
+    hash: id,
+  })),
+  ...["gujarat", "karnataka", "indore"].map((id) => ({
+    from: `/full-stack-developer-${id}`,
+    to: "/full-stack-developer-india" as const,
+  })),
 ];
 
 export const getLanding = (id: LandingId) =>

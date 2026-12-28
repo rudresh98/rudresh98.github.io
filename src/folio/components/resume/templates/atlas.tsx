@@ -8,20 +8,21 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const SIDEBAR: SectionKey[] = ["skills", "languages", "certifications"];
 
 const SideHeading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.5em] text-[0.8em] font-semibold tracking-[0.14em] uppercase opacity-80">
+  <H2 className="mb-[0.5em] text-[0.8em] font-semibold tracking-[0.14em] uppercase opacity-80">
     {children}
-  </h2>
+  </H2>
 );
 
 const MainHeading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.5em] flex items-center gap-[0.6em] text-[0.85em] font-semibold tracking-[0.12em] text-(--accent) uppercase">
+  <H2 className="mb-[0.5em] flex items-center gap-[0.6em] text-[0.85em] font-semibold tracking-[0.12em] text-(--accent) uppercase">
     {children}
     <span className="h-px flex-1 bg-(--accent)/25" aria-hidden />
-  </h2>
+  </H2>
 );
 
 // Full-height accent sidebar on the left with contact details and short lists.
@@ -37,9 +38,9 @@ export function Atlas({ resume }: TemplateProps) {
       <aside className="w-[34%] shrink-0 bg-(--accent) px-[calc(var(--r-px)*0.55)] py-(--r-py) text-white [--r-muted:rgb(255_255_255/0.78)]">
         <Flow className="space-y-(--r-gap)">
           <div>
-            <h1 className="text-[1.9em] leading-[1.1] font-semibold tracking-tight">
+            <H1 className="text-[1.9em] leading-[1.1] font-semibold tracking-tight">
               {basics.name}
-            </h1>
+            </H1>
             {basics.title && (
               <p className="mt-[0.3em] opacity-85">{basics.title}</p>
             )}

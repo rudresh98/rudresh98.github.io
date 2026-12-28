@@ -28,6 +28,7 @@ export const Route = createFileRoute("/training/")({
       "/training",
       {
         fullTitle: true,
+        locale: match.context.locale,
         jsonLd: [
           courseListJsonLd(),
           breadcrumbJsonLd([

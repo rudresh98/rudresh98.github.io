@@ -7,13 +7,14 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const LEFT: SectionKey[] = ["experience", "projects"];
 
 const Heading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.55em] text-[0.82em] font-semibold tracking-[0.16em] text-(--accent) uppercase">
+  <H2 className="mb-[0.55em] text-[0.82em] font-semibold tracking-[0.16em] text-(--accent) uppercase">
     {children}
-  </h2>
+  </H2>
 );
 
 // Centered, letter-spaced header over two columns split by a hairline.
@@ -26,9 +27,9 @@ export function Duet({ resume }: TemplateProps) {
   return (
     <div className="flex flex-1 flex-col px-(--r-px) pt-(--r-py)">
       <header className="mb-[1.1em] text-center">
-        <h1 className="text-[2.1em] leading-[1.1] font-semibold tracking-[0.14em] uppercase">
+        <H1 className="text-[2.1em] leading-[1.1] font-semibold tracking-[0.14em] uppercase">
           {basics.name}
-        </h1>
+        </H1>
         {basics.title && (
           <p className="mt-[0.3em] text-[1.05em] text-(--accent)">
             {basics.title}

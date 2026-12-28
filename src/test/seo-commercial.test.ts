@@ -5,6 +5,7 @@ import {
   contentUpdated,
   courseJsonLd,
   courseSeo,
+  isIndexedProject,
   llmsTxt,
   metaDescription,
   pageSeo,
@@ -45,6 +46,24 @@ describe("Search titles and descriptions", () => {
       expect(seo.description.length, seo.description).toBeLessThanOrEqual(160);
       expect(seo.description).toContain("Rudresh Oza");
     }
+  });
+  it("fills a short case study or course description from its own data", () => {
+    for (const seo of [
+      ...projects.filter(isIndexedProject).map(projectSeo),
+      ...courses.map(courseSeo),
+    ])
+      expect(seo.description.length, seo.description).toBeGreaterThanOrEqual(
+        120,
+      );
+    expect(courseSeo(courses.find((c) => c.id === "fde")!).description).toBe(
+      "Rudresh Oza: Working embedded with customers to turn business problems into deployed AI systems. A 60-hour, 7-module course, online or on-site.",
+    );
+  });
+  it("names Rudresh Oza in every portfolio page title", () => {
+    // Folio keeps its own app titles.
+    for (const [path, seo] of Object.entries(pageSeo))
+      if (!path.startsWith("/resume-builder"))
+        expect(seo.title, path).toContain("Rudresh Oza");
   });
   it("never leaves a course description cut off mid-sentence", () => {
     for (const course of courses)

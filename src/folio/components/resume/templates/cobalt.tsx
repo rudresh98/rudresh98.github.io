@@ -6,15 +6,16 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const Heading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.5em] flex items-center gap-[0.55em] text-[0.86em] font-bold tracking-[0.12em] text-(--accent) uppercase">
+  <H2 className="mb-[0.5em] flex items-center gap-[0.55em] text-[0.86em] font-bold tracking-[0.12em] text-(--accent) uppercase">
     <span
       className="h-[1.05em] w-[3px] shrink-0 rounded-full bg-(--accent)"
       aria-hidden
     />
     {children}
-  </h2>
+  </H2>
 );
 
 // Cobalt Edge archetype: bold top accent strip + clean asymmetric header + modern single column.
@@ -27,9 +28,9 @@ export function Cobalt({ resume }: TemplateProps) {
         <Flow>
           <header className="mb-(--r-gap) flex items-start justify-between gap-[1.5em] border-b border-black/10 pb-[0.9em]">
             <div className="min-w-0">
-              <h1 className="text-[2.35em] leading-[1.06] font-bold tracking-tight">
+              <H1 className="text-[2.35em] leading-[1.06] font-bold tracking-tight">
                 {basics.name}
-              </h1>
+              </H1>
               {basics.title && (
                 <p className="mt-[0.2em] text-[1.12em] font-medium text-(--accent)">
                   {basics.title}

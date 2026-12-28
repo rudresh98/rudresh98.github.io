@@ -11,13 +11,14 @@ import { CertificationGrid } from "@/components/portfolio/certifications";
 import { Collaboration } from "@/components/portfolio/work";
 
 export const Route = createFileRoute("/certifications")({
-  head: () =>
+  head: ({ match }) =>
     pageHead(
       pageSeo["/certifications"].title,
       pageSeo["/certifications"].description,
       "/certifications",
       {
         fullTitle: true,
+        locale: match.context.locale,
         jsonLd: [
           certificationListJsonLd(),
           breadcrumbJsonLd([

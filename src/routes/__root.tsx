@@ -15,6 +15,7 @@ import {
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import manropeLatin from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header, Footer } from "@/components/portfolio/shell";
 import { Dock } from "@/components/portfolio/dock";
@@ -33,7 +34,7 @@ import {
 } from "@/lib/seo";
 import { isFolioPath, isPreviewSearch } from "@/lib/navigation";
 import { languageRedirectScript, localeFromPath, localePath } from "@/lib/i18n";
-import { messagesFor } from "@/lib/messages";
+import { loadMessages, messagesFor } from "@/lib/messages";
 import {
   LocaleProvider,
   useI18n,
@@ -116,14 +117,18 @@ const documentIsFolio =
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   {
     // The language comes from the URL prefix (/ja/...), so every route's head() can read it from context.
-    beforeLoad: ({ location, preload }) => {
+    beforeLoad: async ({ location, preload }) => {
       if (
         !preload &&
         documentIsFolio !== undefined &&
         isFolioPath(location.pathname) !== documentIsFolio
       )
         throw redirect({ href: location.publicHref, reloadDocument: true });
-      return { locale: localeFromPath(location.publicHref) };
+      const locale = localeFromPath(location.publicHref);
+      // A client-side move into another language (back/forward) fetches that language before its head and
+      // components read it; the opening page's language is already loaded by the router.
+      await loadMessages(locale);
+      return { locale };
     },
     head: ({ match, matches }) => ({
       meta: [
@@ -149,16 +154,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
             },
             { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
             { rel: "manifest", href: "/site.webmanifest" },
-            { rel: "preconnect", href: "https://fonts.googleapis.com" },
+            // The fonts are self-hosted by the stylesheet, so no third-party CSS blocks the first paint;
+            // the Latin file every page uses starts downloading alongside it.
             {
-              rel: "preconnect",
-              href: "https://fonts.gstatic.com",
+              rel: "preload",
+              as: "font",
+              type: "font/woff2",
+              href: manropeLatin,
               crossOrigin: "anonymous",
-            },
-            {
-              rel: "stylesheet",
-              // Atkinson Hyperlegible Next backs the Accessibility page's readable font; its files only download when used.
-              href: "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@200..800&family=Manrope:wght@400;500;600;650;700;800&display=swap",
             },
           ],
     }),

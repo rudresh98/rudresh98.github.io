@@ -7,6 +7,7 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const LEFT: SectionKey[] = [
   "skills",
@@ -16,9 +17,9 @@ const LEFT: SectionKey[] = [
 ];
 
 const Heading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.45em] text-[0.8em] font-bold tracking-[0.16em] text-(--accent) uppercase">
+  <H2 className="mb-[0.45em] text-[0.8em] font-bold tracking-[0.16em] text-(--accent) uppercase">
     {children}
-  </h2>
+  </H2>
 );
 
 // Confident Grid / Compact Grid archetype: Swiss hairline grid with left metadata column and right main column.
@@ -31,9 +32,9 @@ export function Gridline({ resume }: TemplateProps) {
   return (
     <div className="flex flex-1 flex-col px-(--r-px) py-(--r-py)">
       <header className="border-b border-(--r-ink)/20 pb-[0.85em]">
-        <h1 className="text-[2.3em] leading-[1.06] font-bold tracking-tight">
+        <H1 className="text-[2.3em] leading-[1.06] font-bold tracking-tight">
           {basics.name}
-        </h1>
+        </H1>
         {basics.title && (
           <p className="mt-[0.15em] text-[1.08em] font-medium text-(--accent)">
             {basics.title}

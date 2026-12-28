@@ -15,6 +15,8 @@ import type {
   SectionKey,
   StyleOptions,
 } from "@/folio/lib/resume/types";
+import { useDecorativeResume } from "./decorative";
+import { H3 } from "./headings";
 
 export interface TemplateProps {
   resume: Resume;
@@ -206,6 +208,7 @@ export function ContactList({
   layout: "inline" | "stacked";
   className?: string;
 }) {
+  const decorative = useDecorativeResume();
   const items = contactItems(resume.basics);
   if (items.length === 0) return null;
   const { contactLayout, contactIcons, contactDisplay } = resume.design.style;
@@ -245,9 +248,10 @@ export function ContactList({
               resolved === "inline" ? "inline-flex items-center" : undefined
             }
           >
-            {href ? (
+            {href && !decorative ? (
               <a
                 href={href}
+                rel="nofollow"
                 aria-label={iconOnly ? `${kind}: ${value}` : undefined}
                 title={iconOnly ? value : undefined}
                 className="hover:underline"
@@ -337,7 +341,7 @@ function EntryTitle({
 
   if (inlineOrg || inlineLoc) {
     return (
-      <h3>
+      <H3>
         <span className="font-semibold">{entry.title}</span>
         {inlineOrg && (
           <span className={`text-(--r-muted) ${subCls}`}>
@@ -350,10 +354,10 @@ function EntryTitle({
             · {entry.location}
           </span>
         )}
-      </h3>
+      </H3>
     );
   }
-  return <h3 className="font-semibold">{entry.title}</h3>;
+  return <H3 className="font-semibold">{entry.title}</H3>;
 }
 
 function EntryDetails({

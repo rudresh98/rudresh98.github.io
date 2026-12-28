@@ -1,4 +1,12 @@
-import { createContext, Fragment, useContext, type ReactNode } from "react";
+import {
+  createContext,
+  Fragment,
+  useContext,
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import { useRouterState } from "@tanstack/react-router";
 import {
   defaultLocale,
@@ -8,7 +16,14 @@ import {
   localeFromPath,
   type Locale,
 } from "@/lib/i18n";
-import { messagesFor, type Messages } from "@/lib/messages";
+import {
+  hasMessages,
+  loadMessages,
+  messagesFor,
+  messagesVersion,
+  subscribeMessages,
+  type Messages,
+} from "@/lib/messages";
 
 // The visitor's language comes from the URL they are on (/ja/about/), so prerendered HTML, hydration,
 // and every client navigation agree without any extra state.
@@ -21,9 +36,20 @@ export function useRouteLocale(): Locale {
 // The root route provides the language once; components read it from context, so they also render on their
 // own (tests, previews) without a router and default to English.
 const LocaleContext = createContext<Locale>(defaultLocale);
+// Each language's messages load on demand. The router loads the URL's language before it renders, so this
+// normally passes the URL's language straight through; during a client-side move into another language it
+// keeps showing the current one until the new dictionary has arrived, then switches.
 export function LocaleProvider({ children }: { children: ReactNode }) {
+  const routeLocale = useRouteLocale();
+  useSyncExternalStore(subscribeMessages, messagesVersion, messagesVersion);
+  const ready = hasMessages(routeLocale);
+  const [shown, setShown] = useState(routeLocale);
+  if (ready && shown !== routeLocale) setShown(routeLocale);
+  useEffect(() => {
+    if (!ready) void loadMessages(routeLocale).catch(() => {});
+  }, [ready, routeLocale]);
   return (
-    <LocaleContext.Provider value={useRouteLocale()}>
+    <LocaleContext.Provider value={ready ? routeLocale : shown}>
       {children}
     </LocaleContext.Provider>
   );

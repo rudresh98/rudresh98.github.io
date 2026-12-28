@@ -20,22 +20,12 @@ import { Route as ExpertiseRouteImport } from './routes/expertise'
 import { Route as ForwardDeployedEngineerRouteImport } from './routes/forward-deployed-engineer'
 import { Route as FreelanceDeveloperJaipurRouteImport } from './routes/freelance-developer-jaipur'
 import { Route as FullStackDeveloperRouteImport } from './routes/full-stack-developer'
-import { Route as FullStackDeveloperGujaratRouteImport } from './routes/full-stack-developer-gujarat'
 import { Route as FullStackDeveloperIndiaRouteImport } from './routes/full-stack-developer-india'
-import { Route as FullStackDeveloperIndoreRouteImport } from './routes/full-stack-developer-indore'
-import { Route as FullStackDeveloperKarnatakaRouteImport } from './routes/full-stack-developer-karnataka'
 import { Route as FullStackDeveloperRajasthanRouteImport } from './routes/full-stack-developer-rajasthan'
 import { Route as GenaiDeveloperRouteImport } from './routes/genai-developer'
 import { Route as GuidesRouteImport } from './routes/guides'
 import { Route as HireFreelanceFullStackDeveloperRouteImport } from './routes/hire-freelance-full-stack-developer'
-import { Route as HireRemoteDeveloperAustraliaRouteImport } from './routes/hire-remote-developer-australia'
-import { Route as HireRemoteDeveloperEuropeRouteImport } from './routes/hire-remote-developer-europe'
-import { Route as HireRemoteDeveloperJapanRouteImport } from './routes/hire-remote-developer-japan'
-import { Route as HireRemoteDeveloperMalaysiaRouteImport } from './routes/hire-remote-developer-malaysia'
-import { Route as HireRemoteDeveloperNewZealandRouteImport } from './routes/hire-remote-developer-new-zealand'
-import { Route as HireRemoteDeveloperSingaporeRouteImport } from './routes/hire-remote-developer-singapore'
-import { Route as HireRemoteDeveloperUkRouteImport } from './routes/hire-remote-developer-uk'
-import { Route as HireRemoteDeveloperUsaRouteImport } from './routes/hire-remote-developer-usa'
+import { Route as HireRemoteDeveloperRouteImport } from './routes/hire-remote-developer'
 import { Route as MobileAppDeveloperRouteImport } from './routes/mobile-app-developer'
 import { Route as MobileAppDeveloperJaipurRouteImport } from './routes/mobile-app-developer-jaipur'
 import { Route as ProjectsRouteImport } from './routes/projects'
@@ -112,29 +102,11 @@ const FullStackDeveloperRoute = FullStackDeveloperRouteImport.update({
   path: '/full-stack-developer',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FullStackDeveloperGujaratRoute =
-  FullStackDeveloperGujaratRouteImport.update({
-    id: '/full-stack-developer-gujarat',
-    path: '/full-stack-developer-gujarat',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const FullStackDeveloperIndiaRoute = FullStackDeveloperIndiaRouteImport.update({
   id: '/full-stack-developer-india',
   path: '/full-stack-developer-india',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FullStackDeveloperIndoreRoute =
-  FullStackDeveloperIndoreRouteImport.update({
-    id: '/full-stack-developer-indore',
-    path: '/full-stack-developer-indore',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const FullStackDeveloperKarnatakaRoute =
-  FullStackDeveloperKarnatakaRouteImport.update({
-    id: '/full-stack-developer-karnataka',
-    path: '/full-stack-developer-karnataka',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 const FullStackDeveloperRajasthanRoute =
   FullStackDeveloperRajasthanRouteImport.update({
     id: '/full-stack-developer-rajasthan',
@@ -157,50 +129,9 @@ const HireFreelanceFullStackDeveloperRoute =
     path: '/hire-freelance-full-stack-developer',
     getParentRoute: () => rootRouteImport,
   } as any)
-const HireRemoteDeveloperAustraliaRoute =
-  HireRemoteDeveloperAustraliaRouteImport.update({
-    id: '/hire-remote-developer-australia',
-    path: '/hire-remote-developer-australia',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const HireRemoteDeveloperEuropeRoute =
-  HireRemoteDeveloperEuropeRouteImport.update({
-    id: '/hire-remote-developer-europe',
-    path: '/hire-remote-developer-europe',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const HireRemoteDeveloperJapanRoute =
-  HireRemoteDeveloperJapanRouteImport.update({
-    id: '/hire-remote-developer-japan',
-    path: '/hire-remote-developer-japan',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const HireRemoteDeveloperMalaysiaRoute =
-  HireRemoteDeveloperMalaysiaRouteImport.update({
-    id: '/hire-remote-developer-malaysia',
-    path: '/hire-remote-developer-malaysia',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const HireRemoteDeveloperNewZealandRoute =
-  HireRemoteDeveloperNewZealandRouteImport.update({
-    id: '/hire-remote-developer-new-zealand',
-    path: '/hire-remote-developer-new-zealand',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const HireRemoteDeveloperSingaporeRoute =
-  HireRemoteDeveloperSingaporeRouteImport.update({
-    id: '/hire-remote-developer-singapore',
-    path: '/hire-remote-developer-singapore',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const HireRemoteDeveloperUkRoute = HireRemoteDeveloperUkRouteImport.update({
-  id: '/hire-remote-developer-uk',
-  path: '/hire-remote-developer-uk',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HireRemoteDeveloperUsaRoute = HireRemoteDeveloperUsaRouteImport.update({
-  id: '/hire-remote-developer-usa',
-  path: '/hire-remote-developer-usa',
+const HireRemoteDeveloperRoute = HireRemoteDeveloperRouteImport.update({
+  id: '/hire-remote-developer',
+  path: '/hire-remote-developer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MobileAppDeveloperRoute = MobileAppDeveloperRouteImport.update({
@@ -312,22 +243,12 @@ export interface FileRoutesByFullPath {
   '/forward-deployed-engineer': typeof ForwardDeployedEngineerRoute
   '/freelance-developer-jaipur': typeof FreelanceDeveloperJaipurRoute
   '/full-stack-developer': typeof FullStackDeveloperRoute
-  '/full-stack-developer-gujarat': typeof FullStackDeveloperGujaratRoute
   '/full-stack-developer-india': typeof FullStackDeveloperIndiaRoute
-  '/full-stack-developer-indore': typeof FullStackDeveloperIndoreRoute
-  '/full-stack-developer-karnataka': typeof FullStackDeveloperKarnatakaRoute
   '/full-stack-developer-rajasthan': typeof FullStackDeveloperRajasthanRoute
   '/genai-developer': typeof GenaiDeveloperRoute
   '/guides': typeof GuidesRouteWithChildren
   '/hire-freelance-full-stack-developer': typeof HireFreelanceFullStackDeveloperRoute
-  '/hire-remote-developer-australia': typeof HireRemoteDeveloperAustraliaRoute
-  '/hire-remote-developer-europe': typeof HireRemoteDeveloperEuropeRoute
-  '/hire-remote-developer-japan': typeof HireRemoteDeveloperJapanRoute
-  '/hire-remote-developer-malaysia': typeof HireRemoteDeveloperMalaysiaRoute
-  '/hire-remote-developer-new-zealand': typeof HireRemoteDeveloperNewZealandRoute
-  '/hire-remote-developer-singapore': typeof HireRemoteDeveloperSingaporeRoute
-  '/hire-remote-developer-uk': typeof HireRemoteDeveloperUkRoute
-  '/hire-remote-developer-usa': typeof HireRemoteDeveloperUsaRoute
+  '/hire-remote-developer': typeof HireRemoteDeveloperRoute
   '/mobile-app-developer': typeof MobileAppDeveloperRoute
   '/mobile-app-developer-jaipur': typeof MobileAppDeveloperJaipurRoute
   '/projects': typeof ProjectsRouteWithChildren
@@ -360,21 +281,11 @@ export interface FileRoutesByTo {
   '/forward-deployed-engineer': typeof ForwardDeployedEngineerRoute
   '/freelance-developer-jaipur': typeof FreelanceDeveloperJaipurRoute
   '/full-stack-developer': typeof FullStackDeveloperRoute
-  '/full-stack-developer-gujarat': typeof FullStackDeveloperGujaratRoute
   '/full-stack-developer-india': typeof FullStackDeveloperIndiaRoute
-  '/full-stack-developer-indore': typeof FullStackDeveloperIndoreRoute
-  '/full-stack-developer-karnataka': typeof FullStackDeveloperKarnatakaRoute
   '/full-stack-developer-rajasthan': typeof FullStackDeveloperRajasthanRoute
   '/genai-developer': typeof GenaiDeveloperRoute
   '/hire-freelance-full-stack-developer': typeof HireFreelanceFullStackDeveloperRoute
-  '/hire-remote-developer-australia': typeof HireRemoteDeveloperAustraliaRoute
-  '/hire-remote-developer-europe': typeof HireRemoteDeveloperEuropeRoute
-  '/hire-remote-developer-japan': typeof HireRemoteDeveloperJapanRoute
-  '/hire-remote-developer-malaysia': typeof HireRemoteDeveloperMalaysiaRoute
-  '/hire-remote-developer-new-zealand': typeof HireRemoteDeveloperNewZealandRoute
-  '/hire-remote-developer-singapore': typeof HireRemoteDeveloperSingaporeRoute
-  '/hire-remote-developer-uk': typeof HireRemoteDeveloperUkRoute
-  '/hire-remote-developer-usa': typeof HireRemoteDeveloperUsaRoute
+  '/hire-remote-developer': typeof HireRemoteDeveloperRoute
   '/mobile-app-developer': typeof MobileAppDeveloperRoute
   '/mobile-app-developer-jaipur': typeof MobileAppDeveloperJaipurRoute
   '/snugbox': typeof SnugboxRoute
@@ -405,22 +316,12 @@ export interface FileRoutesById {
   '/forward-deployed-engineer': typeof ForwardDeployedEngineerRoute
   '/freelance-developer-jaipur': typeof FreelanceDeveloperJaipurRoute
   '/full-stack-developer': typeof FullStackDeveloperRoute
-  '/full-stack-developer-gujarat': typeof FullStackDeveloperGujaratRoute
   '/full-stack-developer-india': typeof FullStackDeveloperIndiaRoute
-  '/full-stack-developer-indore': typeof FullStackDeveloperIndoreRoute
-  '/full-stack-developer-karnataka': typeof FullStackDeveloperKarnatakaRoute
   '/full-stack-developer-rajasthan': typeof FullStackDeveloperRajasthanRoute
   '/genai-developer': typeof GenaiDeveloperRoute
   '/guides': typeof GuidesRouteWithChildren
   '/hire-freelance-full-stack-developer': typeof HireFreelanceFullStackDeveloperRoute
-  '/hire-remote-developer-australia': typeof HireRemoteDeveloperAustraliaRoute
-  '/hire-remote-developer-europe': typeof HireRemoteDeveloperEuropeRoute
-  '/hire-remote-developer-japan': typeof HireRemoteDeveloperJapanRoute
-  '/hire-remote-developer-malaysia': typeof HireRemoteDeveloperMalaysiaRoute
-  '/hire-remote-developer-new-zealand': typeof HireRemoteDeveloperNewZealandRoute
-  '/hire-remote-developer-singapore': typeof HireRemoteDeveloperSingaporeRoute
-  '/hire-remote-developer-uk': typeof HireRemoteDeveloperUkRoute
-  '/hire-remote-developer-usa': typeof HireRemoteDeveloperUsaRoute
+  '/hire-remote-developer': typeof HireRemoteDeveloperRoute
   '/mobile-app-developer': typeof MobileAppDeveloperRoute
   '/mobile-app-developer-jaipur': typeof MobileAppDeveloperJaipurRoute
   '/projects': typeof ProjectsRouteWithChildren
@@ -455,22 +356,12 @@ export interface FileRouteTypes {
     | '/forward-deployed-engineer'
     | '/freelance-developer-jaipur'
     | '/full-stack-developer'
-    | '/full-stack-developer-gujarat'
     | '/full-stack-developer-india'
-    | '/full-stack-developer-indore'
-    | '/full-stack-developer-karnataka'
     | '/full-stack-developer-rajasthan'
     | '/genai-developer'
     | '/guides'
     | '/hire-freelance-full-stack-developer'
-    | '/hire-remote-developer-australia'
-    | '/hire-remote-developer-europe'
-    | '/hire-remote-developer-japan'
-    | '/hire-remote-developer-malaysia'
-    | '/hire-remote-developer-new-zealand'
-    | '/hire-remote-developer-singapore'
-    | '/hire-remote-developer-uk'
-    | '/hire-remote-developer-usa'
+    | '/hire-remote-developer'
     | '/mobile-app-developer'
     | '/mobile-app-developer-jaipur'
     | '/projects'
@@ -503,21 +394,11 @@ export interface FileRouteTypes {
     | '/forward-deployed-engineer'
     | '/freelance-developer-jaipur'
     | '/full-stack-developer'
-    | '/full-stack-developer-gujarat'
     | '/full-stack-developer-india'
-    | '/full-stack-developer-indore'
-    | '/full-stack-developer-karnataka'
     | '/full-stack-developer-rajasthan'
     | '/genai-developer'
     | '/hire-freelance-full-stack-developer'
-    | '/hire-remote-developer-australia'
-    | '/hire-remote-developer-europe'
-    | '/hire-remote-developer-japan'
-    | '/hire-remote-developer-malaysia'
-    | '/hire-remote-developer-new-zealand'
-    | '/hire-remote-developer-singapore'
-    | '/hire-remote-developer-uk'
-    | '/hire-remote-developer-usa'
+    | '/hire-remote-developer'
     | '/mobile-app-developer'
     | '/mobile-app-developer-jaipur'
     | '/snugbox'
@@ -547,22 +428,12 @@ export interface FileRouteTypes {
     | '/forward-deployed-engineer'
     | '/freelance-developer-jaipur'
     | '/full-stack-developer'
-    | '/full-stack-developer-gujarat'
     | '/full-stack-developer-india'
-    | '/full-stack-developer-indore'
-    | '/full-stack-developer-karnataka'
     | '/full-stack-developer-rajasthan'
     | '/genai-developer'
     | '/guides'
     | '/hire-freelance-full-stack-developer'
-    | '/hire-remote-developer-australia'
-    | '/hire-remote-developer-europe'
-    | '/hire-remote-developer-japan'
-    | '/hire-remote-developer-malaysia'
-    | '/hire-remote-developer-new-zealand'
-    | '/hire-remote-developer-singapore'
-    | '/hire-remote-developer-uk'
-    | '/hire-remote-developer-usa'
+    | '/hire-remote-developer'
     | '/mobile-app-developer'
     | '/mobile-app-developer-jaipur'
     | '/projects'
@@ -596,22 +467,12 @@ export interface RootRouteChildren {
   ForwardDeployedEngineerRoute: typeof ForwardDeployedEngineerRoute
   FreelanceDeveloperJaipurRoute: typeof FreelanceDeveloperJaipurRoute
   FullStackDeveloperRoute: typeof FullStackDeveloperRoute
-  FullStackDeveloperGujaratRoute: typeof FullStackDeveloperGujaratRoute
   FullStackDeveloperIndiaRoute: typeof FullStackDeveloperIndiaRoute
-  FullStackDeveloperIndoreRoute: typeof FullStackDeveloperIndoreRoute
-  FullStackDeveloperKarnatakaRoute: typeof FullStackDeveloperKarnatakaRoute
   FullStackDeveloperRajasthanRoute: typeof FullStackDeveloperRajasthanRoute
   GenaiDeveloperRoute: typeof GenaiDeveloperRoute
   GuidesRoute: typeof GuidesRouteWithChildren
   HireFreelanceFullStackDeveloperRoute: typeof HireFreelanceFullStackDeveloperRoute
-  HireRemoteDeveloperAustraliaRoute: typeof HireRemoteDeveloperAustraliaRoute
-  HireRemoteDeveloperEuropeRoute: typeof HireRemoteDeveloperEuropeRoute
-  HireRemoteDeveloperJapanRoute: typeof HireRemoteDeveloperJapanRoute
-  HireRemoteDeveloperMalaysiaRoute: typeof HireRemoteDeveloperMalaysiaRoute
-  HireRemoteDeveloperNewZealandRoute: typeof HireRemoteDeveloperNewZealandRoute
-  HireRemoteDeveloperSingaporeRoute: typeof HireRemoteDeveloperSingaporeRoute
-  HireRemoteDeveloperUkRoute: typeof HireRemoteDeveloperUkRoute
-  HireRemoteDeveloperUsaRoute: typeof HireRemoteDeveloperUsaRoute
+  HireRemoteDeveloperRoute: typeof HireRemoteDeveloperRoute
   MobileAppDeveloperRoute: typeof MobileAppDeveloperRoute
   MobileAppDeveloperJaipurRoute: typeof MobileAppDeveloperJaipurRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
@@ -703,32 +564,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FullStackDeveloperRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/full-stack-developer-gujarat': {
-      id: '/full-stack-developer-gujarat'
-      path: '/full-stack-developer-gujarat'
-      fullPath: '/full-stack-developer-gujarat'
-      preLoaderRoute: typeof FullStackDeveloperGujaratRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/full-stack-developer-india': {
       id: '/full-stack-developer-india'
       path: '/full-stack-developer-india'
       fullPath: '/full-stack-developer-india'
       preLoaderRoute: typeof FullStackDeveloperIndiaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/full-stack-developer-indore': {
-      id: '/full-stack-developer-indore'
-      path: '/full-stack-developer-indore'
-      fullPath: '/full-stack-developer-indore'
-      preLoaderRoute: typeof FullStackDeveloperIndoreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/full-stack-developer-karnataka': {
-      id: '/full-stack-developer-karnataka'
-      path: '/full-stack-developer-karnataka'
-      fullPath: '/full-stack-developer-karnataka'
-      preLoaderRoute: typeof FullStackDeveloperKarnatakaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/full-stack-developer-rajasthan': {
@@ -759,60 +599,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HireFreelanceFullStackDeveloperRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/hire-remote-developer-australia': {
-      id: '/hire-remote-developer-australia'
-      path: '/hire-remote-developer-australia'
-      fullPath: '/hire-remote-developer-australia'
-      preLoaderRoute: typeof HireRemoteDeveloperAustraliaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hire-remote-developer-europe': {
-      id: '/hire-remote-developer-europe'
-      path: '/hire-remote-developer-europe'
-      fullPath: '/hire-remote-developer-europe'
-      preLoaderRoute: typeof HireRemoteDeveloperEuropeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hire-remote-developer-japan': {
-      id: '/hire-remote-developer-japan'
-      path: '/hire-remote-developer-japan'
-      fullPath: '/hire-remote-developer-japan'
-      preLoaderRoute: typeof HireRemoteDeveloperJapanRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hire-remote-developer-malaysia': {
-      id: '/hire-remote-developer-malaysia'
-      path: '/hire-remote-developer-malaysia'
-      fullPath: '/hire-remote-developer-malaysia'
-      preLoaderRoute: typeof HireRemoteDeveloperMalaysiaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hire-remote-developer-new-zealand': {
-      id: '/hire-remote-developer-new-zealand'
-      path: '/hire-remote-developer-new-zealand'
-      fullPath: '/hire-remote-developer-new-zealand'
-      preLoaderRoute: typeof HireRemoteDeveloperNewZealandRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hire-remote-developer-singapore': {
-      id: '/hire-remote-developer-singapore'
-      path: '/hire-remote-developer-singapore'
-      fullPath: '/hire-remote-developer-singapore'
-      preLoaderRoute: typeof HireRemoteDeveloperSingaporeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hire-remote-developer-uk': {
-      id: '/hire-remote-developer-uk'
-      path: '/hire-remote-developer-uk'
-      fullPath: '/hire-remote-developer-uk'
-      preLoaderRoute: typeof HireRemoteDeveloperUkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hire-remote-developer-usa': {
-      id: '/hire-remote-developer-usa'
-      path: '/hire-remote-developer-usa'
-      fullPath: '/hire-remote-developer-usa'
-      preLoaderRoute: typeof HireRemoteDeveloperUsaRouteImport
+    '/hire-remote-developer': {
+      id: '/hire-remote-developer'
+      path: '/hire-remote-developer'
+      fullPath: '/hire-remote-developer'
+      preLoaderRoute: typeof HireRemoteDeveloperRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mobile-app-developer': {
@@ -1020,22 +811,12 @@ const rootRouteChildren: RootRouteChildren = {
   ForwardDeployedEngineerRoute: ForwardDeployedEngineerRoute,
   FreelanceDeveloperJaipurRoute: FreelanceDeveloperJaipurRoute,
   FullStackDeveloperRoute: FullStackDeveloperRoute,
-  FullStackDeveloperGujaratRoute: FullStackDeveloperGujaratRoute,
   FullStackDeveloperIndiaRoute: FullStackDeveloperIndiaRoute,
-  FullStackDeveloperIndoreRoute: FullStackDeveloperIndoreRoute,
-  FullStackDeveloperKarnatakaRoute: FullStackDeveloperKarnatakaRoute,
   FullStackDeveloperRajasthanRoute: FullStackDeveloperRajasthanRoute,
   GenaiDeveloperRoute: GenaiDeveloperRoute,
   GuidesRoute: GuidesRouteWithChildren,
   HireFreelanceFullStackDeveloperRoute: HireFreelanceFullStackDeveloperRoute,
-  HireRemoteDeveloperAustraliaRoute: HireRemoteDeveloperAustraliaRoute,
-  HireRemoteDeveloperEuropeRoute: HireRemoteDeveloperEuropeRoute,
-  HireRemoteDeveloperJapanRoute: HireRemoteDeveloperJapanRoute,
-  HireRemoteDeveloperMalaysiaRoute: HireRemoteDeveloperMalaysiaRoute,
-  HireRemoteDeveloperNewZealandRoute: HireRemoteDeveloperNewZealandRoute,
-  HireRemoteDeveloperSingaporeRoute: HireRemoteDeveloperSingaporeRoute,
-  HireRemoteDeveloperUkRoute: HireRemoteDeveloperUkRoute,
-  HireRemoteDeveloperUsaRoute: HireRemoteDeveloperUsaRoute,
+  HireRemoteDeveloperRoute: HireRemoteDeveloperRoute,
   MobileAppDeveloperRoute: MobileAppDeveloperRoute,
   MobileAppDeveloperJaipurRoute: MobileAppDeveloperJaipurRoute,
   ProjectsRoute: ProjectsRouteWithChildren,

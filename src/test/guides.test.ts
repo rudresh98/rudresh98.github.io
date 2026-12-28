@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { getGuide, guideMarkdown, guides } from "@/lib/guides";
+import { getGuide, guideMarkdown, guides, guidesFor } from "@/lib/guides";
+import { roles } from "@/lib/roles";
 import {
   faqJsonLd,
   guideJsonLd,
@@ -57,14 +58,30 @@ describe("Guides", () => {
       expect(getGuide(guide.slug)).toBe(guide);
     }
   });
+  it("is linked back from the role and hire pages it supports", () => {
+    // Role and landing pages render guidesFor(their path), so these are each guide's inbound links.
+    const linkingPages = [...roles, ...landingPages].map((page) => page.path);
+    for (const guide of guides) {
+      const inbound = linkingPages.filter((path) =>
+        guidesFor(path).includes(guide),
+      );
+      expect(inbound.length, guide.slug).toBeGreaterThanOrEqual(2);
+    }
+    expect(guidesFor("/full-stack-developer").map((g) => g.slug)).toEqual([
+      "how-to-hire-a-freelance-full-stack-developer",
+    ]);
+    expect(guidesFor("/about")).toEqual([]);
+  });
   it("marks up each guide as an article by the site's Person with FAQ markup", () => {
     for (const guide of guides) {
       const ld = guideJsonLd(guide) as {
         "@type": string;
         author: { "@id": string };
         datePublished: string;
+        image: string;
         speakable: unknown;
       };
+      expect(ld.image).toBe("https://rudresh98.github.io/og-image.png");
       expect(ld["@type"]).toBe("TechArticle");
       expect(ld.author["@id"]).toBe("https://rudresh98.github.io/#person");
       expect(ld.datePublished).toBe(guide.published);

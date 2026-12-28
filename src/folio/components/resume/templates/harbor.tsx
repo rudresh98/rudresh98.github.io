@@ -8,6 +8,7 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const SIDEBAR: SectionKey[] = [
   "skills",
@@ -17,9 +18,9 @@ const SIDEBAR: SectionKey[] = [
 ];
 
 const Heading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.5em] text-[0.85em] font-semibold tracking-[0.12em] text-(--accent) uppercase">
+  <H2 className="mb-[0.5em] text-[0.85em] font-semibold tracking-[0.12em] text-(--accent) uppercase">
     {children}
-  </h2>
+  </H2>
 );
 
 // Full-width header, main column on the left and a tinted sidebar on the right.
@@ -33,9 +34,9 @@ export function Harbor({ resume }: TemplateProps) {
     <div className="flex flex-1 flex-col">
       <PrintBackdrop className="right-0 w-[33%] bg-(--accent-soft)" />
       <header className="border-b-[3px] bg-white border-(--accent) px-(--r-px) pt-(--r-py) pb-[calc(var(--r-py)*0.45)]">
-        <h1 className="text-[2.3em] leading-[1.1] font-semibold tracking-tight">
+        <H1 className="text-[2.3em] leading-[1.1] font-semibold tracking-tight">
           {basics.name}
-        </h1>
+        </H1>
         {basics.title && (
           <p className="mt-[0.15em] text-[1.1em] text-(--r-muted)">
             {basics.title}

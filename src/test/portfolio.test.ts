@@ -77,6 +77,7 @@ describe("Portfolio interactions", () => {
       "https://play.google.com/store/apps/details?id=com.hydrofarmtech.Genie_AI",
     );
     expect(getProject("tareek")?.links).toBeUndefined();
+    expect(getProject("mealboy")?.links).toBeUndefined();
   });
   it("does not resolve unknown case studies", () => {
     expect(getProject("unknown")).toBeUndefined();

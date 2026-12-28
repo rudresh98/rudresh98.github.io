@@ -59,7 +59,8 @@
 - [x] Link Pollstar to the AI Agent Platform and Genie AI (Google Play) to Plant Health Advisor.
 - [x] Add MealBoy, Tareek, and the Maitrii Infotech, Fundflick, AI2Go Solutions, and Qualitech Group websites with illustrative diagrams and live links.
 - [x] Merge the Fund Flick Android app into the Fund Flick case study and add the Fund Flick HRMS with a full AWS + LangGraph system map.
-- [ ] Rudresh confirms Tareek's stack and a working link.
+- [x] Rudresh confirms Tareek's stack (React Native, React, Node.js, MongoDB).
+- [ ] Rudresh confirms a working link for Tareek.
 
 ## Dock navigation and command palette
 - [x] Replace the top nav with a floating, magnifying bottom dock (compact dock + bottom sheet on phones).

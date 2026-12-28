@@ -6,11 +6,12 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const Heading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.5em] inline-block rounded-full bg-(--accent-soft) px-[0.75em] py-[0.14em] text-[0.82em] font-bold tracking-[0.1em] text-(--accent) uppercase">
+  <H2 className="mb-[0.5em] inline-block rounded-full bg-(--accent-soft) px-[0.75em] py-[0.14em] text-[0.82em] font-bold tracking-[0.1em] text-(--accent) uppercase">
     {children}
-  </h2>
+  </H2>
 );
 
 // Creative Accent / Plum Accent archetype: rounded inset header card with pill section badges and tag skills.
@@ -20,9 +21,9 @@ export function Vivid({ resume }: TemplateProps) {
     <div className="px-(--r-px) py-(--r-py)">
       <Flow>
         <header className="mb-(--r-gap) rounded-[0.65em] bg-(--accent) px-[1.4em] py-[1.15em] text-white">
-          <h1 className="text-[2.25em] leading-[1.08] font-bold tracking-tight">
+          <H1 className="text-[2.25em] leading-[1.08] font-bold tracking-tight">
             {basics.name}
-          </h1>
+          </H1>
           {basics.title && (
             <p className="mt-[0.2em] text-[1.1em] font-medium opacity-90">
               {basics.title}

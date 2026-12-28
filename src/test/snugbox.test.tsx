@@ -144,7 +144,10 @@ describe("Snugbox navigation and search", () => {
   });
 
   it("shows the app card, not the site card, when the page is shared", async () => {
-    const head = await Route.options.head!({} as never);
+    // The head reads the URL's language from the route context.
+    const head = await Route.options.head!({
+      match: { context: { locale: "en" } },
+    } as never);
     const image = "https://rudresh98.github.io/snugbox-og.jpg";
     for (const tag of [
       { property: "og:image", content: image },

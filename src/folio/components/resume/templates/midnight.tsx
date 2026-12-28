@@ -8,19 +8,20 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const SIDEBAR: SectionKey[] = ["skills", "languages", "certifications"];
 
 const SideHeading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.5em] text-[0.78em] font-semibold tracking-[0.16em] text-white/70 uppercase">
+  <H2 className="mb-[0.5em] text-[0.78em] font-semibold tracking-[0.16em] text-white/70 uppercase">
     {children}
-  </h2>
+  </H2>
 );
 
 const MainHeading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.55em] border-l-[3px] border-(--accent) pl-[0.55em] text-[0.86em] font-bold tracking-[0.11em] text-(--r-ink) uppercase">
+  <H2 className="mb-[0.55em] border-l-[3px] border-(--accent) pl-[0.55em] text-[0.86em] font-bold tracking-[0.11em] text-(--r-ink) uppercase">
     {children}
-  </h2>
+  </H2>
 );
 
 // FlowCV Midnight Column archetype: deep charcoal left sidebar with crisp white type and left-accented main headings.
@@ -36,9 +37,9 @@ export function Midnight({ resume }: TemplateProps) {
       <aside className="w-[33%] shrink-0 bg-[#181b22] px-[calc(var(--r-px)*0.58)] py-(--r-py) text-white [--accent-soft:rgb(255_255_255/0.14)] [--r-muted:rgb(255_255_255/0.72)]">
         <Flow className="space-y-(--r-gap)">
           <header className="border-b border-white/15 pb-[0.8em]">
-            <h1 className="text-[1.95em] leading-[1.1] font-bold tracking-tight">
+            <H1 className="text-[1.95em] leading-[1.1] font-bold tracking-tight">
               {basics.name}
-            </h1>
+            </H1>
             {basics.title && (
               <p className="mt-[0.3em] text-[1em] font-medium text-white/85">
                 {basics.title}

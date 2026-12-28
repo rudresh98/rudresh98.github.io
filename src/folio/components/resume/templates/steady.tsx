@@ -7,6 +7,7 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const SIDEBAR: SectionKey[] = [
   "education",
@@ -16,9 +17,9 @@ const SIDEBAR: SectionKey[] = [
 ];
 
 const Heading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.5em] border-b border-(--accent)/35 pb-[0.22em] text-[0.8em] font-bold tracking-[0.13em] text-(--accent) uppercase">
+  <H2 className="mb-[0.5em] border-b border-(--accent)/35 pb-[0.22em] text-[0.8em] font-bold tracking-[0.13em] text-(--accent) uppercase">
     {children}
-  </h2>
+  </H2>
 );
 
 // FlowCV Steady Form archetype: full-width header over a clean hairline-divided two-column body.
@@ -32,9 +33,9 @@ export function Steady({ resume }: TemplateProps) {
     <div className="px-(--r-px) py-(--r-py)">
       <Flow>
         <header className="mb-(--r-gap) border-b border-(--r-rule) pb-[0.85em]">
-          <h1 className="text-[2.25em] leading-[1.1] font-semibold tracking-tight">
+          <H1 className="text-[2.25em] leading-[1.1] font-semibold tracking-tight">
             {basics.name}
-          </h1>
+          </H1>
           {basics.title && (
             <p className="mt-[0.18em] text-[1.1em] font-medium text-(--accent)">
               {basics.title}

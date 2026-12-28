@@ -4,13 +4,14 @@ import { Page } from "@/components/portfolio/content";
 import { SkillsHub } from "@/components/portfolio/skills";
 import { Collaboration } from "@/components/portfolio/work";
 export const Route = createFileRoute("/expertise")({
-  head: () =>
+  head: ({ match }) =>
     pageHead(
       pageSeo["/expertise"].title,
       pageSeo["/expertise"].description,
       "/expertise",
       {
         fullTitle: true,
+        locale: match.context.locale,
         jsonLd: [
           breadcrumbJsonLd([
             { name: "Home", path: "/" },

@@ -18,6 +18,7 @@ import { authCopy, firebaseConfig, initials } from "@/lib/auth";
 import { loadFirestore } from "@/lib/firestore";
 import { resumeSummary } from "@/lib/saved-resumes";
 import { SAMPLE_RESUME } from "@/folio/lib/resume/sample";
+import { FOLIO_TEMPLATE_COUNT } from "@/folio/lib/seo-data";
 import { setResume } from "@/folio/lib/resume/store";
 import type { Resume } from "@/folio/lib/resume/types";
 import { breadcrumbJsonLd, pageHead, pageSeo } from "@/lib/seo";
@@ -25,9 +26,10 @@ import { breadcrumbJsonLd, pageHead, pageSeo } from "@/lib/seo";
 const seo = pageSeo["/account"];
 
 export const Route = createFileRoute("/account")({
-  head: () =>
+  head: ({ match }) =>
     pageHead(seo.title, seo.description, "/account", {
       fullTitle: true,
+      locale: match.context.locale,
       noindex: true,
       jsonLd: [
         breadcrumbJsonLd([
@@ -376,7 +378,7 @@ function AccountPage() {
                     </Button>
                     <Button asChild variant="outline" className="shadow-none">
                       <Link to="/resume-builder/templates">
-                        Browse 24 templates
+                        Browse {FOLIO_TEMPLATE_COUNT} templates
                       </Link>
                     </Button>
                   </div>

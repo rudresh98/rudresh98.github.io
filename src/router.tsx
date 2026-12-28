@@ -11,8 +11,19 @@ import {
   localePath,
   stripLocale,
 } from "./lib/i18n";
+import { loadAllMessages, loadMessages } from "./lib/messages";
 
-export const getRouter = (options: { history?: RouterHistory } = {}) => {
+// Async so the page's language is in memory before anything renders: the browser loads only the dictionary
+// for the URL it opened (before hydration, so it matches the prerendered HTML), while the prerender, which
+// serves every language, loads them all.
+export const getRouter = async (options: { history?: RouterHistory } = {}) => {
+  if (typeof window === "undefined") await loadAllMessages();
+  else
+    await loadMessages(
+      localeFromPath(
+        options.history?.location.pathname ?? window.location.pathname,
+      ),
+    );
   const queryClient = new QueryClient();
 
   const router = createRouter({

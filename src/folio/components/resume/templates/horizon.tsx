@@ -8,6 +8,7 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const SIDEBAR: SectionKey[] = [
   "skills",
@@ -17,9 +18,9 @@ const SIDEBAR: SectionKey[] = [
 ];
 
 const Heading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.45em] text-[0.84em] font-bold tracking-[0.12em] text-(--accent) uppercase">
+  <H2 className="mb-[0.45em] text-[0.84em] font-bold tracking-[0.12em] text-(--accent) uppercase">
     {children}
-  </h2>
+  </H2>
 );
 
 // Sage / Petrol Horizon archetype: solid accent header band + soft tinted left sidebar + white main column.
@@ -33,9 +34,9 @@ export function Horizon({ resume }: TemplateProps) {
     <div className="flex flex-1 flex-col">
       <PrintBackdrop className="left-0 w-[33%] bg-(--accent-soft)" />
       <header className="bg-(--accent) px-(--r-px) pt-[calc(var(--r-py)*0.85)] pb-[calc(var(--r-py)*0.6)] text-white">
-        <h1 className="text-[2.3em] leading-[1.08] font-semibold tracking-tight">
+        <H1 className="text-[2.3em] leading-[1.08] font-semibold tracking-tight">
           {basics.name}
-        </h1>
+        </H1>
         {basics.title && (
           <p className="mt-[0.18em] text-[1.1em] opacity-90">{basics.title}</p>
         )}

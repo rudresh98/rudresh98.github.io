@@ -13,7 +13,7 @@ export function downloadNeedsSignIn(status: AuthStatus): boolean {
 export const gateCopy = {
   eyebrow: "Sign in to download",
   title: "Sign in with Google to download your PDF",
-  body: "Your resume stays on this device. Signing in only unlocks the download, and nothing you wrote is sent anywhere. Your PDF opens right after you sign in.",
+  body: "Signing in unlocks the download and saves a copy of your resume to your account, so you can reopen it on another device. Your PDF opens right after you sign in.",
   button: "Continue with Google",
   checking: "Checking your sign-in…",
   readyEyebrow: "Signed in",

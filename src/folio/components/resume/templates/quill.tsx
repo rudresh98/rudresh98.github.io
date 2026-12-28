@@ -6,6 +6,7 @@ import {
   SectionBody,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 // Minimal layout: a thin accent rule on the left edge and section titles in
 // their own column beside the content.
@@ -20,9 +21,9 @@ export function Quill({ resume }: TemplateProps) {
           <header className="mb-(--r-gap) grid grid-cols-[24%_1fr] gap-x-[6mm]">
             <div />
             <div>
-              <h1 className="text-[2.3em] leading-[1.1] font-semibold tracking-tight">
+              <H1 className="text-[2.3em] leading-[1.1] font-semibold tracking-tight">
                 {basics.name}
-              </h1>
+              </H1>
               {basics.title && (
                 <p className="mt-[0.15em] text-[1.1em] text-(--accent)">
                   {basics.title}
@@ -41,9 +42,9 @@ export function Quill({ resume }: TemplateProps) {
                 key={key}
                 className="grid grid-cols-[24%_1fr] gap-x-[6mm]"
               >
-                <h2 className="pt-[0.15em] text-[0.8em] font-semibold tracking-[0.14em] text-(--accent) uppercase">
+                <H2 className="pt-[0.15em] text-[0.8em] font-semibold tracking-[0.14em] text-(--accent) uppercase">
                   {resume.sectionMeta[key].title}
-                </h2>
+                </H2>
                 <SectionBody resume={resume} sectionKey={key} />
               </section>
             ))}

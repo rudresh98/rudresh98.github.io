@@ -26,7 +26,8 @@ export type Guide = {
   answer: string;
   sections: GuideSection[];
   faqs: Faq[];
-  // Internal links to the pages this guide supports.
+  // Internal links to the pages this guide supports. Each of those pages links back (guidesFor), so a guide
+  // is reachable from the pages whose search it explains, not only from the guides index.
   related: { label: string; path: string }[];
 };
 
@@ -117,6 +118,10 @@ export const guides: Guide[] = [
       {
         label: "Freelance FDE, GenAI & full-stack developer in Jaipur",
         path: "/freelance-developer-jaipur",
+      },
+      {
+        label: "Remote FDE, GenAI & full-stack developer",
+        path: "/hire-remote-developer",
       },
       { label: "Forward Deployed Engineering course", path: "/training/fde" },
       { label: "Case studies", path: "/projects" },
@@ -209,6 +214,11 @@ export const guides: Guide[] = [
         label: "Hire a freelance full-stack developer",
         path: "/hire-freelance-full-stack-developer",
       },
+      { label: "Full-stack developer for hire", path: "/full-stack-developer" },
+      {
+        label: "Freelance full-stack developer in India",
+        path: "/full-stack-developer-india",
+      },
       {
         label: "Full-stack developer in Rajasthan",
         path: "/full-stack-developer-rajasthan",
@@ -297,6 +307,9 @@ export const guides: Guide[] = [
 
 export const getGuide = (slug: string) =>
   guides.find((guide) => guide.slug === slug);
+// The guides that name this page as one they support; the page links back to them.
+export const guidesFor = (path: string) =>
+  guides.filter((guide) => guide.related.some((link) => link.path === path));
 
 // Plain text of a guide, used for llms-full.txt and the .md copy beside each guide.
 export function guideMarkdown(guide: Guide) {

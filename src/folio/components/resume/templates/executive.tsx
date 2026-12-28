@@ -6,11 +6,12 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const Heading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.45em] border-b-[1.5px] border-(--r-ink) pb-[0.2em] text-[0.85em] font-bold tracking-[0.14em] uppercase">
+  <H2 className="mb-[0.45em] border-b-[1.5px] border-(--r-ink) pb-[0.2em] text-[0.85em] font-bold tracking-[0.14em] uppercase">
     {children}
-  </h2>
+  </H2>
 );
 
 // McKinsey / Executive archetype: crisp corporate single column, dark rules, single-line skills.
@@ -20,9 +21,9 @@ export function Executive({ resume }: TemplateProps) {
     <div className="px-(--r-px) py-(--r-py)">
       <Flow>
         <header className="mb-(--r-gap) border-b-2 border-(--r-ink) pb-[0.75em] text-center">
-          <h1 className="text-[2.25em] leading-[1.08] font-bold tracking-[0.04em] uppercase">
+          <H1 className="text-[2.25em] leading-[1.08] font-bold tracking-[0.04em] uppercase">
             {basics.name}
-          </h1>
+          </H1>
           {basics.title && (
             <p className="mt-[0.2em] text-[1.05em] font-medium text-(--accent)">
               {basics.title}

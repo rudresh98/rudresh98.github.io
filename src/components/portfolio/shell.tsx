@@ -198,34 +198,18 @@ export function Footer() {
               {roleText(role, locale).title}
             </Link>
           ))}
-          {landingPages
-            .filter((page) => !page.region)
-            .map((page) => (
-              <Link
-                key={page.id}
-                to={page.path}
-                lang={locale === "en" ? undefined : "en"}
-              >
-                {page.label}
-              </Link>
-            ))}
+          {landingPages.map((page) => (
+            <Link
+              key={page.id}
+              to={page.path}
+              lang={locale === "en" ? undefined : "en"}
+            >
+              {page.label}
+            </Link>
+          ))}
           <Link to="/guides" lang={locale === "en" ? undefined : "en"}>
             Guides
           </Link>
-        </nav>
-        <nav
-          aria-label="Hire by region"
-          lang={locale === "en" ? undefined : "en"}
-          className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs"
-        >
-          <span className="text-muted-foreground">Hire by region:</span>
-          {landingPages
-            .filter((page) => page.region)
-            .map((page) => (
-              <Link key={page.id} to={page.path}>
-                {page.label}
-              </Link>
-            ))}
         </nav>
         <nav
           aria-label="Tools"

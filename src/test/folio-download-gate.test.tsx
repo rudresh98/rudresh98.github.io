@@ -22,12 +22,14 @@ describe("Folio download gate", () => {
     expect(downloadNeedsSignIn("disabled")).toBe(false);
   });
 
-  it("offers Google sign-in, says the resume stays on the device, and can be closed", () => {
+  it("offers Google sign-in, says signing in saves a copy to the account, and can be closed", () => {
     render(<SignInDialog {...props} />);
     expect(screen.getByRole("dialog")).toHaveAccessibleName(
       /Sign in with Google to download/,
     );
-    expect(screen.getByText(/stays on this device/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/saves a copy of your resume to your account/),
+    ).toBeInTheDocument();
     fireEvent.click(
       screen.getByRole("button", { name: /Continue with Google/ }),
     );

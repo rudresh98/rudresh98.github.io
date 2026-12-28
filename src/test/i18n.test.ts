@@ -6,6 +6,7 @@ import {
   googleTranslateLanguages,
   googleTranslateUrl,
   isTranslatedPath,
+  isUntranslatedCopy,
   languageRedirect,
   languageRedirectScript,
   localeCodes,
@@ -14,7 +15,7 @@ import {
   stripLocale,
   translatedPaths,
 } from "@/lib/i18n";
-import { messages } from "@/lib/messages";
+import { messages } from "@/lib/messages/all";
 import { en } from "@/lib/messages/en";
 import {
   canonicalUrl,
@@ -169,17 +170,31 @@ describe("Language SEO", () => {
       title: seoText("/about", "ja").title,
     });
   });
-  it("canonicalizes untranslated pages to English with no alternates", () => {
-    const head = pageHead("Case", "d", "/projects/music-ai", { locale: "de" });
-    expect(head.links).toEqual([
+  it("keeps a language-prefixed copy of an English-only page out of the index", () => {
+    expect(isUntranslatedCopy("/de/projects/music-ai/")).toBe(true);
+    expect(isUntranslatedCopy("/projects/music-ai/")).toBe(false);
+    expect(isUntranslatedCopy("/de/about/")).toBe(false);
+    const copy = pageHead("Case", "d", "/projects/music-ai", { locale: "de" });
+    expect(copy.links).toEqual([]);
+    expect(copy.meta).toContainEqual({
+      name: "robots",
+      content: "noindex, follow",
+    });
+    expect(copy.meta).toContainEqual({
+      property: "og:locale",
+      content: "en_US",
+    });
+    // The English URL is the page: indexable, with its own canonical and no alternates.
+    const english = pageHead("Case", "d", "/projects/music-ai");
+    expect(english.links).toEqual([
       {
         rel: "canonical",
         href: "https://rudresh98.github.io/projects/music-ai/",
       },
     ]);
-    expect(head.meta).toContainEqual({
-      property: "og:locale",
-      content: "en_US",
+    expect(english.meta).not.toContainEqual({
+      name: "robots",
+      content: "noindex, follow",
     });
   });
   it("lists a self-referencing alternate set for every language in the sitemap", () => {

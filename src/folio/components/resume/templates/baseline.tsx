@@ -6,15 +6,16 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const Heading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.5em] text-[1.02em] font-semibold tracking-tight text-(--r-ink)">
+  <H2 className="mb-[0.5em] text-[1.02em] font-semibold tracking-tight text-(--r-ink)">
     {children}
     <span
       className="mt-[0.2em] block h-[1.5px] w-[2.4em] bg-(--accent)"
       aria-hidden
     />
-  </h2>
+  </H2>
 );
 
 // Pure Baseline / Even Line archetype: ultra-minimalist single column with calm typography and short accent rules.
@@ -24,9 +25,9 @@ export function Baseline({ resume }: TemplateProps) {
     <div className="px-(--r-px) py-(--r-py)">
       <Flow>
         <header className="mb-(--r-gap) border-b border-black/10 pb-[0.95em]">
-          <h1 className="text-[2.4em] leading-[1.06] font-semibold tracking-tight">
+          <H1 className="text-[2.4em] leading-[1.06] font-semibold tracking-tight">
             {basics.name}
-          </h1>
+          </H1>
           {basics.title && (
             <p className="mt-[0.2em] text-[1.12em] text-(--r-muted)">
               {basics.title}

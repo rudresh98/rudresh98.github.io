@@ -6,11 +6,12 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const Heading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.5em] border-b border-(--accent)/30 pb-[0.25em] text-[0.82em] font-semibold tracking-[0.12em] text-(--accent) uppercase">
+  <H2 className="mb-[0.5em] border-b border-(--accent)/30 pb-[0.25em] text-[0.82em] font-semibold tracking-[0.12em] text-(--accent) uppercase">
     {children}
-  </h2>
+  </H2>
 );
 
 // Classic single column: left-aligned header, accent section rules.
@@ -20,9 +21,9 @@ export function Meridian({ resume }: TemplateProps) {
     <div className="px-(--r-px) py-(--r-py)">
       <Flow>
         <header className="mb-(--r-gap)">
-          <h1 className="text-[2.3em] leading-[1.1] font-semibold tracking-tight">
+          <H1 className="text-[2.3em] leading-[1.1] font-semibold tracking-tight">
             {basics.name}
-          </h1>
+          </H1>
           {basics.title && (
             <p className="mt-[0.15em] text-[1.15em] text-(--accent)">
               {basics.title}

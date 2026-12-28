@@ -5,11 +5,13 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Flame, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { achievements } from "@/lib/portfolio";
 import { courseFaqs } from "@/lib/faq";
+import { guidesFor } from "@/lib/guides";
 import { contentUpdated, contentUpdatedLabel } from "@/lib/seo";
 import { FaqSection } from "./faq";
 import {
   courseCategories,
   courseEnquiryHref,
+  coursePath,
   courses,
   filterCourses,
   getNextCourse,
@@ -342,6 +344,14 @@ export function CourseDetail({ course }: { course: Course }) {
         eyebrow="Course questions"
         title={`Questions about ${course.title}`}
       />
+      {guidesFor(coursePath(course.id)).map((guide) => (
+        <p key={guide.slug} className="mb-10 text-sm text-muted-foreground">
+          Guide:{" "}
+          <Link to="/guides/$slug" params={{ slug: guide.slug }}>
+            {guide.title}
+          </Link>
+        </p>
+      ))}
       <Reveal className="course-detail-enquiry">
         <div>
           <h2>Interested in this course?</h2>

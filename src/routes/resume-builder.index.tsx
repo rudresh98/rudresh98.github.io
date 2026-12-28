@@ -13,9 +13,10 @@ import { LandingPage } from "@/folio/pages/landing";
 const seo = pageSeo["/resume-builder"];
 
 export const Route = createFileRoute("/resume-builder/")({
-  head: () =>
+  head: ({ match }) =>
     pageHead(seo.title, seo.description, "/resume-builder", {
       fullTitle: true,
+      locale: match.context.locale,
       jsonLd: [
         breadcrumbJsonLd([
           { name: "Home", path: "/" },

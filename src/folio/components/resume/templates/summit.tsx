@@ -6,15 +6,16 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const Heading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.5em] flex items-center gap-[0.55em] text-[1.05em] font-semibold">
+  <H2 className="mb-[0.5em] flex items-center gap-[0.55em] text-[1.05em] font-semibold">
     <span
       className="size-[0.55em] shrink-0 rounded-[1px] bg-(--accent)"
       aria-hidden
     />
     {children}
-  </h2>
+  </H2>
 );
 
 // Solid accent banner across the top, single column below.
@@ -23,9 +24,9 @@ export function Summit({ resume }: TemplateProps) {
   return (
     <div>
       <header className="bg-(--accent) px-(--r-px) pt-(--r-py) pb-[calc(var(--r-py)*0.55)] text-white">
-        <h1 className="text-[2.4em] leading-[1.1] font-semibold tracking-tight">
+        <H1 className="text-[2.4em] leading-[1.1] font-semibold tracking-tight">
           {basics.name}
-        </h1>
+        </H1>
         {basics.title && (
           <p className="mt-[0.2em] text-[1.15em] opacity-90">{basics.title}</p>
         )}

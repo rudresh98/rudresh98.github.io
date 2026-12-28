@@ -6,11 +6,12 @@ import {
   type HeadingComponent,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const Heading: HeadingComponent = ({ children }) => (
-  <h2 className="mb-[0.55em] rounded-[0.3em] bg-(--accent-soft) px-[0.6em] py-[0.1em] text-[0.85em] font-semibold tracking-[0.1em] text-(--accent) uppercase">
+  <H2 className="mb-[0.55em] rounded-[0.3em] bg-(--accent-soft) px-[0.6em] py-[0.1em] text-[0.85em] font-semibold tracking-[0.1em] text-(--accent) uppercase">
     {children}
-  </h2>
+  </H2>
 );
 
 // Tinted heading bars and skills set as tags. Friendly, still one column.
@@ -20,9 +21,9 @@ export function Facet({ resume }: TemplateProps) {
     <div className="px-(--r-px) py-(--r-py)">
       <Flow>
         <header className="mb-(--r-gap) text-center">
-          <h1 className="text-[2.3em] leading-[1.1] font-semibold tracking-tight">
+          <H1 className="text-[2.3em] leading-[1.1] font-semibold tracking-tight">
             {basics.name}
-          </h1>
+          </H1>
           {basics.title && (
             <p className="mt-[0.15em] text-[1.1em] text-(--accent)">
               {basics.title}

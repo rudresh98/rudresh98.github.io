@@ -20,13 +20,14 @@ import {
 import { profile } from "@/lib/portfolio";
 import { pageHead, pageSeo, breadcrumbJsonLd } from "@/lib/seo";
 export const Route = createFileRoute("/accessibility")({
-  head: () =>
+  head: ({ match }) =>
     pageHead(
       pageSeo["/accessibility"].title,
       pageSeo["/accessibility"].description,
       "/accessibility",
       {
         fullTitle: true,
+        locale: match.context.locale,
         jsonLd: [
           breadcrumbJsonLd([
             { name: "Home", path: "/" },

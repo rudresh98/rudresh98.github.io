@@ -7,6 +7,7 @@ import {
   SectionBody,
   type TemplateProps,
 } from "./shared";
+import { H1, H2 } from "./headings";
 
 const UNDATED: SectionKey[] = ["summary", "skills", "languages"];
 
@@ -17,9 +18,9 @@ export function Chronicle({ resume }: TemplateProps) {
     <div className="px-(--r-px) py-(--r-py)">
       <Flow>
         <header className="mb-(--r-gap) border-b-[1.5px] border-(--r-ink) pb-[0.9em]">
-          <h1 className="text-[2.3em] leading-[1.1] font-semibold tracking-tight">
+          <H1 className="text-[2.3em] leading-[1.1] font-semibold tracking-tight">
             {basics.name}
-          </h1>
+          </H1>
           {basics.title && (
             <p className="mt-[0.15em] text-[1.1em] text-(--accent)">
               {basics.title}
@@ -35,9 +36,9 @@ export function Chronicle({ resume }: TemplateProps) {
           {visibleSections(resume).map((key) => (
             <section key={key}>
               <DatedGrid>
-                <h2 className="mb-[0.4em] text-[0.82em] font-semibold tracking-[0.14em] text-(--accent) uppercase">
+                <H2 className="mb-[0.4em] text-[0.82em] font-semibold tracking-[0.14em] text-(--accent) uppercase">
                   {resume.sectionMeta[key].title}
-                </h2>
+                </H2>
               </DatedGrid>
               {UNDATED.includes(key) ? (
                 <DatedGrid>

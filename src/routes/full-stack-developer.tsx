@@ -11,10 +11,12 @@ import { navText } from "@/lib/navigation";
 import { Collaboration } from "@/components/portfolio/work";
 import { RoleLanding } from "@/components/portfolio/roles";
 
-const role = getRole("full-stack-developer")!;
+// Looked up inside head and the component, not once at module scope: a shared module-level value would be
+// split into its own tiny chunk that every page then has to fetch.
 export const Route = createFileRoute("/full-stack-developer")({
   head: ({ match }) => {
     const locale = match.context.locale;
+    const role = getRole("full-stack-developer")!;
     return pageHead(
       pageSeo[role.path].title,
       pageSeo[role.path].description,
@@ -41,7 +43,7 @@ export const Route = createFileRoute("/full-stack-developer")({
 function RolePage() {
   return (
     <>
-      <RoleLanding role={role} />
+      <RoleLanding role={getRole("full-stack-developer")!} />
       <Collaboration />
     </>
   );

@@ -8,6 +8,7 @@ import {
 import { snugbox } from "@/lib/snugbox";
 import { snugboxFeatureIcons } from "@/lib/snugbox-icons";
 import {
+  snugboxScreenAvif,
   snugboxScreenImages as images,
   snugboxScreenSizes as sizes,
 } from "@/lib/snugbox-screens";
@@ -22,13 +23,14 @@ import {
   AppSteps,
 } from "@/components/portfolio/app-showcase";
 export const Route = createFileRoute("/snugbox")({
-  head: () =>
+  head: ({ match }) =>
     pageHead(
       pageSeo["/snugbox"].title,
       pageSeo["/snugbox"].description,
       "/snugbox",
       {
         fullTitle: true,
+        locale: match.context.locale,
         image: snugbox.shareImage,
         jsonLd: [
           softwareApplicationJsonLd(
@@ -56,7 +58,12 @@ function Snugbox() {
           actions={<AppDownload app={snugbox} className="app-intro-download" />}
         />
         <AppFeatures app={snugbox} icons={snugboxFeatureIcons} />
-        <AppScreens app={snugbox} images={images} sizes={sizes} />
+        <AppScreens
+          app={snugbox}
+          images={images}
+          sizes={sizes}
+          avif={snugboxScreenAvif}
+        />
         <AppSteps app={snugbox} />
         <div className="border-t border-border pb-16 pt-6">
           <SnugboxLegalLinks />

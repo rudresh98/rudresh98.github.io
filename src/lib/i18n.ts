@@ -192,6 +192,12 @@ export function isTranslatedPath(path: string) {
   return (translatedPaths as readonly string[]).includes(clean);
 }
 
+// A language-prefixed URL of a page that is not translated: the English page inside translated chrome. Search
+// engines are told not to index it (the English URL is the page), so it has no canonical or hreflang of its own.
+export function isUntranslatedCopy(path: string) {
+  return localeFromPath(path) !== defaultLocale && !isTranslatedPath(path);
+}
+
 export type Alternate = { hreflang: string; path: string };
 
 // hreflang entries for a translated page: every language plus regional variants, and x-default (English).

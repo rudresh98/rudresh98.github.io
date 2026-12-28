@@ -17,6 +17,8 @@ import {
   FOLIO_CAPABILITIES,
   FOLIO_FAQ,
   FOLIO_STEPS,
+  FOLIO_TEMPLATE_COUNT,
+  FOLIO_TEMPLATE_COUNT_WORDS,
 } from "@/folio/lib/seo-data";
 
 const HERO_SPECIMEN = sampleWithDesign({
@@ -76,7 +78,7 @@ export function LandingPage() {
                   to="/resume-builder/templates"
                   className="inline-flex h-12 items-center rounded-md border border-line-strong bg-surface px-6 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-paper-deep"
                 >
-                  Browse 24 templates
+                  Browse {FOLIO_TEMPLATE_COUNT} templates
                 </Link>
               </div>
 
@@ -106,7 +108,7 @@ export function LandingPage() {
             <div className="relative flex flex-col justify-between bg-paper-deep px-5 py-12 sm:px-8 lg:p-10">
               <div className="mb-6 flex items-center justify-between font-mono text-[0.72rem] tracking-[0.06em] text-ink-muted">
                 <span>A4 · 210 × 297 MM</span>
-                <span>24 LIVE TEMPLATES</span>
+                <span>{FOLIO_TEMPLATE_COUNT} LIVE TEMPLATES</span>
               </div>
 
               <div className="relative mx-auto my-2 flex w-full max-w-[390px] items-center justify-center py-4">
@@ -168,7 +170,7 @@ export function LandingPage() {
                 Four steps from first draft to print-ready PDF.
               </h2>
               <p className="font-mono text-xs text-ink-muted">
-                No account to build · 100% in-browser
+                No account to build · Runs in your browser
               </p>
             </div>
 
@@ -206,7 +208,7 @@ export function LandingPage() {
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
                 <h2 className="font-display text-3xl leading-tight font-semibold tracking-[-0.025em] text-ink sm:text-4xl">
-                  Twenty-four structural layouts.
+                  {FOLIO_TEMPLATE_COUNT_WORDS} structural layouts.
                 </h2>
                 <p className="mt-2.5 max-w-[52ch] text-sm leading-relaxed text-ink-muted">
                   Pick any template to open it live in the editor — switch
@@ -217,7 +219,7 @@ export function LandingPage() {
                 to="/resume-builder/templates"
                 className="group inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
               >
-                Explore all 24 templates
+                Explore all {FOLIO_TEMPLATE_COUNT} templates
                 <ArrowRight className="size-4 transition-transform duration-150 group-hover:translate-x-1" />
               </Link>
             </div>

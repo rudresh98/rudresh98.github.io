@@ -9,7 +9,9 @@ import {
   landingSkills,
   type LandingPage,
 } from "@/lib/landing-pages";
+import { guidesFor } from "@/lib/guides";
 import { locales, localePath, rememberLanguage } from "@/lib/i18n";
+import { roles } from "@/lib/roles";
 import { profile } from "@/lib/portfolio";
 import { landingUpdated, landingUpdatedLabel } from "@/lib/seo";
 import { Page, PageIntro } from "./content";
@@ -99,6 +101,84 @@ export function LandingPageView({ page }: { page: LandingPage }) {
             )}
           </div>
         </section>
+        {page.timeZones && (
+          <section className="section" aria-labelledby="landing-zones-heading">
+            <Reveal>
+              <h2 id="landing-zones-heading" className="section-heading">
+                India Standard Time against your working day
+              </h2>
+            </Reveal>
+            {/* Focusable so keyboard users can scroll the table sideways on a narrow screen. */}
+            <div
+              className="mt-8 overflow-x-auto"
+              role="region"
+              aria-labelledby="landing-zones-heading"
+              tabIndex={0}
+            >
+              <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
+                <caption className="sr-only">
+                  Where India Standard Time sits against each market&apos;s time
+                  zone, and whether client work has been delivered there
+                </caption>
+                <thead>
+                  <tr className="border-b border-border">
+                    <th scope="col" className="py-3 pr-4 font-bold">
+                      Market
+                    </th>
+                    <th scope="col" className="py-3 pr-4 font-bold">
+                      Time zone
+                    </th>
+                    <th scope="col" className="py-3 pr-4 font-bold">
+                      India is
+                    </th>
+                    <th scope="col" className="py-3 pr-4 font-bold">
+                      In daylight saving time
+                    </th>
+                    <th scope="col" className="py-3 font-bold">
+                      Client work
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {page.timeZones.flatMap((row) =>
+                    row.zones.map((zone, index) => (
+                      <tr
+                        key={`${row.id}-${zone.name}`}
+                        id={index === 0 ? row.id : undefined}
+                        className="scroll-mt-24 border-b border-border align-top"
+                      >
+                        {index === 0 && (
+                          <th
+                            scope="row"
+                            rowSpan={row.zones.length}
+                            className="py-3 pr-4 font-bold"
+                          >
+                            {row.market}
+                          </th>
+                        )}
+                        <td className="py-3 pr-4 text-muted-foreground">
+                          {zone.name}
+                        </td>
+                        <td className="py-3 pr-4">{zone.standard}</td>
+                        <td className="py-3 pr-4 text-muted-foreground">
+                          {zone.daylight ?? "No daylight saving time"}
+                        </td>
+                        {index === 0 && (
+                          <td
+                            rowSpan={row.zones.length}
+                            className="py-3 text-muted-foreground"
+                          >
+                            {row.clientWork}
+                          </td>
+                        )}
+                      </tr>
+                    )),
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
         <section className="section" aria-labelledby="landing-work-heading">
           <Reveal>
             <h2 id="landing-work-heading" className="section-heading">
@@ -220,17 +300,29 @@ export function LandingPageView({ page }: { page: LandingPage }) {
         >
           <span className="text-muted-foreground">Also:</span>
           {landingPages
-            .filter(
-              (other) => other.id !== page.id && (page.region || !other.region),
-            )
+            .filter((other) => other.id !== page.id)
             .map((other) => (
               <Link key={other.id} to={other.path}>
                 {other.label}
               </Link>
             ))}
-          <Link to="/full-stack-developer">
-            Full-stack developer (worldwide)
-          </Link>
+          {/* The hire page for this page's occupation, so each place page points at the one page for the role. */}
+          {roles
+            .filter((role) => role.title === page.occupation)
+            .map((role) => (
+              <Link key={role.id} to={role.path}>
+                {role.title} for hire (worldwide)
+              </Link>
+            ))}
+          {guidesFor(page.path).map((guide) => (
+            <Link
+              key={guide.slug}
+              to="/guides/$slug"
+              params={{ slug: guide.slug }}
+            >
+              {guide.title} (guide)
+            </Link>
+          ))}
         </nav>
       </div>
     </Page>

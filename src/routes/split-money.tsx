@@ -23,13 +23,14 @@ import {
 } from "@/components/portfolio/app-showcase";
 // No preview card of its own yet, so link previews keep the site card.
 export const Route = createFileRoute("/split-money")({
-  head: () =>
+  head: ({ match }) =>
     pageHead(
       pageSeo["/split-money"].title,
       pageSeo["/split-money"].description,
       "/split-money",
       {
         fullTitle: true,
+        locale: match.context.locale,
         jsonLd: [
           softwareApplicationJsonLd(
             splitMoney,

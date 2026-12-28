@@ -5,6 +5,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   ViewTransition,
 } from "react";
 import { Link } from "@tanstack/react-router";
@@ -22,6 +23,7 @@ import {
 } from "@/folio/components/icons";
 import { InstallButton } from "@/folio/components/install-button";
 import { ResumeDocument } from "@/folio/components/resume/resume-document";
+import { FOLIO_TEMPLATE_COUNT } from "@/folio/lib/seo-data";
 import { AccountButton } from "@/folio/components/site/account-button";
 import { Logo } from "@/folio/components/site/logo";
 import { ThemeToggle } from "@/folio/components/theme-toggle";
@@ -58,7 +60,7 @@ const RAIL_ITEMS = [
   {
     id: "templates",
     label: "Templates",
-    subtitle: "24 structural layouts",
+    subtitle: `${FOLIO_TEMPLATE_COUNT} structural layouts`,
     Icon: LayoutGrid,
   },
   {
@@ -75,6 +77,8 @@ const RAIL_ITEMS = [
   },
 ] as const;
 
+const subscribeNever = () => () => {};
+
 export function Editor() {
   const resume = useResume();
   const [tab, setTab] = useState<RailTab>("content");
@@ -84,6 +88,13 @@ export function Editor() {
   const [signInOpen, setSignInOpen] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const exportContainerRef = useRef<HTMLDivElement>(null);
+  // The export and print copies exist for the visitor's own download, so they are added in the browser
+  // and left out of the prerendered page, which would otherwise carry the sample resume three times.
+  const inBrowser = useSyncExternalStore(
+    subscribeNever,
+    () => true,
+    () => false,
+  );
   const awaitingPostSignInPrint = useRef(false);
   const autoDownloadHandled = useRef(false);
   const auth = useAuth();
@@ -182,8 +193,7 @@ export function Editor() {
       {
         target: '[data-tour="studio-rail"]',
         title: "Welcome to Folio Studio",
-        description:
-          "Use this rail to switch between your resume Content, 24 Templates, Layout geometry, and Style details.",
+        description: `Use this rail to switch between your resume Content, ${FOLIO_TEMPLATE_COUNT} Templates, Layout geometry, and Style details.`,
         placement: "right",
         beforeShow: () => {
           setMobileView("edit");
@@ -204,8 +214,7 @@ export function Editor() {
       {
         target: "#tab-templates",
         title: "Switch templates anytime",
-        description:
-          "Content and design are separate — try any of the 24 structural layouts without retyping a single word.",
+        description: `Content and design are separate — try any of the ${FOLIO_TEMPLATE_COUNT} structural layouts without retyping a single word.`,
         placement: "right",
         beforeShow: () => {
           setMobileView("edit");
@@ -504,13 +513,13 @@ export function Editor() {
         className="pointer-events-none fixed top-0 -left-[10000px] opacity-0 print:hidden"
         style={{ width: paper.widthPx }}
       >
-        <ResumeDocument resume={resume} />
+        {inBrowser && <ResumeDocument resume={resume} />}
       </div>
 
       {/* Print-only resume at true paper size */}
       <div className="hidden print:block">
         <style>{`@page { size: ${paper.width} ${paper.height}; margin: 0; }`}</style>
-        <ResumeDocument resume={resume} />
+        {inBrowser && <ResumeDocument resume={resume} />}
       </div>
     </>
   );

@@ -199,17 +199,18 @@ export const projects: Project[] = [
     seoDescription:
       "A free in-browser resume builder with exact layout controls, local PDF and DOCX import, and ATS-readable PDF export.",
     context:
-      "A resume builder for detail-minded job seekers who want exact control over layout, spacing, and type, with no server for the resume, which stays on the visitor's device; a Google sign-in is needed only to download the PDF.",
+      "A resume builder for detail-minded job seekers who want exact control over layout, spacing, and type, with the resume saved in the visitor's browser; a Google sign-in unlocks the PDF download and syncs the resume to the visitor's account.",
     contributions: [
       "Built the editor with React, TypeScript, and Tailwind CSS, with a live preview at true A4 and US Letter size and page-break indicators.",
       "Kept resume content and design apart, so switching templates reflows the same text without retyping.",
       "Added layout controls for margins in millimeters, font size in points, line height, and section, entry, and inline gaps.",
       "Parsed imported PDF, DOCX, and TXT resumes locally in the browser with PDF.js and Mammoth.",
       "Exported selectable-text PDFs with clickable links directly in the browser, behind a Google sign-in that unlocks the download.",
-      "Made it an installable app that opens offline, with a service worker scoped to the builder and the resume saved only in local storage.",
+      "Made it an installable app that opens offline, with a service worker scoped to the builder and the resume saved in local storage.",
+      "Synced signed-in visitors' resumes to Firestore, with local storage as the offline copy and guest fallback.",
     ],
     outcome:
-      "Shipped a live, installable resume builder on this site that works offline and keeps every resume on the visitor's device.",
+      "Shipped a live, installable resume builder on this site that works offline and keeps a copy of every resume on the visitor's device.",
     nodes: [
       "File import",
       "Content editor",
@@ -248,19 +249,28 @@ export const projects: Project[] = [
     id: "reporting",
     title: "Automated Reporting Tool",
     category: "Cloud",
-    tags: ["Angular", "Amazon S3", "Automation"],
+    tags: ["Angular", "Node.js", "Amazon S3", "Automation"],
     description:
-      "A redesigned enterprise reporting experience with automated report generation and cloud uploads.",
+      "A redesigned enterprise reporting tool with scheduled report generation, chart dashboards, file export, and uploads to Amazon S3.",
     context:
-      "A cloud-secured managed reporting tool requiring UI modernization and reliable reporting workflows.",
+      "A cloud-secured managed reporting tool requiring UI modernization and reliable reporting workflows. Reports had to run on a schedule without someone starting them, be readable as charts in the interface, and be available as files to download.",
     contributions: [
       "Revamped the complete interface using Angular 12 with architectural improvements.",
-      "Automated report generation and uploads to Amazon S3.",
+      "Built the charts and dashboards that present report data in the interface.",
+      "Developed the Node.js service that generates the reports and uploads them to Amazon S3.",
+      "Scheduled report generation, so reports run automatically without someone starting them.",
+      "Added export, so each report is available as a downloadable file.",
       "Resolved 15 complex application issues within a single month through targeted debugging.",
     ],
     outcome:
-      "Modernized the reporting interface and improved stability by resolving 15 issues in one month.",
-    nodes: ["Report generation", "Angular UI", "Amazon S3", "Debugging"],
+      "Modernized the reporting interface, put report generation on a schedule, and improved stability by resolving 15 issues in one month.",
+    nodes: [
+      "Angular UI",
+      "Dashboards",
+      "Node.js service",
+      "Amazon S3",
+      "Debugging",
+    ],
   },
   {
     id: "death-portal",
@@ -322,7 +332,7 @@ export const projects: Project[] = [
     title: "MealBoy Ordering Platform",
     category: "Full Stack",
     client: "MealBoy",
-    links: [{ label: "Visit mealboy.nl", url: "https://mealboy.nl/" }],
+    // No live link: the site now at mealboy.nl is a later rebuild by another team (confirmed by Rudresh).
     tags: ["Next.js", "Tailwind CSS", "shadcn", "Node.js", "MongoDB"],
     description:
       "Online ordering for delivery, pickup, and catering for an Indian kitchen in Eindhoven, the Netherlands.",
@@ -334,7 +344,7 @@ export const projects: Project[] = [
       "Implemented user authentication with accounts and saved addresses.",
     ],
     outcome:
-      "Delivered a live ordering platform with customer accounts for delivery, pickup, and catering.",
+      "Delivered a live ordering platform with customer accounts for delivery, pickup, and catering. The site now at mealboy.nl is a later rebuild by another team, not this build.",
     nodes: ["Next.js storefront", "Node.js API", "MongoDB", "Auth", "Orders"],
   },
   {
@@ -342,14 +352,31 @@ export const projects: Project[] = [
     title: "Tareek Dating App",
     category: "Mobile",
     client: "Tareek",
-    tags: ["iOS & Android", "Web app"],
+    tags: ["React Native", "React", "Node.js", "MongoDB"],
     description:
-      "A dating app for the Canadian market, delivered as an iOS and Android mobile app and a web app.",
+      "A dating app for the Canadian market: an iOS and Android app in React Native and a React web app, with profiles, matching, chat, and push notifications.",
+    seoDescription:
+      "A dating app for Canada: an iOS and Android app in React Native and a React web app, with profiles, matching and chat.",
     context:
-      "Tareek, a dating product for the Canadian market, delivered as a mobile app and a web app.",
-    contributions: ["Built the dating experience for mobile and the web."],
-    outcome: "Delivered the Tareek dating app across mobile and web.",
-    nodes: ["Mobile app", "Web app", "Backend API", "Profiles & matching"],
+      "Tareek is a dating product for the Canadian market. Members needed the same experience on iOS, Android, and the web: a profile with photos, a way to like other members and match with them, and a chat once they match. Rudresh developed the whole product, from the two clients to the backend they share.",
+    contributions: [
+      "Built the iOS and Android app from one React Native codebase.",
+      "Built the web app in React, so members can also use Tareek in a browser.",
+      "Developed the Node.js API that the mobile app and the web app share, with MongoDB as the database.",
+      "Built member profiles with photos.",
+      "Implemented likes and matching: members like or pass on profiles, and a mutual like becomes a match.",
+      "Added in-app chat between matched members.",
+      "Added push notifications for new matches and messages.",
+    ],
+    outcome:
+      "Delivered the Tareek dating app on iOS, Android, and the web, with profiles, matching, chat, and push notifications on one shared backend.",
+    nodes: [
+      "React Native app",
+      "React web app",
+      "Node.js API",
+      "MongoDB",
+      "Chat & push",
+    ],
   },
   {
     id: "maitrii-infotech",

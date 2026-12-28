@@ -1,5 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 import { beforeEach, vi } from "vitest";
+// The app loads one language at a time; tests read every language synchronously.
+import "@/lib/messages/all";
 
 // Google sign-in stays off unless a test turns it on, so a local .env can't make results differ from CI.
 beforeEach(() => {

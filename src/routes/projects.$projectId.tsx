@@ -6,6 +6,7 @@ import { Reveal } from "@/components/portfolio/motion";
 import { Architecture } from "@/components/portfolio/visuals";
 import { getProject, getNextProject, projectCategories } from "@/lib/portfolio";
 import {
+  isIndexedProject,
   pageHead,
   projectJsonLd,
   projectSeo,
@@ -21,7 +22,7 @@ export const Route = createFileRoute("/projects/$projectId")({
     if (!project) throw notFound();
     return project;
   },
-  head: ({ loaderData, params }) =>
+  head: ({ loaderData, params, match }) =>
     loaderData
       ? pageHead(
           projectSeo(loaderData).title,
@@ -29,7 +30,9 @@ export const Route = createFileRoute("/projects/$projectId")({
           `/projects/${loaderData.id}`,
           {
             fullTitle: true,
+            locale: match.context.locale,
             type: "article",
+            noindex: !isIndexedProject(loaderData),
             jsonLd: [
               projectJsonLd(loaderData),
               breadcrumbJsonLd([
@@ -44,7 +47,7 @@ export const Route = createFileRoute("/projects/$projectId")({
           "Project unavailable",
           "The requested engineering case study is unavailable.",
           `/projects/${params.projectId}`,
-          { noindex: true },
+          { noindex: true, locale: match.context.locale },
         ),
   component: ProjectPage,
   notFoundComponent: () => <ProjectUnavailable missing />,

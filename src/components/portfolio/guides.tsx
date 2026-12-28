@@ -94,10 +94,10 @@ export function GuideArticle({ guide }: { guide: Guide }) {
         >
           <span className="text-muted-foreground">Related:</span>
           {guide.related.map((link) => (
-            <a key={link.path} href={link.path}>
+            <Link key={link.path} to={link.path}>
               {link.label}{" "}
               <ArrowRight aria-hidden="true" className="inline size-3" />
-            </a>
+            </Link>
           ))}
           <Link to="/guides">All guides</Link>
         </nav>
