@@ -333,9 +333,9 @@ export const projects: Project[] = [
     // No live link: the site now at mealboy.nl is a later rebuild by another team (confirmed by Rudresh).
     tags: ["Next.js", "Tailwind CSS", "shadcn", "Node.js", "MongoDB"],
     description:
-      "Online ordering for delivery, pickup, and catering for an Indian kitchen in Eindhoven, the Netherlands.",
+      "Online ordering for delivery, pickup, and catering for an Indian kitchen, built for a client based in Switzerland and New Zealand.",
     context:
-      "MealBoy, an Indian food business in Eindhoven, needed a web platform where customers order and pay online for delivery or pickup and request catering.",
+      "MealBoy, an Indian food business whose client is based in Switzerland and New Zealand, needed a web platform where customers order and pay online for delivery or pickup and request catering.",
     contributions: [
       "Built the ordering web app with Next.js, Tailwind CSS, and shadcn.",
       "Developed the Node.js backend with MongoDB persistence.",
