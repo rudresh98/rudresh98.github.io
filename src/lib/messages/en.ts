@@ -11,6 +11,7 @@ export const en = {
     // The role title stays in English everywhere: it is the term recruiters search for.
     countries: {
       US: "United States",
+      CA: "Canada",
       UK: "United Kingdom",
       DE: "Germany",
       CH: "Switzerland",
@@ -23,6 +24,7 @@ export const en = {
     },
     regions: {
       "United States": "United States",
+      Canada: "Canada",
       "United Kingdom": "United Kingdom",
       Europe: "Europe",
       China: "China",
@@ -215,7 +217,7 @@ export const en = {
   },
 
   globe: {
-    heading: "Clients in ten countries",
+    heading: "Clients in eleven countries",
     description:
       "Including nine cities in India. Select a place to turn the globe to it.",
     earthAlt: "Earth showing the continents",
@@ -228,7 +230,7 @@ export const en = {
 
   collab: {
     description:
-      "Based in {location}, on {timezone}, with clients in ten countries. Send a role, a project brief, or a question.",
+      "Based in {location}, on {timezone}, with clients in eleven countries. Send a role, a project brief, or a question.",
     contact: "Contact me",
     downloadResume: "Download resume",
     linkedin: "Connect on LinkedIn",
@@ -479,7 +481,7 @@ export const en = {
       {
         question: "Is Rudresh Oza available for remote work?",
         answer:
-          "Yes. {name} is open to international remote opportunities and works from {location} on {timezone}. He has delivered for clients in ten countries and is also available on-site in Jaipur.",
+          "Yes. {name} is open to international remote opportunities and works from {location} on {timezone}. He has delivered for clients in eleven countries and is also available on-site in Jaipur.",
       },
       {
         question: "What can I contact Rudresh Oza about?",

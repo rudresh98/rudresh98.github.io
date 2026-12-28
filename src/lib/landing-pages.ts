@@ -151,11 +151,10 @@ const markets: Market[] = [
     keywords: ["USA", "United States", "US", "America", "remote developer USA"],
   },
   {
-    // Not in the client-geography data: the claim rests on the Tareek case study, built for the Canadian market.
     id: "canada",
     name: "Canada",
     countries: ["Canada"],
-    clientCodes: [],
+    clientCodes: ["CA"],
     work: ["tareek"],
     zones: [
       { name: "Eastern Time (Toronto)", standard: -300, daylight: -240 },
@@ -664,7 +663,7 @@ export const landingPages: LandingPage[] = [
     placeHeading: "Freelancing from Jaipur",
     placeParagraphs: [
       `Since ${fdeSince}, Rudresh has worked from ${profile.location} as a freelance Forward Deployed Engineer, building LLM workflows, LangChain and LangGraph agents, and FastAPI services inside client teams.`,
-      `He is available on-site in Jaipur and works on ${profile.timezone} with teams elsewhere in Rajasthan, across India, and in the United States, the United Kingdom, Europe, China, Singapore, Australia, and New Zealand.`,
+      `He is available on-site in Jaipur and works on ${profile.timezone} with teams elsewhere in Rajasthan, across India, and in the United States, Canada, the United Kingdom, Europe, China, Singapore, Australia, and New Zealand.`,
       "Jaipur client work includes the Fund Flick lending operations suite and the website for Maitrii Infotech, a Jaipur-based custom software studio.",
     ],
     faqs: [
@@ -726,7 +725,7 @@ export const landingPages: LandingPage[] = [
     placeHeading: "Based in Jaipur, working across Rajasthan",
     placeParagraphs: [
       `Rudresh works from ${profile.location} on ${profile.timezone}. Client work has included ${list(rajasthanCities)} in Rajasthan, and he is available on-site in Jaipur.`,
-      "For teams elsewhere in Rajasthan, such as Udaipur, Kota, Ajmer, or Bikaner, work runs remotely, the same way he has worked with clients in the United States, the United Kingdom, Europe, China, Singapore, Australia, and New Zealand.",
+      "For teams elsewhere in Rajasthan, such as Udaipur, Kota, Ajmer, or Bikaner, work runs remotely, the same way he has worked with clients in the United States, Canada, the United Kingdom, Europe, China, Singapore, Australia, and New Zealand.",
       "Besides full-stack development, Rudresh works as a React Native mobile app developer and as a Forward Deployed Engineer building GenAI agents and cloud platforms inside client teams.",
     ],
     faqs: [
@@ -784,7 +783,7 @@ export const landingPages: LandingPage[] = [
     placeHeading: "Clients across India",
     placeParagraphs: [
       `Client work has been delivered for businesses in ${list(indianCities)}. Rudresh works on ${profile.timezone} and is available on-site in Jaipur.`,
-      "Teams outside India work with him the same way: remotely, from the first conversation to production. Client work has spanned the United States, the United Kingdom, Europe, China, Singapore, Australia, and New Zealand.",
+      "Teams outside India work with him the same way: remotely, from the first conversation to production. Client work has spanned the United States, Canada, the United Kingdom, Europe, China, Singapore, Australia, and New Zealand.",
     ],
     faqs: [
       {
@@ -842,7 +841,7 @@ export const landingPages: LandingPage[] = [
     placeHeading: "How the work runs",
     placeParagraphs: [
       "Rudresh works inside the client's team rather than handing over a spec at the end: from the first conversation to production, across the front end, back end, and cloud.",
-      `He works from ${profile.location} on ${profile.timezone} and has delivered for clients in the United States, the United Kingdom, Europe, China, Singapore, Australia, New Zealand, and India. Rates and terms are agreed per project; there is no public price list, so contact him for a quote.`,
+      `He works from ${profile.location} on ${profile.timezone} and has delivered for clients in the United States, Canada, the United Kingdom, Europe, China, Singapore, Australia, New Zealand, and India. Rates and terms are agreed per project; there is no public price list, so contact him for a quote.`,
     ],
     faqs: [
       {
@@ -861,7 +860,7 @@ export const landingPages: LandingPage[] = [
       },
       {
         question: "Which time zone and countries does Rudresh work with?",
-        answer: `He works on ${profile.timezone} from ${profile.location}, and client work has spanned the United States, the United Kingdom, Europe, China, Singapore, Australia, New Zealand, and India.`,
+        answer: `He works on ${profile.timezone} from ${profile.location}, and client work has spanned the United States, Canada, the United Kingdom, Europe, China, Singapore, Australia, New Zealand, and India.`,
       },
       {
         question: "Does Rudresh offer full-stack training as well?",

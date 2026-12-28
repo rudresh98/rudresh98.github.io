@@ -129,7 +129,7 @@ describe("Messages", () => {
     expect(getAboutFaqs("en")[1]!.answer).toContain("Jaipur, India");
     expect(getContactFaqs("en")).toHaveLength(3);
     expect(roleFaqs(roles[0]!, "en")[1]!.answer).toContain(
-      "the United States, the United Kingdom",
+      "the United States, Canada, the United Kingdom",
     );
   });
 });

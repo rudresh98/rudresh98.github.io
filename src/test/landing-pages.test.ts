@@ -162,7 +162,7 @@ describe("Place and engagement landing pages", () => {
     expect(work("australia")).toEqual(["death-portal"]);
     expect(work("new-zealand")).toEqual(["mealboy"]);
     expect(work("canada")).toEqual(["tareek"]);
-    // Canada is not in the client-geography data: the claim rests on the case study itself.
+    // Each claim matches its case study: Tareek was built for the Canadian market.
     expect(getProject("tareek")!.context).toMatch(/Canadian market/);
     // Every other landing page has no region work, and the remote page links each region from its table.
     const remote = landingPages.find((p) => p.id === "remote")!;
@@ -262,6 +262,7 @@ describe("Place and engagement landing pages", () => {
       page.timeZones!.find((row) => row.id === id)!.clientWork;
     const codes: Record<string, string[]> = {
       usa: ["US"],
+      canada: ["CA"],
       uk: ["UK"],
       europe: ["DE", "CH", "SE"],
       china: ["CN"],
@@ -276,7 +277,6 @@ describe("Place and engagement landing pages", () => {
           clientCountries.find((country) => country.code === code)!.name,
         );
     }
-    expect(work("canada")).toBe("Yes: Canada");
     for (const id of ["japan", "malaysia"])
       expect(work(id), id).toBe("Not yet");
     expect(JSON.stringify(page.placeParagraphs)).toContain(

@@ -6,6 +6,7 @@ export const es: Messages = {
     location: "Jaipur, India",
     countries: {
       US: "Estados Unidos",
+      CA: "Canadá",
       UK: "Reino Unido",
       DE: "Alemania",
       CH: "Suiza",
@@ -18,6 +19,7 @@ export const es: Messages = {
     },
     regions: {
       "United States": "Estados Unidos",
+      Canada: "Canadá",
       "United Kingdom": "Reino Unido",
       Europe: "Europa",
       China: "China",
@@ -217,7 +219,7 @@ export const es: Messages = {
   },
 
   globe: {
-    heading: "Clientes en diez países",
+    heading: "Clientes en once países",
     description:
       "Incluye nueve ciudades de India. Seleccione un lugar para girar el globo hasta él.",
     countriesLabel: "Países de los clientes",
@@ -231,7 +233,7 @@ export const es: Messages = {
 
   collab: {
     description:
-      "Con base en {location}, en horario {timezone}, y clientes en diez países. Envíe un puesto, el resumen de un proyecto o una consulta.",
+      "Con base en {location}, en horario {timezone}, y clientes en once países. Envíe un puesto, el resumen de un proyecto o una consulta.",
     contact: "Contactar",
     downloadResume: "Descargar CV",
     linkedin: "Conectar en LinkedIn",
@@ -403,7 +405,7 @@ export const es: Messages = {
       {
         question: "¿Está Rudresh Oza disponible para trabajo remoto?",
         answer:
-          "Sí. {name} está abierto a oportunidades remotas internacionales y trabaja desde {location} en horario {timezone}. Ha trabajado para clientes de diez países y también está disponible de forma presencial en Jaipur.",
+          "Sí. {name} está abierto a oportunidades remotas internacionales y trabaja desde {location} en horario {timezone}. Ha trabajado para clientes de once países y también está disponible de forma presencial en Jaipur.",
       },
       {
         question: "¿Para qué puedo contactar con Rudresh Oza?",

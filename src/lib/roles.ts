@@ -50,6 +50,7 @@ const named = (code: string) =>
   clientCountries.find((country) => country.code === code)!.name;
 export const deliveryRegions = [
   { region: "United States", places: [named("US")] },
+  { region: "Canada", places: [named("CA")] },
   { region: "United Kingdom", places: [named("UK")] },
   { region: "Europe", places: [named("DE"), named("CH"), named("SE")] },
   { region: "China", places: [named("CN")] },
@@ -62,8 +63,9 @@ export const deliveryRegions = [
 // "the United States, the United Kingdom, Germany, ..." as one phrase for copy and answers.
 const countryPhrase = list([
   "the United States",
+  "Canada",
   "the United Kingdom",
-  ...deliveryRegions[2]!.places,
+  ...deliveryRegions.find((entry) => entry.region === "Europe")!.places,
   "China",
   "Singapore",
   "Australia",

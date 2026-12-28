@@ -6,6 +6,7 @@ export const sv: Messages = {
     location: "Jaipur, Indien",
     countries: {
       US: "USA",
+      CA: "Kanada",
       UK: "Storbritannien",
       DE: "Tyskland",
       CH: "Schweiz",
@@ -18,6 +19,7 @@ export const sv: Messages = {
     },
     regions: {
       "United States": "USA",
+      Canada: "Kanada",
       "United Kingdom": "Storbritannien",
       Europe: "Europa",
       China: "Kina",
@@ -211,7 +213,7 @@ export const sv: Messages = {
   },
 
   globe: {
-    heading: "Kunder i tio länder",
+    heading: "Kunder i elva länder",
     description:
       "Inklusive nio städer i Indien. Välj en plats för att vrida jordklotet dit.",
     countriesLabel: "Kundländer",
@@ -224,7 +226,7 @@ export const sv: Messages = {
 
   collab: {
     description:
-      "Jag är baserad i {location}, tidszon {timezone}, med kunder i tio länder. Skicka en roll, en projektbeskrivning eller en fråga.",
+      "Jag är baserad i {location}, tidszon {timezone}, med kunder i elva länder. Skicka en roll, en projektbeskrivning eller en fråga.",
     contact: "Kontakta mig",
     downloadResume: "Ladda ner CV",
     linkedin: "Anslut på LinkedIn",
@@ -472,7 +474,7 @@ export const sv: Messages = {
       {
         question: "Är Rudresh Oza tillgänglig för distansarbete?",
         answer:
-          "Ja. {name} är öppen för internationella distansuppdrag och arbetar från {location}, tidszon {timezone}. Uppdrag har levererats till kunder i tio länder, och arbete på plats i Jaipur är också möjligt.",
+          "Ja. {name} är öppen för internationella distansuppdrag och arbetar från {location}, tidszon {timezone}. Uppdrag har levererats till kunder i elva länder, och arbete på plats i Jaipur är också möjligt.",
       },
       {
         question: "Vad kan jag kontakta Rudresh Oza om?",

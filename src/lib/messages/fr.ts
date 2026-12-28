@@ -6,6 +6,7 @@ export const fr: Messages = {
     location: "Jaipur, Inde",
     countries: {
       US: "États-Unis",
+      CA: "Canada",
       UK: "Royaume-Uni",
       DE: "Allemagne",
       CH: "Suisse",
@@ -18,6 +19,7 @@ export const fr: Messages = {
     },
     regions: {
       "United States": "États-Unis",
+      Canada: "Canada",
       "United Kingdom": "Royaume-Uni",
       Europe: "Europe",
       China: "Chine",
@@ -221,7 +223,7 @@ export const fr: Messages = {
   },
 
   globe: {
-    heading: "Des clients dans dix pays",
+    heading: "Des clients dans onze pays",
     description:
       "Dont neuf villes en Inde. Sélectionnez un lieu pour y orienter le globe.",
     countriesLabel: "Pays des clients",
@@ -234,7 +236,7 @@ export const fr: Messages = {
 
   collab: {
     description:
-      "Je travaille depuis {location}, sur le fuseau {timezone}, avec des clients dans dix pays. Envoyez-moi un poste, un descriptif de projet ou une question.",
+      "Je travaille depuis {location}, sur le fuseau {timezone}, avec des clients dans onze pays. Envoyez-moi un poste, un descriptif de projet ou une question.",
     contact: "Me contacter",
     downloadResume: "Télécharger le CV",
     linkedin: "Me retrouver sur LinkedIn",
@@ -482,7 +484,7 @@ export const fr: Messages = {
       {
         question: "Rudresh Oza est-il disponible en télétravail ?",
         answer:
-          "Oui. {name} est ouvert aux opportunités internationales en télétravail et travaille depuis {location}, sur le fuseau {timezone}. Des missions ont été menées pour des clients dans dix pays, et une présence sur site à Jaipur est également possible.",
+          "Oui. {name} est ouvert aux opportunités internationales en télétravail et travaille depuis {location}, sur le fuseau {timezone}. Des missions ont été menées pour des clients dans onze pays, et une présence sur site à Jaipur est également possible.",
       },
       {
         question: "Pour quels sujets contacter Rudresh Oza ?",

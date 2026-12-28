@@ -8,6 +8,7 @@ export const clientCountries = [
   { code: "SE", name: "Sweden", latitude: 60, longitude: 18 },
   { code: "CN", name: "China", latitude: 35, longitude: 104 },
   { code: "SG", name: "Singapore", latitude: 1.35, longitude: 103.82 },
+  { code: "CA", name: "Canada", latitude: 56, longitude: -106 },
   { code: "IN-JDH", name: "Jodhpur, India", latitude: 26.24, longitude: 73.02 },
   {
     code: "IN-AMD",

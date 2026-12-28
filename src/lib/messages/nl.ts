@@ -6,6 +6,7 @@ export const nl: Messages = {
     location: "Jaipur, India",
     countries: {
       US: "Verenigde Staten",
+      CA: "Canada",
       UK: "Verenigd Koninkrijk",
       DE: "Duitsland",
       CH: "Zwitserland",
@@ -18,6 +19,7 @@ export const nl: Messages = {
     },
     regions: {
       "United States": "Verenigde Staten",
+      Canada: "Canada",
       "United Kingdom": "Verenigd Koninkrijk",
       Europe: "Europa",
       China: "China",
@@ -214,7 +216,7 @@ export const nl: Messages = {
   },
 
   globe: {
-    heading: "Klanten in tien landen",
+    heading: "Klanten in elf landen",
     description:
       "Waaronder negen steden in India. Selecteer een plek om de globe ernaartoe te draaien.",
     countriesLabel: "Landen van klanten",
@@ -228,7 +230,7 @@ export const nl: Messages = {
 
   collab: {
     description:
-      "Gevestigd in {location}, in tijdzone {timezone}, met klanten in tien landen. Stuur een functie, een projectbrief of een vraag.",
+      "Gevestigd in {location}, in tijdzone {timezone}, met klanten in elf landen. Stuur een functie, een projectbrief of een vraag.",
     contact: "Neem contact op",
     downloadResume: "Cv downloaden",
     linkedin: "Verbinden via LinkedIn",
@@ -476,7 +478,7 @@ export const nl: Messages = {
       {
         question: "Is Rudresh Oza beschikbaar voor remote werk?",
         answer:
-          "Ja. {name} staat open voor internationale remote opdrachten en werkt vanuit {location} in tijdzone {timezone}. Er is geleverd aan klanten in tien landen, en ook on-site werk in Jaipur is mogelijk.",
+          "Ja. {name} staat open voor internationale remote opdrachten en werkt vanuit {location} in tijdzone {timezone}. Er is geleverd aan klanten in elf landen, en ook on-site werk in Jaipur is mogelijk.",
       },
       {
         question: "Waarvoor kan ik contact opnemen met Rudresh Oza?",
