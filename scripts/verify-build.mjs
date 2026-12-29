@@ -14,6 +14,9 @@ const requiredFiles = [
   "resume-builder/editor/index.html",
   "resume-builder/templates/index.html",
   "resume-builder/sw.js",
+  "blog/index.html",
+  "blog/rss.xml",
+  "blog/langgraph-idempotent-tool-calls/index.html",
   "hire-remote-developer/index.html",
   // Region pages, one per market with its own delivered project.
   "hire-remote-developer-uk/index.html",

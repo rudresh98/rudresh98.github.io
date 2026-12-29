@@ -83,6 +83,7 @@ describe("Command index", () => {
         ...roles,
         ...landingPages,
         { to: "/guides" },
+        { to: "/blog" },
         ...snugboxLegalPages,
       ].map((n) => ("to" in n ? n.to : n.path)),
     );
