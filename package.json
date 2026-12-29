@@ -25,7 +25,7 @@
     "rolldown": "1.2.1",
     "@firebase/firestore/@grpc/grpc-js": "^1.14.7",
     "@typescript-eslint/typescript-estree/minimatch": "^11.0.10",
-    "tar": "8.1.0",
+    "tar": "^8.1.12",
     "websocket-driver": "^0.8.3",
     "cross-spawn": "^7.1.0",
     "ws": "^8.23.1"
@@ -131,7 +131,7 @@
     "prettier": "^3.7.3",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",
-    "vite": "8.1.6",
+    "vite": "8.1.7",
     "vitest": "^4.1.10",
     "yaml": "^2.9.1"
   }
