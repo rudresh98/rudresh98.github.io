@@ -35,7 +35,7 @@ export type SnugboxLegalPage = {
 };
 
 // ISO date the policies were last revised; shown on the pages and used as the sitemap lastmod.
-export const snugboxLegalUpdated = "2026-12-05";
+export const snugboxLegalUpdated = "2026-12-29";
 
 export const snugboxLegalContact = {
   email: profile.email,
@@ -89,7 +89,7 @@ const supportFaqs: Faq[] = [
   },
   {
     question: "Android blocks the install. What do I do?",
-    answer: `Snugbox is installed from an APK file${snugbox.apkHost ? ` hosted on ${snugbox.apkHost}` : ""}, so Android may ask you to allow installing apps from that source first. Allow it when prompted, finish the install, and you can turn the permission off again afterwards. Only install the APK from the link on the Snugbox page.`,
+    answer: `Installing Snugbox from Google Play needs no extra permission. If you install the APK file${snugbox.apkHost ? ` hosted on ${snugbox.apkHost}` : ""} instead, Android may ask you to allow installing apps from that source first. Allow it when prompted, finish the install, and you can turn the permission off again afterwards. Only install the APK from the link on the Snugbox page.`,
   },
   {
     question: "How do I delete my data?",
@@ -246,9 +246,9 @@ export const snugboxLegalPages: SnugboxLegalPage[] = [
         ],
       },
       {
-        heading: "Installing from an APK",
+        heading: "Installing Snugbox",
         paragraphs: [
-          `Snugbox is distributed as an APK file${snugbox.apkHost ? ` hosted on ${snugbox.apkHost}` : ""}. Android may ask you to allow installing apps from that source. Only install the APK from the link on the Snugbox page, because I cannot vouch for copies from anywhere else.`,
+          `Snugbox is distributed through Google Play, and as an APK file${snugbox.apkHost ? ` hosted on ${snugbox.apkHost}` : ""}. If you install the APK, Android may ask you to allow installing apps from that source. Only install Snugbox from the links on the Snugbox page, because I cannot vouch for copies from anywhere else.`,
         ],
       },
       {

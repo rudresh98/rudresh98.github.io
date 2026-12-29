@@ -18,7 +18,11 @@ export type AppShowcase<
   category: string;
   // schema.org SoftwareApplication category, e.g. UtilitiesApplication.
   applicationCategory: string;
-  // Unset until the APK is published; the download stays a disabled "coming soon" button until then.
+  // The app's Google Play listing. Once set it is the main install button, and any APK becomes the
+  // quieter second way in beneath it.
+  playStoreUrl?: string;
+  // Unset until the APK is published; with no store listing either, the download stays a disabled
+  // "coming soon" button until then.
   // An external URL (a file host) opens in a new tab; a same-site path downloads directly.
   apkUrl?: string;
   // Named in the button's new-tab notice and the note beneath it.

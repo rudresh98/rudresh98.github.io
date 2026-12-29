@@ -36,9 +36,35 @@ async function renderInRouter(node: ReactNode) {
   render(<RouterProvider router={router} />);
 }
 
+// The same app before its Google Play listing, when the APK was the only way to install it.
+const { playStoreUrl, ...apkOnly } = snugbox;
+
 describe("Snugbox download", () => {
-  it("stays a disabled coming-soon button until an APK is published", () => {
-    const { apkUrl, ...unpublished } = snugbox;
+  it("leads with the Google Play listing and keeps the APK as a second way in", () => {
+    render(<AppDownload app={snugbox} />);
+    const store = screen.getByRole("link", {
+      name: /Get it on Google Play.*opens Google Play in a new tab/,
+    });
+    expect(store).toHaveAttribute("href", playStoreUrl);
+    expect(store).toHaveAttribute("target", "_blank");
+    expect(store).toHaveAttribute("rel", "noopener noreferrer");
+    const apk = screen.getByRole("link", {
+      name: /download the APK.*opens Google Drive in a new tab/,
+    });
+    expect(apk).toHaveAttribute("href", snugbox.apkUrl);
+    expect(apk).toHaveAttribute("target", "_blank");
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("offers Google Play alone when there is no APK", () => {
+    const { apkUrl, ...storeOnly } = snugbox;
+    render(<AppDownload app={storeOnly} />);
+    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(screen.getByRole("link")).toHaveAttribute("href", playStoreUrl);
+  });
+
+  it("stays a disabled coming-soon button until the app is published", () => {
+    const { apkUrl, ...unpublished } = apkOnly;
     render(<AppDownload app={unpublished} />);
     const button = screen.getByRole("button", { name: /Download APK/ });
     expect(button).toBeDisabled();
@@ -49,7 +75,7 @@ describe("Snugbox download", () => {
 
   it("becomes a real download once an APK URL is set", () => {
     render(
-      <AppDownload app={{ ...snugbox, apkUrl: "/downloads/snugbox.apk" }} />,
+      <AppDownload app={{ ...apkOnly, apkUrl: "/downloads/snugbox.apk" }} />,
     );
     const link = screen.getByRole("link", { name: /Download APK/ });
     expect(link).toHaveAttribute("href", "/downloads/snugbox.apk");
@@ -60,7 +86,7 @@ describe("Snugbox download", () => {
 
   it("opens an external file host in a new tab and says so", () => {
     const url = "https://drive.google.com/drive/folders/example";
-    render(<AppDownload app={{ ...snugbox, apkUrl: url }} />);
+    render(<AppDownload app={{ ...apkOnly, apkUrl: url }} />);
     const link = screen.getByRole("link", {
       name: /Download APK.*opens .+ in a new tab/,
     });
@@ -90,17 +116,21 @@ describe("Snugbox page", () => {
     }
   });
 
-  it("offers the download in the intro and the closing call to action", async () => {
+  it("offers Google Play and the APK in the intro and the closing call to action", async () => {
     await renderInRouter(<SnugboxPage />);
-    const downloads = await screen.findAllByRole(
-      snugbox.apkUrl ? "link" : "button",
-      { name: /Download APK/ },
-    );
+    const stores = await screen.findAllByRole("link", {
+      name: /Get it on Google Play/,
+    });
+    expect(stores).toHaveLength(2);
+    for (const store of stores)
+      expect(store).toHaveAttribute("href", playStoreUrl);
+    const downloads = screen.getAllByRole("link", { name: /download the APK/ });
     expect(downloads).toHaveLength(2);
     for (const download of downloads)
-      if (snugbox.apkUrl)
-        expect(download).toHaveAttribute("href", snugbox.apkUrl);
-      else expect(download).toBeDisabled();
+      expect(download).toHaveAttribute("href", snugbox.apkUrl);
+    expect(
+      screen.getByText(/Install it from Google Play, or download the APK/),
+    ).toBeVisible();
   });
 
   it("is reachable from the Projects page band", async () => {
@@ -129,7 +159,7 @@ describe("Snugbox navigation and search", () => {
     expect(navigation.map((item) => item.to)).toContain("/snugbox");
   });
 
-  it("describes the app without inventing a download, price, or rating", () => {
+  it("names the store listing and the APK without inventing a price or rating", () => {
     const app = softwareApplicationJsonLd(snugbox);
     expect(app).toMatchObject({
       "@type": "SoftwareApplication",
@@ -137,8 +167,9 @@ describe("Snugbox navigation and search", () => {
       operatingSystem: "Android",
       url: canonicalUrl("/snugbox"),
     });
-    if (snugbox.apkUrl) expect(app).toHaveProperty("downloadUrl");
-    else expect(app).not.toHaveProperty("downloadUrl");
+    expect(app).toHaveProperty("installUrl", playStoreUrl);
+    expect(app).toHaveProperty("downloadUrl", snugbox.apkUrl);
+    expect(softwareApplicationJsonLd(apkOnly)).not.toHaveProperty("installUrl");
     expect(app).not.toHaveProperty("offers");
     expect(app).not.toHaveProperty("aggregateRating");
   });

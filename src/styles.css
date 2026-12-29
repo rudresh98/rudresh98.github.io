@@ -2148,6 +2148,10 @@
   line-height: 1.6;
   color: var(--muted-foreground);
 }
+.app-download-note a {
+  font-weight: 600;
+  color: var(--foreground);
+}
 .app-phone,
 .app-frame {
   display: block;

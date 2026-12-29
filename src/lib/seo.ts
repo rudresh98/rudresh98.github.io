@@ -886,7 +886,8 @@ export function projectJsonLd(project: Project) {
   };
 }
 
-// No offers or ratings are stated; the download URL appears only once the APK is published.
+// No offers or ratings are stated; the install URL is the app's Google Play listing, and the download
+// URL appears only once the APK is published.
 // Screenshot URLs come from the route, which imports the image assets this module cannot.
 export function softwareApplicationJsonLd(
   app: AppShowcase,
@@ -910,6 +911,7 @@ export function softwareApplicationJsonLd(
     author: { "@id": personId },
     creator: { "@id": personId },
     isPartOf: { "@id": websiteId },
+    ...(app.playStoreUrl ? { installUrl: app.playStoreUrl } : {}),
     ...(app.apkUrl ? { downloadUrl: absoluteUrl(app.apkUrl) } : {}),
     ...(app.apkSize ? { fileSize: app.apkSize } : {}),
   };

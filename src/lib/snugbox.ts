@@ -17,6 +17,8 @@ export const snugbox = {
   platform: "Android",
   category: "Link saving & bookmarks",
   applicationCategory: "UtilitiesApplication",
+  playStoreUrl:
+    "https://play.google.com/store/apps/details?id=com.zoustontech.snugbox",
   apkUrl:
     "https://drive.google.com/file/d/1zxuO-b3duL0mXdOSuzO7p7NBQyjglGyI/view?usp=sharing",
   apkHost: "Google Drive",
