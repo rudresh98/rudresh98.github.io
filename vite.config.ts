@@ -6,12 +6,20 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import type { Plugin } from "vite";
-import { llmsFullTxt, llmsTxt, redirectPages, sitemapXml } from "./src/lib/seo";
+import {
+  canonicalUrl,
+  llmsFullTxt,
+  llmsTxt,
+  redirectPages,
+  sitemapXml,
+} from "./src/lib/seo";
+import { siteUrl } from "./src/lib/site-url";
 import { guideMarkdown, guides } from "./src/lib/guides";
 // The sitemap and llms.txt name pages in every language, so the build keeps all dictionaries in memory.
 import "./src/lib/messages/all";
 import { localeCodes, localePath } from "./src/lib/i18n";
 import { serviceWorkerSource } from "./src/folio/lib/service-worker";
+import { blogContent, blogPosts, rssXml } from "./scripts/blog";
 
 // One id per build, shared by Folio's client bundle (VITE_ vars are inlined into import.meta.env)
 // and its service worker, so an open tab can tell when a newer deploy is live. Kept on process.env
@@ -26,12 +34,35 @@ const sitemap: Plugin = {
   apply: "build",
   applyToEnvironment: (environment) => environment.name === "client",
   generateBundle() {
+    const posts = blogPosts();
     this.emitFile({
       type: "asset",
       fileName: "sitemap.xml",
-      source: sitemapXml(),
+      source: sitemapXml(
+        posts.map((post) => ({
+          path: post.path,
+          priority: 0.8,
+          changefreq: "monthly",
+          updated: post.updated,
+        })),
+      ),
     });
-    this.emitFile({ type: "asset", fileName: "llms.txt", source: llmsTxt() });
+    this.emitFile({
+      type: "asset",
+      fileName: "blog/rss.xml",
+      source: rssXml(siteUrl, posts),
+    });
+    const blogList = posts
+      .map(
+        (post) =>
+          `- [${post.title}](${canonicalUrl(post.path)}): ${post.description}`,
+      )
+      .join("\n");
+    this.emitFile({
+      type: "asset",
+      fileName: "llms.txt",
+      source: `${llmsTxt()}\n## Blog\n\n${blogList}\n`,
+    });
     // A plain-text copy beside each guide (/guides/<slug>.md) for AI crawlers.
     for (const guide of guides)
       this.emitFile({
@@ -65,7 +96,7 @@ const folioServiceWorker: Plugin = {
 };
 
 export default defineConfig({
-  plugins: [sitemap, folioServiceWorker],
+  plugins: [blogContent(), sitemap, folioServiceWorker],
   // GitHub Pages only serves static files, so skip the Cloudflare server bundle.
   nitro: false,
   tanstackStart: {

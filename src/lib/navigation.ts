@@ -217,8 +217,15 @@ export function commandIndex(locale: Locale = defaultLocale): CommandEntry[] {
       id: "page:/guides",
       group: "Pages" as const,
       label: "Guides",
-      keywords: ["guides", "blog", "articles", "FDE guide", "how to hire"],
+      keywords: ["guides", "FDE guide", "how to hire"],
       href: go("/guides"),
+    },
+    {
+      id: "page:/blog",
+      group: "Pages" as const,
+      label: "Blog",
+      keywords: ["blog", "articles", "AI agents", "LangGraph"],
+      href: go("/blog"),
     },
     ...snugboxLegalPages.map((page) => ({
       id: `page:${page.path}`,

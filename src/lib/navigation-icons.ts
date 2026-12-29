@@ -15,6 +15,7 @@ import {
   House,
   LifeBuoy,
   Mail,
+  Newspaper,
   Rocket,
   ShieldCheck,
   Smartphone,
@@ -30,7 +31,12 @@ import type { SnugboxLegalPath } from "./snugbox-legal";
 
 // Decorative, monochrome symbols keyed by page path; page labels remain the accessible names.
 export const navigationIcons: Record<
-  PagePath | Role["path"] | LandingPath | "/guides" | SnugboxLegalPath,
+  | PagePath
+  | Role["path"]
+  | LandingPath
+  | "/guides"
+  | "/blog"
+  | SnugboxLegalPath,
   LucideIcon
 > = {
   "/": House,
@@ -63,6 +69,7 @@ export const navigationIcons: Record<
   "/hire-remote-developer-new-zealand": Globe,
   "/hire-remote-developer-canada": Globe,
   "/guides": BookOpen,
+  "/blog": Newspaper,
   "/snugbox/privacy": ShieldCheck,
   "/snugbox/terms": FileText,
   "/snugbox/support": LifeBuoy,

@@ -17,6 +17,8 @@ Personal portfolio of Rudresh Oza, Forward Deployed Engineer (FDE) in Jaipur, In
 | `/certifications`    | Verified credentials with issuer filter and verification links                                        |
 | `/training`          | Courses and delivery formats for corporate and individual training                                    |
 | `/training/<course>` | Full syllabus for each course                                                                         |
+| `/blog`              | Articles with search, category and tag filters, and an RSS feed                                       |
+| `/blog/<slug>`       | One article, rendered at build time from a Markdown file                                              |
 | `/contact`           | Contact form that opens a pre-filled email draft in your mail app                                     |
 | `/accessibility`     | Reading preferences (text size, contrast, motion, font, links) and statement                          |
 
@@ -54,6 +56,7 @@ All content lives in typed data modules under [`src/lib/`](src/lib/), separate f
 | Certifications                             | [`src/lib/certifications.ts`](src/lib/certifications.ts)                                                 |
 | Training courses and formats               | [`src/lib/training.ts`](src/lib/training.ts)                                                             |
 | Testimonials                               | [`src/lib/testimonials.ts`](src/lib/testimonials.ts)                                                     |
+| Blog articles                              | One Markdown file in [`src/content/blog`](src/content/blog) (the file name is the URL) plus its images in `public/blog/<slug>/` |
 | Client countries on the globe              | [`src/lib/client-countries.ts`](src/lib/client-countries.ts)                                             |
 | Page titles, descriptions, structured data | [`src/lib/seo.ts`](src/lib/seo.ts)                                                                       |
 | Portrait and resume                        | Replace `src/assets/rudresh-oza.png` and `src/assets/rudresh-oza-resume.pdf`                             |
@@ -61,6 +64,12 @@ All content lives in typed data modules under [`src/lib/`](src/lib/), separate f
 | Snugbox APK download | Set `apkUrl`, `apkHost`, and `apkSize` in [`src/lib/snugbox.ts`](src/lib/snugbox.ts); it currently points to the APK file on Google Drive. A file host opens in a new tab, and a `/downloads/snugbox.apk` path in `public/` downloads directly |
 
 `sitemap.xml` and `llms.txt` are generated at build time from these modules, so new projects, courses, and certifications are listed automatically.
+
+### Publishing a blog article
+
+Add `src/content/blog/<slug>.md`, copying the front matter of an existing article. Put `cover.png` (1200×630) and a
+`cover.webp` beside it in `public/blog/<slug>/`. The build fails on missing or invalid front matter or images. Set
+`draft: true` to keep an article off the site; a public repository still shows the file itself.
 
 ## Development
 

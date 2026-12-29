@@ -19,6 +19,7 @@ import {
   type LandingPage,
 } from "./landing-pages";
 import { guideMarkdown, guides, type Guide } from "./guides";
+import type { BlogMeta } from "./blog";
 import {
   getSnugboxLegalPage,
   snugboxLegalPages,
@@ -252,6 +253,11 @@ export const pageSeo = {
     description:
       "Practical guides by Rudresh Oza: what a Forward Deployed Engineer does, how to hire a freelance full-stack developer, and React Native for iOS and Android.",
   },
+  "/blog": {
+    title: "Blog: AI Agents & Full-Stack Engineering | Rudresh Oza",
+    description:
+      "Tested engineering articles by Rudresh Oza on AI agents, backend reliability and full-stack systems, with working code, diagrams and honest trade-offs.",
+  },
   "/mobile-app-developer": {
     title: "React Native Mobile App Developer for Hire | Rudresh Oza",
     description:
@@ -471,13 +477,15 @@ export const sitePages: {
     changefreq: "monthly" as const,
     updated: guide.updated,
   })),
+  // Individual posts come from src/content/blog; the build adds them to the sitemap.
+  { path: "/blog", priority: 0.8, changefreq: "monthly" },
   { path: "/contact", priority: 0.6, changefreq: "yearly" },
   { path: "/accessibility", priority: 0.3, changefreq: "yearly" },
 ];
 
 // The date site content last changed. Bump it whenever pages, projects, courses, or credentials
 // change, so sitemap lastmod stays truthful instead of moving with every deploy.
-export const contentUpdated = "2026-12-28";
+export const contentUpdated = "2026-12-29";
 // The same date as visible copy; fixed locale and UTC so prerender and hydration always match.
 export const contentUpdatedLabel = new Date(
   `${contentUpdated}T00:00:00Z`,
@@ -490,7 +498,7 @@ export const contentUpdatedLabel = new Date(
 
 // Every translated page is listed once per language, and each entry names all of its language alternates
 // (including itself), as Google requires for hreflang in sitemaps. Other pages are listed in English only.
-export function sitemapXml() {
+export function sitemapXml(extraPages: typeof sitePages = []) {
   const entry = (
     path: string,
     page: (typeof sitePages)[number],
@@ -506,7 +514,7 @@ export function sitemapXml() {
       : "";
     return `  <url>\n    <loc>${canonicalUrl(path)}</loc>\n    <lastmod>${page.updated ?? contentUpdated}</lastmod>\n    <changefreq>${page.changefreq}</changefreq>\n    <priority>${page.priority.toFixed(1)}</priority>${links}\n  </url>`;
   };
-  const urls = sitePages.flatMap((page) =>
+  const urls = [...sitePages, ...extraPages].flatMap((page) =>
     isTranslatedPath(page.path)
       ? localeCodes.map((code) =>
           entry(localePath(page.path, code), page, true),
@@ -768,6 +776,46 @@ export function profilePageJsonLd(
     name,
     isPartOf: { "@id": websiteId },
     mainEntity: { "@id": personId },
+  };
+}
+
+export function blogPostJsonLd(post: BlogMeta) {
+  const url = canonicalUrl(post.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    image: absoluteUrl(post.cover),
+    url,
+    mainEntityOfPage: url,
+    datePublished: post.published,
+    dateModified: post.updated,
+    inLanguage: "en",
+    articleSection: post.category,
+    keywords: [post.primaryKeyword, ...post.secondaryKeywords].join(", "),
+    author: {
+      "@type": "Person",
+      "@id": personId,
+      name: post.author,
+      url: canonicalUrl("/about"),
+    },
+    citation: post.references.map((reference) => reference.url),
+    isPartOf: { "@id": websiteId },
+  };
+}
+
+export function blogListJsonLd(posts: BlogMeta[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    url: canonicalUrl("/blog"),
+    inLanguage: "en",
+    blogPost: posts.map((post) => ({
+      "@type": "BlogPosting",
+      headline: post.title,
+      url: canonicalUrl(post.path),
+    })),
   };
 }
 

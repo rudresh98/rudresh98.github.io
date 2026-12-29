@@ -213,6 +213,9 @@ export function Footer() {
           <Link to="/guides" lang={locale === "en" ? undefined : "en"}>
             Guides
           </Link>
+          <Link to="/blog" lang={locale === "en" ? undefined : "en"}>
+            Blog
+          </Link>
         </nav>
         <nav
           aria-label="Tools"

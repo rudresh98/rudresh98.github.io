@@ -5502,6 +5502,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"highlight.js@npm:^11.13.0":
+  version: 11.13.0
+  resolution: "highlight.js@npm:11.13.0"
+  checksum: 10c0/ea37bb45b0c1c1b5e70b812e4d25a3b91bb8c629f6ceb30e1b7d0cd3bcafb8b1f2b851710e0c62abafaaeb6d1f639a8bed28fdfed8c473a77d18c3274a3188db
+  languageName: node
+  linkType: hard
+
 "hls.js@npm:^1.5.17":
   version: 1.7.3
   resolution: "hls.js@npm:1.7.3"
@@ -6245,6 +6252,15 @@ __metadata:
   bin:
     mammoth: bin/mammoth
   checksum: 10c0/a42b8e66d56b43e73a1b3af990ad698b7b15cb28dd1fcb47bb196cb50bdbc461814d15f304fa1ed5db369f078a2273353bf42bad5141f4e5337ef9214983cd6e
+  languageName: node
+  linkType: hard
+
+"marked@npm:^18.4.4":
+  version: 18.4.4
+  resolution: "marked@npm:18.4.4"
+  bin:
+    marked: bin/marked.js
+  checksum: 10c0/5601f49a977871485f63e164c7742d1ffbe266ac776981e4e7afcc8df50b8458d68f4cb049070171322f687a4f3d2bf4f6b4cdad60d33243fc61095f41ffaafa
   languageName: node
   linkType: hard
 
@@ -7463,11 +7479,13 @@ __metadata:
     firebase: "npm:^13.1.0"
     framer-motion: "npm:^14.3.0"
     globals: "npm:^15.15.0"
+    highlight.js: "npm:^11.13.0"
     husky: "npm:^9.1.7"
     input-otp: "npm:^1.4.2"
     jsdom: "npm:^31.0.1"
     lucide-react: "npm:^0.575.0"
     mammoth: "npm:^1.13.1"
+    marked: "npm:^18.4.4"
     motion: "npm:^14.2.0"
     nitro: "npm:3.0.260603-beta"
     pdfjs-dist: "npm:^6.5.438"
@@ -7489,6 +7507,7 @@ __metadata:
     vite: "npm:8.1.6"
     vite-tsconfig-paths: "npm:^6.0.2"
     vitest: "npm:^4.1.10"
+    yaml: "npm:^2.9.1"
     zod: "npm:^4.6.7"
   languageName: unknown
   linkType: soft
@@ -8350,6 +8369,15 @@ __metadata:
   version: 3.1.1
   resolution: "yallist@npm:3.1.1"
   checksum: 10c0/c66a5c46bc89af1625476f7f0f2ec3653c1a1791d2f9407cfb4c2ba812a1e1c9941416d71ba9719876530e3340a99925f697142989371b72d93b9ee628afd8c1
+  languageName: node
+  linkType: hard
+
+"yaml@npm:^2.9.1":
+  version: 2.9.1
+  resolution: "yaml@npm:2.9.1"
+  bin:
+    yaml: bin.mjs
+  checksum: 10c0/9d06676ef02b89559a8b10a71882bd2cdae81e8393dc8dbc871615c3259475d9609ad973d19cb3c9e71e72d6206e3d1e7aa241c7e55f3d16fd2e77db305827d6
   languageName: node
   linkType: hard
 

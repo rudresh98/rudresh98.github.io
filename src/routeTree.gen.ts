@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccessibilityRouteImport } from './routes/accessibility'
 import { Route as AccountRouteImport } from './routes/account'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CertificationsRouteImport } from './routes/certifications'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ExperienceRouteImport } from './routes/experience'
@@ -39,6 +40,8 @@ import { Route as ResumeBuilderRouteImport } from './routes/resume-builder'
 import { Route as SnugboxRouteImport } from './routes/snugbox'
 import { Route as SplitMoneyRouteImport } from './routes/split-money'
 import { Route as TrainingRouteImport } from './routes/training'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as GuidesIndexRouteImport } from './routes/guides.index'
 import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
@@ -70,6 +73,11 @@ const AccessibilityRoute = AccessibilityRouteImport.update({
 const AccountRoute = AccountRouteImport.update({
   id: '/account',
   path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CertificationsRoute = CertificationsRouteImport.update({
@@ -211,6 +219,16 @@ const TrainingRoute = TrainingRouteImport.update({
   path: '/training',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => BlogRoute,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => BlogRoute,
+} as any)
 const GuidesIndexRoute = GuidesIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -277,6 +295,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
   '/account': typeof AccountRoute
+  '/blog': typeof BlogRouteWithChildren
   '/certifications': typeof CertificationsRoute
   '/contact': typeof ContactRoute
   '/experience': typeof ExperienceRoute
@@ -303,6 +322,7 @@ export interface FileRoutesByFullPath {
   '/snugbox': typeof SnugboxRoute
   '/split-money': typeof SplitMoneyRoute
   '/training': typeof TrainingRouteWithChildren
+  '/blog/$slug': typeof BlogSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
   '/resume-builder/editor': typeof ResumeBuilderEditorRoute
@@ -311,6 +331,7 @@ export interface FileRoutesByFullPath {
   '/snugbox/support': typeof SnugboxSupportRoute
   '/snugbox/terms': typeof SnugboxTermsRoute
   '/training/$courseId': typeof TrainingCourseIdRoute
+  '/blog/': typeof BlogIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/resume-builder/': typeof ResumeBuilderIndexRoute
@@ -343,6 +364,7 @@ export interface FileRoutesByTo {
   '/mobile-app-developer-jaipur': typeof MobileAppDeveloperJaipurRoute
   '/snugbox': typeof SnugboxRoute
   '/split-money': typeof SplitMoneyRoute
+  '/blog/$slug': typeof BlogSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
   '/resume-builder/editor': typeof ResumeBuilderEditorRoute
@@ -351,6 +373,7 @@ export interface FileRoutesByTo {
   '/snugbox/support': typeof SnugboxSupportRoute
   '/snugbox/terms': typeof SnugboxTermsRoute
   '/training/$courseId': typeof TrainingCourseIdRoute
+  '/blog': typeof BlogIndexRoute
   '/guides': typeof GuidesIndexRoute
   '/projects': typeof ProjectsIndexRoute
   '/resume-builder': typeof ResumeBuilderIndexRoute
@@ -362,6 +385,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
   '/account': typeof AccountRoute
+  '/blog': typeof BlogRouteWithChildren
   '/certifications': typeof CertificationsRoute
   '/contact': typeof ContactRoute
   '/experience': typeof ExperienceRoute
@@ -388,6 +412,7 @@ export interface FileRoutesById {
   '/snugbox': typeof SnugboxRoute
   '/split-money': typeof SplitMoneyRoute
   '/training': typeof TrainingRouteWithChildren
+  '/blog/$slug': typeof BlogSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/projects/$projectId': typeof ProjectsProjectIdRoute
   '/resume-builder/editor': typeof ResumeBuilderEditorRoute
@@ -396,6 +421,7 @@ export interface FileRoutesById {
   '/snugbox_/support': typeof SnugboxSupportRoute
   '/snugbox_/terms': typeof SnugboxTermsRoute
   '/training/$courseId': typeof TrainingCourseIdRoute
+  '/blog/': typeof BlogIndexRoute
   '/guides/': typeof GuidesIndexRoute
   '/projects/': typeof ProjectsIndexRoute
   '/resume-builder/': typeof ResumeBuilderIndexRoute
@@ -408,6 +434,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/accessibility'
     | '/account'
+    | '/blog'
     | '/certifications'
     | '/contact'
     | '/experience'
@@ -434,6 +461,7 @@ export interface FileRouteTypes {
     | '/snugbox'
     | '/split-money'
     | '/training'
+    | '/blog/$slug'
     | '/guides/$slug'
     | '/projects/$projectId'
     | '/resume-builder/editor'
@@ -442,6 +470,7 @@ export interface FileRouteTypes {
     | '/snugbox/support'
     | '/snugbox/terms'
     | '/training/$courseId'
+    | '/blog/'
     | '/guides/'
     | '/projects/'
     | '/resume-builder/'
@@ -474,6 +503,7 @@ export interface FileRouteTypes {
     | '/mobile-app-developer-jaipur'
     | '/snugbox'
     | '/split-money'
+    | '/blog/$slug'
     | '/guides/$slug'
     | '/projects/$projectId'
     | '/resume-builder/editor'
@@ -482,6 +512,7 @@ export interface FileRouteTypes {
     | '/snugbox/support'
     | '/snugbox/terms'
     | '/training/$courseId'
+    | '/blog'
     | '/guides'
     | '/projects'
     | '/resume-builder'
@@ -492,6 +523,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/accessibility'
     | '/account'
+    | '/blog'
     | '/certifications'
     | '/contact'
     | '/experience'
@@ -518,6 +550,7 @@ export interface FileRouteTypes {
     | '/snugbox'
     | '/split-money'
     | '/training'
+    | '/blog/$slug'
     | '/guides/$slug'
     | '/projects/$projectId'
     | '/resume-builder/editor'
@@ -526,6 +559,7 @@ export interface FileRouteTypes {
     | '/snugbox_/support'
     | '/snugbox_/terms'
     | '/training/$courseId'
+    | '/blog/'
     | '/guides/'
     | '/projects/'
     | '/resume-builder/'
@@ -537,6 +571,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AccessibilityRoute: typeof AccessibilityRoute
   AccountRoute: typeof AccountRoute
+  BlogRoute: typeof BlogRouteWithChildren
   CertificationsRoute: typeof CertificationsRoute
   ContactRoute: typeof ContactRoute
   ExperienceRoute: typeof ExperienceRoute
@@ -596,6 +631,13 @@ declare module '@tanstack/react-router' {
       path: '/account'
       fullPath: '/account'
       preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/certifications': {
@@ -780,6 +822,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrainingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof BlogRoute
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof BlogRoute
+    }
     '/guides/': {
       id: '/guides/'
       path: '/'
@@ -867,6 +923,18 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface BlogRouteChildren {
+  BlogSlugRoute: typeof BlogSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
+}
+
+const BlogRouteChildren: BlogRouteChildren = {
+  BlogSlugRoute: BlogSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
+}
+
+const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
+
 interface GuidesRouteChildren {
   GuidesSlugRoute: typeof GuidesSlugRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
@@ -929,6 +997,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AccessibilityRoute: AccessibilityRoute,
   AccountRoute: AccountRoute,
+  BlogRoute: BlogRouteWithChildren,
   CertificationsRoute: CertificationsRoute,
   ContactRoute: ContactRoute,
   ExperienceRoute: ExperienceRoute,
