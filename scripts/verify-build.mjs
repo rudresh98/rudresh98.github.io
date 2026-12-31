@@ -17,6 +17,7 @@ const requiredFiles = [
   "blog/index.html",
   "blog/rss.xml",
   "blog/langgraph-idempotent-tool-calls/index.html",
+  "blog/postgres-alter-table-lock-queue/index.html",
   "hire-remote-developer/index.html",
   // Region pages, one per market with its own delivered project.
   "hire-remote-developer-uk/index.html",
