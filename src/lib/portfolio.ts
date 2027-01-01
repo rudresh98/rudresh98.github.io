@@ -182,6 +182,43 @@ export const projects: Project[] = [
     nodes: ["Booking SDK", "GraphQL API", "AWS Lambda", "DynamoDB", "SQS"],
   },
   {
+    id: "workforce-databricks",
+    title: "Workforce Platform on Databricks",
+    category: "Data Engineering",
+    alsoIn: ["GenAI"],
+    // No client is named: Rudresh described the engagement without one.
+    tags: [
+      "Databricks",
+      "FastAPI",
+      "Python",
+      "Claude",
+      "Storybook",
+      "Telegram Bot",
+    ],
+    description:
+      "An enterprise retail workforce platform migrated to Databricks, with custom AI agent skills on Claude for code analysis and debugging.",
+    context:
+      "An enterprise workforce management platform that streamlines retail store operations: staff management, borrowing employees between stores, shift scheduling, workforce allocation, and financial calculations. As a Forward Deployed Engineer, Rudresh migrated the existing application and its underlying infrastructure to Databricks and built an AI-powered development workflow on custom agent skills.",
+    contributions: [
+      "Migrated the application and its data infrastructure to Databricks, using its ecosystem for application data management and processing.",
+      "Developed custom AI agent skills that understand the application's codebase, analyze developers' code changes, and assist with debugging, development, and code-level investigations.",
+      "Integrated Claude with the development infrastructure for code analysis, debugging assistance, and development workflows.",
+      "Built and integrated backend services with Python and FastAPI.",
+      "Used Storybook for frontend component development, documentation, and UI workflows.",
+      "Supported the core workforce workflows: employee scheduling, shift assignments, staff allocation across stores, employee borrowing between locations, and workforce-related financial calculations.",
+      "Integrated Telegram bot-based authentication so external users can securely access the platform, because native Databricks authentication does not cover users outside the Databricks workspace.",
+    ],
+    outcome:
+      "Migrated an enterprise workforce platform and its data infrastructure to Databricks, opened it to users outside the workspace through Telegram bot authentication, and gave its developers Claude-backed agent skills for code analysis and debugging.",
+    nodes: [
+      "Storybook UI",
+      "FastAPI services",
+      "Databricks",
+      "Telegram bot auth",
+      "Claude agent skills",
+    ],
+  },
+  {
     id: "resume-builder",
     title: "Folio Resume Builder",
     category: "Web",

@@ -48,6 +48,7 @@ describe("Portfolio interactions", () => {
       "music-ai",
       "supply-chain",
       "anchor",
+      "workforce-databricks",
       "izo-sdwan",
       "reporting",
       "death-portal",
@@ -93,8 +94,21 @@ describe("Portfolio interactions", () => {
   it("filters GenAI projects, including platforms with a GenAI layer", () => {
     expect(filterProjects("GenAI").map((p) => p.id)).toEqual([
       "music-ai",
+      "workforce-databricks",
       "fundflick",
     ]);
+  });
+  it("lists the Databricks workforce platform under Data Engineering and GenAI, with no client or link", () => {
+    const p = getProject("workforce-databricks")!;
+    expect(projectCategories(p)).toEqual(["Data Engineering", "GenAI"]);
+    expect(filterProjects("Data Engineering").map((x) => x.id)).toEqual([
+      "workforce-databricks",
+      "izo-sdwan",
+    ]);
+    // Rudresh described the engagement without naming a client or a public page.
+    expect(p.client).toBeUndefined();
+    expect(p.links).toBeUndefined();
+    expect(getNextProject("anchor")?.id).toBe("workforce-databricks");
   });
   it("lists Fund Flick under both Full Stack and GenAI as one case study", () => {
     expect(getProject("fundflick-hrms")).toBeUndefined();
