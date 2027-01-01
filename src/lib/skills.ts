@@ -132,7 +132,13 @@ export const skills: Skill[] = [
     group: "backend",
     usage:
       "A modular FastAPI backend for the Supply Chain Digital Twin and backend APIs for the music industry AI agent platform, and a Python recommendations API for Plant Health Advisor.",
-    projects: ["supply-chain", "music-ai", "plant-health", "fundflick"],
+    projects: [
+      "supply-chain",
+      "music-ai",
+      "plant-health",
+      "fundflick",
+      "workforce-databricks",
+    ],
   },
   {
     id: "apis",
@@ -232,7 +238,7 @@ export const skills: Skill[] = [
     group: "genai",
     usage:
       "LLM workflows and APIs that automate supply chain processes and power intelligent responses.",
-    projects: ["supply-chain", "music-ai", "fundflick"],
+    projects: ["supply-chain", "music-ai", "fundflick", "workforce-databricks"],
   },
   {
     id: "ai-foundry",
@@ -248,7 +254,7 @@ export const skills: Skill[] = [
     group: "genai",
     usage:
       "Music APIs connected as agent tools, and an AI agent that recommends optimal supply chain routes.",
-    projects: ["music-ai", "supply-chain", "fundflick"],
+    projects: ["music-ai", "supply-chain", "fundflick", "workforce-databricks"],
   },
   {
     id: "memory",

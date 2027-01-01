@@ -851,6 +851,56 @@ export const projectVisuals: Record<string, ProjectVisual> = {
       },
     ],
   },
+  "workforce-databricks": {
+    type: "graph",
+    title: "Workforce platform on Databricks",
+    nodes: [
+      {
+        id: "ui",
+        label: "Frontend",
+        detail: "Storybook components",
+        x: 30,
+        y: 40,
+      },
+      {
+        id: "auth",
+        label: "Telegram bot",
+        detail: "External user sign-in",
+        x: 30,
+        y: 190,
+      },
+      {
+        id: "api",
+        label: "FastAPI",
+        detail: "Python backend services",
+        x: 210,
+        y: 115,
+        kind: "primary",
+      },
+      {
+        id: "data",
+        label: "Databricks",
+        detail: "App data & processing",
+        x: 390,
+        y: 40,
+      },
+      {
+        id: "agents",
+        label: "Agent skills",
+        detail: "Claude · code analysis",
+        x: 390,
+        y: 190,
+      },
+    ],
+    edges: [
+      { from: "ui", to: "api" },
+      { from: "auth", to: "api" },
+      { from: "api", to: "data" },
+      { from: "agents", to: "api" },
+    ],
+    architecture:
+      "Illustrative view: a frontend developed and documented in Storybook works with Python FastAPI backend services behind the workforce workflows of scheduling, shift assignment, staff allocation, inter-store borrowing, and financial calculations. The application and its data run on Databricks, and a Telegram bot authenticates users outside the Databricks workspace. Alongside the application, custom agent skills integrated with Claude analyze the codebase and developers' code changes to assist with debugging and development.",
+  },
   "resume-builder": {
     type: "graph",
     title: "Resume builder in the browser",

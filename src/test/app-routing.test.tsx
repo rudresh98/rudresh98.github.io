@@ -16,6 +16,7 @@ describe("App routing", () => {
       "music-ai",
       "supply-chain",
       "anchor",
+      "workforce-databricks",
       "izo-sdwan",
       "reporting",
       "death-portal",
