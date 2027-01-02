@@ -77,6 +77,10 @@ describe("Portfolio interactions", () => {
     expect(getProject("plant-health")?.links?.[0]?.url).toBe(
       "https://play.google.com/store/apps/details?id=com.hydrofarmtech.Genie_AI",
     );
+    expect(getProject("death-portal")?.links?.map((l) => l.url)).toEqual([
+      "https://play.google.com/store/apps/details?id=com.ripme.production",
+      "https://apps.apple.com/app/ripme/id6793415341",
+    ]);
     expect(getProject("tareek")?.links).toBeUndefined();
     expect(getProject("mealboy")?.links).toBeUndefined();
   });

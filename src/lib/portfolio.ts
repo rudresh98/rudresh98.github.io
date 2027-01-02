@@ -311,11 +311,21 @@ export const projects: Project[] = [
     id: "death-portal",
     title: "Death Portal",
     category: "Mobile",
+    links: [
+      {
+        label: "Get RIPMe on Google Play",
+        url: "https://play.google.com/store/apps/details?id=com.ripme.production",
+      },
+      {
+        label: "Get RIPMe on the App Store",
+        url: "https://apps.apple.com/app/ripme/id6793415341",
+      },
+    ],
     tags: ["React Native", "Node.js", "GraphQL", "AWS Lambda"],
     description:
       "A cross-platform mobile app that helps families manage after-death administration on iOS and Android.",
     context:
-      "A freelance engagement building a mobile product that guides families through the administration that follows a death.",
+      "A freelance engagement building a mobile product, published on Google Play and the App Store as RIPMe, that guides families through the administration that follows a death.",
     contributions: [
       "Built the iOS and Android app from a single React Native codebase.",
       "Developed Node.js GraphQL APIs on AWS Lambda with MongoDB persistence.",
