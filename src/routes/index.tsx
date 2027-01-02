@@ -5,6 +5,7 @@ import { AboutContent } from "@/components/portfolio/content";
 import { ArchitectureFlow } from "@/components/portfolio/visuals";
 import { ClientGlobe } from "@/components/portfolio/client-globe";
 import { Hero } from "@/components/portfolio/hero";
+import portrait from "@/assets/rudresh-oza.webp";
 import { HomeStroke } from "@/components/portfolio/home-stroke";
 export const Route = createFileRoute("/")({
   // The SPA shell (404.html) is prerendered from this route with only the root server-rendered (ssr false here);
@@ -16,7 +17,9 @@ export const Route = createFileRoute("/")({
       type: "profile",
       locale,
       noindex: match.ssr === false,
-      jsonLd: [profilePageJsonLd("/", seoText("/", locale).title, locale)],
+      jsonLd: [
+        profilePageJsonLd("/", seoText("/", locale).title, portrait, locale),
+      ],
     });
   },
   component: Index,

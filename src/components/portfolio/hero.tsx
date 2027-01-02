@@ -12,7 +12,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LineHoverLink } from "@/components/ui/line-hover-link";
-import portrait from "@/assets/rudresh-oza-thumb.webp";
+import portrait from "@/assets/rudresh-oza.webp";
+import portraitThumb from "@/assets/rudresh-oza-thumb.webp";
 import resume from "@/assets/rudresh-oza-resume.pdf";
 import { achievements, heroCredentials, profile } from "@/lib/portfolio";
 import { heroSystem, type HeroPanel } from "@/lib/portfolio-visuals";
@@ -57,8 +58,12 @@ export function Hero() {
             </Button>
           </div>
           <div className="hero-x-status hero-x-fade">
+            {/* Browsers paint the inlined thumbnail. Search engines read `src`, which must stay a real file:
+                an inlined picture has no URL to index, and Bing then shows another image for the page. */}
             <img
               src={portrait}
+              srcSet={`${portraitThumb} 112w, ${portrait} 1024w`}
+              sizes="36px"
               alt={t.hero.portraitAlt}
               width={36}
               height={36}
