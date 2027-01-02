@@ -36,6 +36,13 @@ describe("Home hero", () => {
     expect(screen.getByText(profile.availability)).toBeInTheDocument();
   });
 
+  it("gives search engines a real portrait file, not an inlined thumbnail", async () => {
+    await renderHero();
+    const portrait = screen.getByRole("img", { name: profile.name });
+    expect(portrait.getAttribute("src")).toMatch(/rudresh-oza.*\.webp$/);
+    expect(portrait.getAttribute("src")).not.toMatch(/^data:|thumb/);
+  });
+
   it("only shows verified credibility figures", async () => {
     await renderHero();
     const strip = screen.getByRole("list", { name: "Professional highlights" });

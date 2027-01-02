@@ -19,17 +19,16 @@ import { useI18n } from "./i18n";
 import { fmt } from "@/lib/i18n";
 import { countryName } from "@/lib/roles";
 const Scene = lazy(() => import("./client-globe-scene"));
-function StaticEarth() {
+// A CSS background added in the browser, not an <img>: as the page's only large picture, an <img> here
+// became its thumbnail in Bing's results. It loads once the section is near, like a lazy image.
+function StaticEarth({ near }: { near: boolean }) {
   const { t } = useI18n();
   return (
-    <img
+    <div
       className="globe-fallback"
-      src={fallback}
-      alt={t.globe.earthAlt}
-      width={640}
-      height={640}
-      loading="lazy"
-      decoding="async"
+      role="img"
+      aria-label={t.globe.earthAlt}
+      style={near ? { backgroundImage: `url("${fallback}")` } : undefined}
     />
   );
 }
@@ -45,7 +44,7 @@ class GlobeBoundary extends Component<
     this.props.onError();
   }
   override render() {
-    return this.state.failed ? <StaticEarth /> : this.props.children;
+    return this.state.failed ? <StaticEarth near /> : this.props.children;
   }
 }
 export function ClientGlobe() {
@@ -146,7 +145,7 @@ export function ClientGlobe() {
             pointer.current = null;
           }}
         >
-          {!ready && !failed && <StaticEarth />}
+          {!ready && !failed && <StaticEarth near={near} />}
           <ClientOnly fallback={null}>
             {near && supported && colors.marker ? (
               <GlobeBoundary onError={() => setFailed(true)}>

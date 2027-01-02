@@ -1,3 +1,4 @@
+import portrait from "@/assets/rudresh-oza.webp";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   pageHead,
@@ -30,7 +31,12 @@ export const Route = createFileRoute("/about")({
         type: "profile",
         locale,
         jsonLd: [
-          profilePageJsonLd("/about", seoText("/about", locale).title, locale),
+          profilePageJsonLd(
+            "/about",
+            seoText("/about", locale).title,
+            portrait,
+            locale,
+          ),
           breadcrumbJsonLd(
             [
               { name: navText("/", locale).label, path: "/" },

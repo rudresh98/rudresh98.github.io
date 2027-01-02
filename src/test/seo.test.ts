@@ -8,6 +8,7 @@ import {
   sitemapXml,
   sitePages,
   siteJsonLd,
+  profilePageJsonLd,
   projectJsonLd,
   googleAnalyticsScript,
   site,
@@ -120,6 +121,12 @@ describe("Structured data", () => {
     // The site now at mealboy.nl is a later rebuild by another team, so the case study does not link it.
     expect(projectJsonLd(getProject("mealboy")!)).not.toHaveProperty("sameAs");
     expect(projectJsonLd(getProject("anchor")!)).not.toHaveProperty("sameAs");
+  });
+  it("names the portrait as the picture of a profile page", () => {
+    const url = "https://rudresh98.github.io/assets/portrait.webp";
+    expect(
+      profilePageJsonLd("/", "Home", "/assets/portrait.webp"),
+    ).toMatchObject({ primaryImageOfPage: { url }, thumbnailUrl: url });
   });
   it("describes the person with verified profile links", () => {
     const person = siteJsonLd("/assets/portrait.png")["@graph"].find(

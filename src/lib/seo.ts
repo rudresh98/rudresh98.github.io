@@ -765,6 +765,7 @@ export function siteJsonLd(
 export function profilePageJsonLd(
   path: string,
   name: string,
+  portraitUrl: string,
   locale: Locale = defaultLocale,
 ) {
   return {
@@ -774,6 +775,13 @@ export function profilePageJsonLd(
     inLanguage:
       locales[isTranslatedPath(path) ? locale : defaultLocale].hreflang,
     name,
+    // Names the portrait as the page's picture, so results do not pick another image from the page.
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: absoluteUrl(portraitUrl),
+      caption: profile.name,
+    },
+    thumbnailUrl: absoluteUrl(portraitUrl),
     isPartOf: { "@id": websiteId },
     mainEntity: { "@id": personId },
   };
