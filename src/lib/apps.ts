@@ -18,8 +18,8 @@ export type AppShowcase<
   category: string;
   // schema.org SoftwareApplication category, e.g. UtilitiesApplication.
   applicationCategory: string;
-  // The app's Google Play listing. Once set it is the main install button, and any APK becomes the
-  // quieter second way in beneath it.
+  // The app's Google Play listing. Once set it is the only install button, and the page no longer
+  // links any APK.
   playStoreUrl?: string;
   // Unset until the APK is published; with no store listing either, the download stays a disabled
   // "coming soon" button until then.
