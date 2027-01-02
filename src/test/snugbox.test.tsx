@@ -40,7 +40,7 @@ async function renderInRouter(node: ReactNode) {
 const { playStoreUrl, ...apkOnly } = snugbox;
 
 describe("Snugbox download", () => {
-  it("leads with the Google Play listing and keeps the APK as a second way in", () => {
+  it("offers only the Google Play listing, with no APK link or note", () => {
     render(<AppDownload app={snugbox} />);
     const store = screen.getByRole("link", {
       name: /Get it on Google Play.*opens Google Play in a new tab/,
@@ -48,11 +48,8 @@ describe("Snugbox download", () => {
     expect(store).toHaveAttribute("href", playStoreUrl);
     expect(store).toHaveAttribute("target", "_blank");
     expect(store).toHaveAttribute("rel", "noopener noreferrer");
-    const apk = screen.getByRole("link", {
-      name: /download the APK.*opens Google Drive in a new tab/,
-    });
-    expect(apk).toHaveAttribute("href", snugbox.apkUrl);
-    expect(apk).toHaveAttribute("target", "_blank");
+    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(screen.queryByText(/APK|Google Drive/)).not.toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });
 
@@ -116,7 +113,7 @@ describe("Snugbox page", () => {
     }
   });
 
-  it("offers Google Play and the APK in the intro and the closing call to action", async () => {
+  it("offers Google Play alone in the intro and the closing call to action", async () => {
     await renderInRouter(<SnugboxPage />);
     const stores = await screen.findAllByRole("link", {
       name: /Get it on Google Play/,
@@ -124,13 +121,10 @@ describe("Snugbox page", () => {
     expect(stores).toHaveLength(2);
     for (const store of stores)
       expect(store).toHaveAttribute("href", playStoreUrl);
-    const downloads = screen.getAllByRole("link", { name: /download the APK/ });
-    expect(downloads).toHaveLength(2);
-    for (const download of downloads)
-      expect(download).toHaveAttribute("href", snugbox.apkUrl);
     expect(
-      screen.getByText(/Install it from Google Play, or download the APK/),
-    ).toBeVisible();
+      screen.queryByRole("link", { name: /download the APK/i }),
+    ).not.toBeInTheDocument();
+    expect(screen.getByText(/Install it from Google Play\./)).toBeVisible();
   });
 
   it("is reachable from the Projects page band", async () => {

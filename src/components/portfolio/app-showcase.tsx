@@ -16,7 +16,7 @@ type ScreenMedia<ScreenId extends string> = {
 
 const isExternal = (url: string) => /^https?:\/\//.test(url);
 
-// A Google Play listing is the main install button, with any APK as a text link beneath it. Without a
+// A Google Play listing is the only install button, even when the app also has an APK. Without a
 // listing the APK is the button, and until either exists the button stays disabled and says so, rather
 // than linking nowhere. A file host such as Google Drive opens in a new tab, since browsers ignore
 // `download` across origins.
@@ -51,19 +51,6 @@ export function AppDownload({
             <span className="sr-only"> (opens Google Play in a new tab)</span>
           </a>
         </Button>
-        <p className="app-download-note">
-          {app.platform} app on Google Play
-          {apkUrl && (
-            <>
-              {" · or "}
-              <a {...apkLink}>
-                download the APK
-                {newTab}
-              </a>
-              {apkDetails && ` (${apkDetails})`}
-            </>
-          )}
-        </p>
       </div>
     );
   return (
@@ -96,10 +83,7 @@ export function AppDownload({
 // How to install, for the closing call to action; it names only the ways the app is really offered.
 function installCopy({ apkUrl, apkHost, playStoreUrl }: AppShowcase) {
   const fromHost = apkHost ? ` from ${apkHost}` : "";
-  if (playStoreUrl)
-    return apkUrl
-      ? `Install it from Google Play, or download the APK${fromHost} if you would rather install it by hand.`
-      : "Install it from Google Play.";
+  if (playStoreUrl) return "Install it from Google Play.";
   return apkUrl
     ? `Download the APK${fromHost} and open it on your phone to install. Android may ask you to allow installing apps from that source first.`
     : "The APK download will appear here as soon as it is published.";
